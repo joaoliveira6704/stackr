@@ -1,7 +1,18 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
-import { answersFor, quizzes } from "../test/content-fixtures";
-import { emptyProgress, useProgressStore } from "./progress";
+import { MODULE_REWARD, ONE_OFF_STACKS_PROFIT } from "../lib/rewards";
+import { shopItemId } from "../lib/shop";
+import {
+	answersFor,
+	FUND_PRICE,
+	foundationTrack,
+	quizzes,
+} from "../test/content-fixtures";
+import {
+	emptyProgress,
+	type ProgressSnapshot,
+	useProgressStore,
+} from "./progress";
 
 beforeEach(() => {
 	setActivePinia(createPinia());
@@ -89,9 +100,7 @@ describe("Stacks", () => {
 		const progress = useProgressStore();
 		progress.addStacks(20);
 
-		expect(() => progress.spendStacks(30)).toThrow(
-			"You need 30 Stacks but only have 20.",
-		);
+		expect(() => progress.spendStacks(30)).toThrow("notEnoughStacks");
 		expect(progress.stacks).toBe(20);
 	});
 
@@ -141,9 +150,10 @@ describe("unlockContent", () => {
 		progress.addStacks(10);
 
 		expect(() => progress.unlockContent("extra-lesson-1", 50)).toThrow(
-			"You need 50 Stacks",
+			"notEnoughStacks",
 		);
 		expect(progress.unlockedContent).toEqual([]);
+		expect(progress.stacks).toBe(10);
 	});
 });
 
@@ -268,12 +278,108 @@ describe("submitQuiz", () => {
 	});
 });
 
+describe("module bonus", () => {
+	const [budgetModule] = foundationTrack.modules;
+	const ALL_RIGHT = ["a", "a", "a", "a", "a"];
+	const place = {
+		kind: "module" as const,
+		moduleId: budgetModule.id,
+		lessonIds: budgetModule.lessonIds,
+	};
+
+	function pass(lessonId: string) {
+		const quiz = quizzes.find((item) => item.lessonId === lessonId);
+		if (!quiz) throw new Error(`No quiz for ${lessonId}`);
+		return useProgressStore().submitQuiz(
+			lessonId,
+			quiz.questions,
+			answersFor(quiz, ALL_RIGHT),
+			place,
+		);
+	}
+
+	it("pays nothing extra while lessons of the module are still open", () => {
+		const outcome = pass("budget-1");
+
+		expect(outcome.moduleReward).toBeNull();
+		expect(useProgressStore().completedModules).toEqual([]);
+	});
+
+	it("pays the bonus when the last lesson of the module is passed", () => {
+		pass("budget-1");
+		const stacksBefore = useProgressStore().stacks;
+		const outcome = pass("budget-2");
+		const progress = useProgressStore();
+
+		expect(outcome.moduleReward).toEqual(MODULE_REWARD);
+		expect(progress.completedModules).toEqual([budgetModule.id]);
+		expect(progress.stacks).toBe(
+			stacksBefore + outcome.reward.stacks + MODULE_REWARD.stacks,
+		);
+	});
+
+	it("pays the bonus only once, even when the last lesson is passed again", () => {
+		pass("budget-1");
+		pass("budget-2");
+		const xpBefore = useProgressStore().xp;
+
+		const again = pass("budget-2");
+
+		expect(again.moduleReward).toBeNull();
+		expect(useProgressStore().xp).toBe(xpBefore);
+	});
+});
+
+describe("one-off lessons", () => {
+	const quiz = quizzes[0];
+	const ALL_RIGHT = ["a", "a", "a", "a", "a"];
+
+	function passOneOff(price: number) {
+		return useProgressStore().submitQuiz(
+			quiz.lessonId,
+			quiz.questions,
+			answersFor(quiz, ALL_RIGHT),
+			{ kind: "oneOff", price },
+		);
+	}
+
+	it("pays back more Stacks than the price on the first pass", () => {
+		const outcome = passOneOff(30);
+
+		expect(outcome.reward.stacks).toBe(30 + ONE_OFF_STACKS_PROFIT);
+		expect(outcome.reward.stacks).toBeGreaterThan(30);
+		expect(outcome.moduleReward).toBeNull();
+	});
+
+	it("pays the same XP as a core lesson", () => {
+		expect(passOneOff(30).reward.xp).toBe(100);
+	});
+
+	it("pays nothing when the one-off lesson is passed again", () => {
+		passOneOff(30);
+
+		expect(passOneOff(30).reward).toEqual({ xp: 0, stacks: 0 });
+	});
+
+	it("leaves the buyer with more Stacks than before after buying and passing", () => {
+		const progress = useProgressStore();
+		progress.addStacks(FUND_PRICE);
+
+		progress.unlockContent("extra-energy", FUND_PRICE);
+		passOneOff(FUND_PRICE);
+
+		expect(progress.stacks).toBe(FUND_PRICE + ONE_OFF_STACKS_PROFIT);
+	});
+});
+
 describe("snapshot, load and reset", () => {
 	it("restores exactly what was saved", () => {
 		const progress = useProgressStore();
 		progress.addXp(120);
 		progress.addStacks(30);
 		progress.completeLesson("budget-1");
+		progress.unlockContent("fund", 0);
+		progress.completedModules.push("budget");
 		const saved = progress.snapshot();
 
 		setActivePinia(createPinia());
@@ -292,6 +398,7 @@ describe("snapshot, load and reset", () => {
 		expect(progress.xp).toBe(250);
 		expect(progress.completedLessons).toEqual([]);
 		expect(progress.sectionsToReview).toEqual({});
+		expect(progress.completedModules).toEqual([]);
 	});
 
 	it("clears everything on reset, for the next person to sign in", () => {
@@ -344,5 +451,102 @@ describe("reading the lesson before the quiz", () => {
 		progress.markLessonRead(quiz.lessonId);
 
 		expect(progress.snapshot().lessonsRead).toEqual([quiz.lessonId]);
+	});
+});
+
+describe("shop cosmetics", () => {
+	it("starts with the default look and nothing in use", () => {
+		expect(useProgressStore().equipped).toEqual({
+			avatar: null,
+			colourTheme: null,
+		});
+	});
+
+	it("puts on a colour theme the user bought", () => {
+		const progress = useProgressStore();
+		progress.addStacks(100);
+		progress.unlockContent(shopItemId("colourTheme", "sunset"), 80);
+
+		progress.equip("colourTheme", "sunset");
+
+		expect(progress.equipped.colourTheme).toBe("sunset");
+		expect(progress.stacks).toBe(20);
+	});
+
+	it("refuses to put on an item that was never bought and changes nothing", () => {
+		const progress = useProgressStore();
+
+		expect(() => progress.equip("avatar", "prism")).toThrow("itemNotOwned");
+		expect(progress.equipped.avatar).toBeNull();
+	});
+
+	it("does not count an avatar as a colour theme", () => {
+		const progress = useProgressStore();
+		progress.addStacks(100);
+		progress.unlockContent(shopItemId("avatar", "grape"), 30);
+
+		expect(() => progress.equip("colourTheme", "grape")).toThrow(
+			"itemNotOwned",
+		);
+	});
+
+	it("goes back to the default look when the item is taken off", () => {
+		const progress = useProgressStore();
+		progress.addStacks(100);
+		progress.unlockContent(shopItemId("avatar", "grape"), 30);
+		progress.equip("avatar", "grape");
+
+		progress.equip("avatar", null);
+
+		expect(progress.equipped.avatar).toBeNull();
+	});
+
+	it("saves what is in use and loads it back", () => {
+		const progress = useProgressStore();
+		progress.addStacks(100);
+		progress.unlockContent(shopItemId("avatar", "duo"), 40);
+		progress.equip("avatar", "duo");
+		const saved = progress.snapshot();
+
+		progress.reset();
+		progress.load(saved);
+
+		expect(progress.equipped.avatar).toBe("duo");
+		expect(progress.unlockedContent).toContain("avatar:duo");
+	});
+
+	it("loads a record saved before the shop existed with the default look", () => {
+		const progress = useProgressStore();
+		const { equipped: _missing, ...older } = emptyProgress();
+
+		progress.load({ ...older, stacks: 12 } as ProgressSnapshot);
+
+		expect(progress.stacks).toBe(12);
+		expect(progress.equipped).toEqual({ avatar: null, colourTheme: null });
+	});
+});
+
+describe("loading cosmetics that left the shop", () => {
+	it("falls back to the default look for a theme or icon the shop no longer sells", () => {
+		const progress = useProgressStore();
+		const saved = emptyProgress();
+
+		progress.load({
+			...saved,
+			equipped: { avatar: "unicorn", colourTheme: "ocean" },
+		} as unknown as ProgressSnapshot);
+
+		expect(progress.equipped).toEqual({ avatar: null, colourTheme: null });
+	});
+
+	it("keeps a theme and icon the shop still sells", () => {
+		const progress = useProgressStore();
+
+		progress.load({
+			...emptyProgress(),
+			equipped: { avatar: "prism", colourTheme: "aurora" },
+		});
+
+		expect(progress.equipped).toEqual({ avatar: "prism", colourTheme: "aurora" });
 	});
 });

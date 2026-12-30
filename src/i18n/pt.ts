@@ -14,6 +14,7 @@ export const pt = {
 		darkModeSwitch: "Modo escuro",
 		profile: "Perfil",
 		learn: "Aprender",
+		shop: "Loja",
 		preferences: "Preferências",
 		mainNavigation: "Navegação principal",
 		otherLanguage: "English",
@@ -86,6 +87,9 @@ export const pt = {
 		portfolioNotSaved:
 			"Não foi possível guardar a tua carteira. Tenta outra vez.",
 		tooManyHoldings: "A carteira já tem o máximo de investimentos.",
+		itemNotOwned: "Ainda não compraste isto. Compra-o primeiro na loja.",
+		notEnoughStacks:
+			"Não tens Stacks suficientes. Passa mais aulas para ganhar Stacks.",
 		holdingExists: "Esse investimento já está na tua carteira.",
 		budgetNotLoaded: "Não foi possível carregar o teu orçamento.",
 		budgetNotSaved:
@@ -117,7 +121,9 @@ export const pt = {
 		xp: "XP total",
 		xpDetail: "Pontos de literacia",
 		stacks: "Stacks",
-		stacksDetail: "Moeda para conteúdo extra",
+		stacksDetail: "Gasta-os em aulas novas e na loja",
+		balance: "{amount} Stacks",
+		balanceLabel: "O teu saldo",
 		streak: "Dias seguidos",
 		streakDetail: "Estuda todos os dias para ganhar bónus",
 		lessons: "Aulas concluídas",
@@ -246,6 +252,7 @@ export const pt = {
 		nextStepTitle: "Continua o teu trilho",
 		nextStepDetail: "As tuas aulas estão à tua espera.",
 		goToLessons: "Ir para as aulas",
+		changeAvatar: "Mudar na loja",
 	},
 	learn: {
 		title: "Aprender",
@@ -253,6 +260,8 @@ export const pt = {
 			"O teu trilho, módulo a módulo. Cada aula termina com um quiz de cinco perguntas.",
 		module: "Módulo {number}",
 		lessonsDone: "{done} de {total} aulas concluídas",
+		lessonsShort: "{done}/{total} aulas",
+		modulePrice: "{price} Stacks",
 		minutes: "{minutes} min",
 		status: {
 			locked: "Bloqueada",
@@ -261,8 +270,80 @@ export const pt = {
 			done: "Concluída",
 		},
 		lockedHint: "Conclui a aula anterior para a desbloquear.",
+		moduleLockedHint: "Desbloqueia o módulo para abrir esta aula.",
 		loading: "A carregar as aulas...",
 		retry: "Tentar outra vez",
+		moduleDone: "Módulo concluído",
+		moduleBonus: "Conclui o módulo e ganha +{xp} XP e +{stacks} Stacks.",
+		extras: {
+			title: "Aulas extra",
+			subtitle:
+				"Temas do dia a dia, para todos os trilhos. Desbloqueia com Stacks e ganha um pouco mais do que pagaste ao passar.",
+			reward: "+{amount} Stacks",
+			open: "Abrir aula",
+			empty: "Ainda não há aulas extra.",
+		},
+	},
+	unlock: {
+		button: "Desbloquear por {price} Stacks",
+		buyButton: "Comprar · {price}",
+		buyLabel: "Comprar por {price} Stacks",
+		missing: "Faltam-te {amount} Stacks.",
+		moduleTitle: "Desbloquear este módulo?",
+		oneOffTitle: "Desbloquear esta aula?",
+		avatarTitle: "Comprar este ícone?",
+		colourThemeTitle: "Comprar este tema?",
+		message:
+			'Vais gastar {price} Stacks em "{title}" e ficas com {left}. Os Stacks gastos não voltam.',
+		moduleConfirm: "Desbloquear",
+		oneOffConfirm: "Desbloquear",
+		avatarConfirm: "Comprar",
+		colourThemeConfirm: "Comprar",
+	},
+	shop: {
+		title: "Loja",
+		themesTitle: "Temas de cor",
+		themesSubtitle:
+			"Mudam as cores que brilham por trás de cada ecrã. Os animados também as põem a mexer.",
+		animatedTag: "Animado",
+		preview: "Pré-visualizar {name}",
+		closePreview: "Fechar",
+		avatarsTitle: "Ícones de perfil",
+		avatarsSubtitle:
+			"Gerados a partir da tua conta, como no GitHub. O padrão é só teu, tu escolhes as cores.",
+		apply: "Aplicar",
+		inUse: "Em uso",
+		free: "Grátis",
+		tipTitle: "Gasta com intenção",
+		tipMessage:
+			"Antes de comprar, pergunta-te se vais mesmo usar. Os Stacks que guardas também desbloqueiam módulos novos.",
+		goToLearn: "Ver módulos",
+		defaultTheme: "Stackr",
+		defaultThemeDetail: "O visual de sempre, verde e roxo.",
+		defaultAvatar: "Clássico",
+		defaultAvatarDetail: "O teu padrão em verde.",
+		themes: {
+			grape: { name: "Uva", detail: "Roxo de ponta a ponta." },
+			sunset: { name: "Pôr do sol", detail: "Laranja e amarelo quentes." },
+			citrus: { name: "Citrino", detail: "Amarelo fresco com verde." },
+			aurora: { name: "Aurora", detail: "Todas as cores da paleta." },
+			neon: { name: "Néon", detail: "Verde e roxo sempre em movimento." },
+			ember: { name: "Brasa", detail: "Laranja e amarelo a arder devagar." },
+			prism: { name: "Prisma", detail: "As quatro cores a dançar." },
+		},
+		avatars: {
+			grape: { name: "Uva", detail: "O teu padrão em roxo." },
+			tangerine: { name: "Tangerina", detail: "O teu padrão em laranja." },
+			sun: { name: "Sol", detail: "O teu padrão em amarelo." },
+			duo: { name: "Duo", detail: "Verde e roxo misturados." },
+			ember: { name: "Brasa", detail: "Laranja e amarelo misturados." },
+			wave: { name: "Onda", detail: "Uma onda de luz passa pelo padrão." },
+			prism: { name: "Prisma", detail: "Cada quadrado passa pelas quatro cores." },
+		},
+	},
+	scroller: {
+		previous: "Ver anteriores",
+		next: "Ver mais",
 	},
 	lesson: {
 		back: "Voltar às aulas",
@@ -294,6 +375,11 @@ export const pt = {
 		stacksEarned: "+{amount} Stacks",
 		alreadyDone:
 			"Já tinhas concluído esta aula, por isso desta vez não há recompensa.",
+		passMessageOneOff:
+			"Acertaste {correct} de {total}. Recuperaste os Stacks que gastaste e ainda ganhaste mais.",
+		moduleDoneTitle: "Módulo concluído!",
+		moduleDoneMessage:
+			"Terminaste todas as aulas deste módulo. Aqui tens o teu bónus.",
 		review: "Rever a aula",
 		nextLesson: "Próxima aula",
 		backToLearn: "Voltar às aulas",

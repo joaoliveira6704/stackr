@@ -21,6 +21,24 @@ describe("router", () => {
 		expect(router.currentRoute.value.query.redirect).toBe("/dashboard");
 	});
 
+	it("opens the shop as a page inside the app for a signed in user", async () => {
+		signInAsDemoUser();
+		const router = createAppRouter(createMemoryHistory());
+
+		await router.push("/shop");
+
+		expect(router.currentRoute.value.path).toBe("/shop");
+		expect(router.currentRoute.value.meta.layout).toBe("app");
+	});
+
+	it("sends a signed out visitor from the shop to login", async () => {
+		const router = createAppRouter(createMemoryHistory());
+
+		await router.push("/shop");
+
+		expect(router.currentRoute.value.path).toBe("/login");
+	});
+
 	it("lets a signed in user open the dashboard", async () => {
 		signInAsDemoUser();
 		const router = createAppRouter(createMemoryHistory());
@@ -28,6 +46,17 @@ describe("router", () => {
 		await router.push("/dashboard");
 
 		expect(router.currentRoute.value.path).toBe("/dashboard");
+	});
+
+	it("opens the quiz of a lesson as its own screen inside the app", async () => {
+		signInAsDemoUser();
+		const router = createAppRouter(createMemoryHistory());
+
+		await router.push("/learn/budget-1/quiz");
+
+		expect(router.currentRoute.value.path).toBe("/learn/budget-1/quiz");
+		expect(router.currentRoute.value.params.lessonId).toBe("budget-1");
+		expect(router.currentRoute.value.meta.layout).toBe("app");
 	});
 
 	it("lets anyone open the public pages", async () => {

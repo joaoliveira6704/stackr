@@ -60,8 +60,13 @@
 @utility orb {
 	position: absolute;
 	border-radius: 9999px;
-	filter: blur(120px);
+	filter: blur(var(--orb-blur, 120px));
 	opacity: var(--orb-opacity);
+}
+
+/* A small orb with a softer blur, for the theme previews in the shop. */
+@utility orb-sm {
+	--orb-blur: 18px;
 }
 
 /* Tones ------------------------------------------------------------------ */
@@ -109,6 +114,32 @@
 	font-weight: 700;
 }
 
+/*
+ * A single row of cards that scrolls sideways and snaps each card into place,
+ * used by HorizontalScroller. The scrollbar is hidden because the row has its
+ * own arrow buttons, swipes on touch and scrolls with the keyboard. The
+ * padding keeps the glass shadows and focus rings from being clipped.
+ */
+@utility scroller {
+	display: flex;
+	gap: 1rem;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 0.25rem;
+	padding: 0.25rem 0.25rem 1rem;
+	margin-inline: -0.25rem;
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+	& > * {
+		flex: none;
+		width: 18rem;
+		scroll-snap-align: start;
+	}
+}
+
 /* A square holder for an icon. Pair it with a tone for colour. */
 @utility icon-tile {
 	display: grid;
@@ -132,6 +163,12 @@
 	border-radius: 1.5rem;
 }
 
+/* The largest tile, for a profile picture next to a display heading. */
+@utility icon-tile-2xl {
+	--tile-size: 5.5rem;
+	border-radius: 1.75rem;
+}
+
 /* Buttons ----------------------------------------------------------------- */
 
 @utility btn {
@@ -140,7 +177,8 @@
 	justify-content: center;
 	gap: 0.5rem;
 	border-radius: 9999px;
-	padding: var(--btn-py, 0.8rem) var(--btn-px, 1.6rem);
+	/* An icon button keeps no padding whatever size class comes with it. */
+	padding: var(--btn-icon-padding, var(--btn-py, 0.8rem) var(--btn-px, 1.6rem));
 	font-size: var(--btn-font, 1rem);
 	font-weight: 700;
 	transition:
@@ -222,8 +260,7 @@
 
 /* A round button that only holds an icon. */
 @utility btn-icon {
-	--btn-py: 0;
-	--btn-px: 0;
+	--btn-icon-padding: 0;
 	width: 2.25rem;
 	height: 2.25rem;
 }
