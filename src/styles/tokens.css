@@ -18,6 +18,12 @@
 	--color-tangerine-strong: var(--tangerine-strong);
 	--color-sun-strong: var(--sun-strong);
 	--color-cherry-strong: var(--cherry-strong);
+	/* The lower layers of the logo, used to draw Tostão. The -edge shades are
+	the sides of each layer. */
+	--color-layer-mid: #2fb35c;
+	--color-layer-mid-edge: #1f8543;
+	--color-layer-low: #17723b;
+	--color-layer-low-edge: #0f5229;
 	--color-on-brand: #04170b;
 	--color-on-tangerine: #230b02;
 
@@ -89,6 +95,27 @@
 		to {
 			opacity: 1;
 			transform: none;
+		}
+	}
+
+	/* Tostão breathes and blinks, just enough to look alive. */
+	--animate-mascot-breathe: mascot-breathe 4s ease-in-out infinite;
+	--animate-mascot-blink: mascot-blink 5s ease-in-out infinite;
+
+	@keyframes mascot-breathe {
+		50% {
+			transform: translateY(-2px);
+		}
+	}
+
+	@keyframes mascot-blink {
+		0%,
+		94%,
+		100% {
+			transform: scaleY(1);
+		}
+		97% {
+			transform: scaleY(0.1);
 		}
 	}
 
@@ -167,4 +194,11 @@
 			opacity: var(--orb-opacity);
 		}
 	}
+}
+
+/* Tailwind only ships the tokens a class uses. The picture of a shared badge
+is drawn on a canvas, which reads these by name, so they are always shipped. */
+@theme static {
+	/* Light text on pictures that are always dark. */
+	--color-on-dark: #f6f8f7;
 }

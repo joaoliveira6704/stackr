@@ -16,7 +16,17 @@ XP is paid when a quiz is passed, and only the first time. A pass gives 30 XP fo
 
 The two bonuses cannot meet, because a review only happens after a failed try. The result screen shows the same sum line by line.
 
-Days in a row add a little more. The first activity of the day gives 5 XP and 5 Stacks. From the second day on, a passed lesson also gets 5% more XP for each extra day, up to 25% from day six. The extra is rounded down, so 90 XP on day two gives 4 more. A missed day takes the count back to zero.
+Days in a row add a little more. The first activity of the day gives 5 XP and 5 Stacks. From the second day on, a passed lesson also gets 5% more XP for each extra day, up to 25% from day six. The extra is rounded down, so 90 XP on day two gives 4 more.
+
+## Saved days
+
+Everyone starts with one saved day. If a day goes by without any activity, a saved day covers it, the count of days in a row stays as it was and the app says so. Every seventh day in a row earns another saved day, up to two. When more days were missed than there are saved days, the count goes back to zero and the saved days are kept for the next one. Saved days are never sold, so nobody can buy their way out of missing a day. The rules are in `src/lib/streak.ts`.
+
+## The daily goal and the daily review
+
+The daily goal is five or ten minutes, the user picks. It adds the length of each lesson, quiz, case, scam challenge, review and story that was finished, and not the time the app was open, so leaving a page open counts for nothing. Reaching the goal pays nothing. It is there to say when enough is enough.
+
+The daily review opens with the third finished lesson. It asks three questions, each from a different lesson. Lessons missed in the last review come first, then the ones never reviewed, then the ones left alone the longest, and each time a lesson comes up it asks its next question. Every right answer pays 5 XP, once a day, and a wrong one takes nothing away.
 
 ## Sessions needed to reach 200 XP
 
@@ -42,7 +52,7 @@ The weekly ranking counts XP by the track it was earned on, so the user starts a
 
 ## Liking competition is not the same as knowing finance
 
-The questionnaire gives two scores, one for knowledge and one for comfort with risk, and shows both. A beginner who likes risk goes to the Arena and is pointed to the free budgeting module. Anyone can also pick another track on the result screen. The ranking starts turned on only in the Arena, and everyone can turn it on or off in the profile.
+The questionnaire gives two scores, one for knowledge and one for comfort with risk, and shows both. A beginner who likes risk goes to the Arena and is pointed to the free budgeting module. Anyone can also pick another track on the result screen. The ranking starts turned on only in the Arena, and everyone can turn it on or off in the profile. A seventh question asks directly whether the user likes to compete. Liking it turns the ranking on, preferring your own pace turns it off, and not being sure keeps the default of the track. It never changes the track.
 
 ## Practical cases
 
@@ -53,6 +63,22 @@ Every module ends with a practical case, a new situation that is not in the quiz
 Each challenge is a message in a hurry. In the first one a friend promises 20% a week and says the offer closes in one minute. Calling the friend shows the account was stolen, so stopping to check keeps the 500 €. That is the best move in the game and not only good advice.
 
 The countdown belongs to the message. It stops as soon as the user opens a clue, and nothing is lost when it ends. An answer needs at least two clues. The first challenge of the day pays 10 XP for being right and 5 more for opening every clue. Speed never pays. A wrong answer uses up the reward of the day and that challenge comes back the next day, so guessing does not help. Some messages are genuine, so answering "scam" every time does not work either.
+
+## Money missions
+
+A mission is a step with the user's own money that uses what a lesson taught, such as writing down the salary, fitting the budget to the 50/30/20 rule or creating a savings goal. The app sees it was done from the budget and the register, and then the user collects 15 XP and 10 Stacks, once for each of the six missions. The result of a quiz points to the mission of that lesson. The missions are in `src/lib/money-missions.ts`.
+
+## A month in your shoes
+
+An interactive story with 1000 € and thirty days. Every choice changes the money in the account, the savings or the peace of mind, and some come back later. There are five endings, checked in order in `db.json`, and a test plays every path to make sure all of them can be reached. The first ending pays 40 XP and 15 Stacks, and each new one after that pays 10 XP. Seeing the same ending again pays nothing.
+
+## The Strategist diagnostic
+
+Before the first Strategist lesson the user can answer ten questions, the ones of the last two lessons of each module. Nothing is corrected and "I don't know yet" is an answer. It pays 10 XP whatever the score. The final challenge asks the same ten questions among its fifteen, so the first attempt gives a fair score to compare with. The first score of each is kept and never replaced. This is how the target of a 30% rise in the GDD can be measured.
+
+## Quiz answers
+
+A right answer must not stand out. A test checks that in both languages the right answer is neither the longest nor the shortest option in 45% or more of the questions.
 
 ## Final challenge
 

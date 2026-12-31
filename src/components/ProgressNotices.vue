@@ -6,6 +6,7 @@ import { useI18n } from "vue-i18n";
 import { STREAK_DAY_REWARD } from "../lib/rewards";
 import { type Notice, useProgressStore } from "../stores/progress";
 import AppIcon from "./AppIcon.vue";
+import type { IconName } from "./icons";
 
 const NOTICE_MS = 7000;
 
@@ -27,16 +28,32 @@ onUnmounted(() => {
 	for (const timer of timers.values()) clearTimeout(timer);
 });
 
+const LOOKS = {
+	badge: { tone: "tone-sun", icon: "badge" },
+	streak: { tone: "tone-tangerine", icon: "flame" },
+	protected: { tone: "tone-brand", icon: "shield" },
+} as const satisfies Record<Notice["kind"], { tone: string; icon: IconName }>;
+
 function titleOf(notice: Notice) {
-	return notice.kind === "badge"
-		? t("notices.badge", { name: t(`badges.items.${notice.badge}.name`) })
-		: t("notices.streak", { days: n(notice.days) }, notice.days);
+	switch (notice.kind) {
+		case "badge":
+			return t("notices.badge", { name: t(`badges.items.${notice.badge}.name`) });
+		case "streak":
+			return t("notices.streak", { days: n(notice.days) }, notice.days);
+		case "protected":
+			return t("notices.protected");
+	}
 }
 
 function detailOf(notice: Notice) {
-	return notice.kind === "badge"
-		? t("notices.badgeDetail")
-		: t("notices.streakDetail", { ...STREAK_DAY_REWARD });
+	switch (notice.kind) {
+		case "badge":
+			return t("notices.badgeDetail");
+		case "streak":
+			return t("notices.streakDetail", { ...STREAK_DAY_REWARD });
+		case "protected":
+			return t("notices.protectedDetail", { count: notice.days }, notice.days);
+	}
 }
 </script>
 
@@ -52,8 +69,8 @@ function detailOf(notice: Notice) {
 			class="popover flex items-center gap-3 p-4"
 			data-notice
 		>
-			<span class="icon-tile icon-tile-sm" :class="notice.kind === 'badge' ? 'tone-sun' : 'tone-tangerine'">
-				<AppIcon :name="notice.kind === 'badge' ? 'badge' : 'flame'" :size="18" />
+			<span class="icon-tile icon-tile-sm" :class="LOOKS[notice.kind].tone">
+				<AppIcon :name="LOOKS[notice.kind].icon" :size="18" />
 			</span>
 			<div class="min-w-0 flex-1">
 				<p class="font-bold">{{ titleOf(notice) }}</p>

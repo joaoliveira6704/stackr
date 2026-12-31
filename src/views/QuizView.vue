@@ -3,10 +3,14 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import LoadState from "../components/LoadState.vue";
+import MascotSays from "../components/MascotSays.vue";
 import QuestionRunner from "../components/QuestionRunner.vue";
 import RewardChips from "../components/RewardChips.vue";
 import { useLocalized } from "../content/use-localized";
 import { canOpenLesson } from "../lib/learning";
+import { quizMoment } from "../lib/mascot";
+import { missionForLesson } from "../lib/money-missions";
+import { QUIZ_MINUTES } from "../lib/pacing";
 import type { QuizAnswers } from "../lib/quiz";
 import { useLesson } from "../lib/use-lesson";
 import { type QuizOutcome, useProgressStore } from "../stores/progress";
@@ -40,8 +44,15 @@ const xpLines = computed(() => {
 		: lines;
 });
 
+/** A step with the user's own money that uses what this lesson taught. */
+const mission = computed(() =>
+	outcome.value?.score.passed
+		? missionForLesson(props.lessonId, progress.completedMissions)
+		: null,
+);
+
 function finish(answers: QuizAnswers) {
-	progress.logActivity();
+	progress.logStudy(QUIZ_MINUTES);
 	outcome.value = progress.submitQuiz(
 		props.lessonId,
 		questions.value,
@@ -104,6 +115,7 @@ function finish(answers: QuizAnswers) {
 						}}
 					</p>
 				</div>
+				<MascotSays :moment="quizMoment(outcome.score)" />
 				<div class="flex items-center justify-between border-t border-line pt-4">
 					<p class="font-bold">{{ t("quiz.score") }}</p>
 					<p class="text-title tabular-nums">{{ n(outcome.score.percent) }}%</p>
@@ -135,6 +147,18 @@ function finish(answers: QuizAnswers) {
 							<p class="mt-1 text-sm text-ink">{{ t("quiz.moduleDoneMessage") }}</p>
 						</div>
 						<RewardChips :reward="outcome.moduleReward" />
+					</div>
+				</div>
+				<div v-if="mission" class="card-tint tone-grape flex items-start gap-3" data-mission>
+					<AppIcon name="budget" class="mt-0.5 shrink-0" />
+					<div class="flex flex-col items-start gap-2">
+						<div>
+							<p class="text-sm font-semibold">{{ t("missions.afterLesson") }}</p>
+							<p class="font-bold text-ink">{{ t(`missions.items.${mission}.name`) }}</p>
+						</div>
+						<RouterLink to="/budget" class="btn-secondary btn-sm">
+							{{ t("missions.open") }}
+						</RouterLink>
 					</div>
 				</div>
 				<div class="flex flex-col gap-3 sm:flex-row">

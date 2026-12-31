@@ -6,12 +6,15 @@ import { useI18n } from "vue-i18n";
 import type { BadgeStatus } from "../lib/badges";
 import AppIcon from "./AppIcon.vue";
 import { BADGE_ICONS } from "./icons";
+import ShareButton from "./ShareButton.vue";
 import { BADGE_TONES, TONE_CLASSES } from "./tones";
 
 const props = defineProps<{
 	badges: BadgeStatus[];
 	title: string;
 	subtitle: string;
+	/** Lets earned badges be shared as a picture. */
+	shareable?: boolean;
 }>();
 const { t } = useI18n();
 
@@ -43,7 +46,7 @@ const earnedCount = computed(() => props.badges.filter((badge) => badge.earned).
 				>
 					<AppIcon :name="badge.earned ? BADGE_ICONS[badge.id] : 'lock'" />
 				</span>
-				<div class="min-w-0">
+				<div class="min-w-0 flex-1">
 					<p class="font-bold group-data-locked:text-ink-muted">
 						{{ t(`badges.items.${badge.id}.name`) }}
 					</p>
@@ -51,6 +54,17 @@ const earnedCount = computed(() => props.badges.filter((badge) => badge.earned).
 						{{ badge.earned ? t("badges.earned") : t(`badges.items.${badge.id}.lesson`) }}
 					</p>
 				</div>
+				<ShareButton
+					v-if="shareable && badge.earned"
+					icon-only
+					:label="t('share.badge', { name: t(`badges.items.${badge.id}.name`) })"
+					:file-name="`stackr-${badge.id}.png`"
+					:card="{
+						label: t('share.badgeTitle'),
+						title: t(`badges.items.${badge.id}.name`),
+						detail: t('share.badgeDetail'),
+					}"
+				/>
 			</li>
 		</ul>
 	</section>

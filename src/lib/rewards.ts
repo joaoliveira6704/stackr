@@ -132,6 +132,24 @@ export const CASE_REWARDS = {
  */
 export const CHALLENGE_REWARDS = { xpForRight: 10, xpForAllClues: 5 } as const;
 
+/** The daily review pays for each right answer, and only XP. */
+export const REVIEW_XP_PER_RIGHT = 5;
+
+/** Paid once for each money mission, so it never pays to repeat one. */
+export const MISSION_REWARD: Reward = { xp: 15, stacks: 10 };
+
+/**
+ * Taking the diagnostic pays the same whatever the score, so nobody has a
+ * reason to guess.
+ */
+export const DIAGNOSTIC_REWARD: Reward = { xp: 10, stacks: 0 };
+
+/** The month story pays when it is finished, then a little per new ending. */
+export const STORY_REWARDS = {
+	first: { xp: 40, stacks: 15 },
+	newEnding: { xp: 10, stacks: 0 },
+} as const satisfies Record<string, Reward>;
+
 export const FINAL_REWARD: Reward = { xp: 100, stacks: 50 };
 
 /** Paid once, on top of the lesson reward, when a whole module is finished. */

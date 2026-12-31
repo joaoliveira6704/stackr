@@ -14,7 +14,9 @@ Stackr is a small gamified finance school for young people. A short onboarding q
 
 Phases 0 to 8 are built. Each track has five modules in `db.json`, one more than the GDD planned, with three lessons each, a quiz for every lesson and a practical case for every module. The scam challenges, the badges, the days in a row, the weekly ranking, a dashboard for each track, the final challenge and the certificate all work. The rules, with the sums written out, are in `docs/game-rules.md`.
 
-Two things from the GDD are still missing: the diagnostic quiz at the start of the Strategist track and a public link to share a certificate. The goals below are targets and still need to be measured with real users.
+The Strategist diagnostic, saved days that protect the streak, the daily goal, the daily review, savings goals, money missions, the interactive story and Tostão, the character that talks to the user, came in a later round. Badges and certificates are shared as an image. A public link to a certificate is still missing, because it needs a real server.
+
+Three ideas are kept for later: a practice portfolio, a streak shared with a friend and something that grows with the user. The goals below are targets and still need to be measured with real users.
 
 A few decisions were made on the way. Rewards are paid when a quiz is passed, not when a lesson is read, and only the first time, so nobody can farm XP. A quiz only opens after its lesson is read to the end, and failing closes it until the lesson is read again. Progress is saved on each user's record in `db.json` instead of a separate collection, because json-server cannot look records up by a text id that looks like a number.
 
@@ -78,7 +80,7 @@ All amounts come from the GDD and belong in `src/lib/rewards.ts`.
 | 4 | Investor | 900 |
 | 5 | Stackr Master | 1400 |
 
-The streak counts days in a row with at least one lesson, quiz or review. `logActivity()` stores the date and `updateStreak()` grows the counter, keeps it on the same day and resets it after a missed day. The streak also gives an XP bonus on finished activities, capped at 25%. Day boundaries should use the user's local date, and the date should come from an injectable clock so tests never depend on the real time.
+The streak counts days in a row with at least one lesson, quiz or review. `logActivity()` stores the date and `updateStreak()` grows the counter, keeps it on the same day and resets it after a missed day that no saved day covers. The streak also gives an XP bonus on finished activities, capped at 25%. Day boundaries should use the user's local date, and the date should come from an injectable clock so tests never depend on the real time.
 
 | Badge | How to earn it |
 | --- | --- |
@@ -120,14 +122,14 @@ A profile page shows the badges, level, track, stats and the retake onboarding o
 
 ## Measuring the goals
 
-The GDD sets targets such as 75% of Foundation users finishing all four modules with an average of 70% or more, a 30% average rise between the Strategist diagnostic and final quizzes, over 80% right answers in Arena scam challenges, and 60% of users returning three or more times a week. Most of these can already be computed from `quizResults`, `quizAttempts`, `completedLessons` and `lastActivity`. The Strategist target also needs a diagnostic quiz at the start of the track, which is not in the plan above yet.
+The GDD sets targets such as 75% of Foundation users finishing all four modules with an average of 70% or more, a 30% average rise between the Strategist diagnostic and final quizzes, over 80% right answers in Arena scam challenges, and 60% of users returning three or more times a week. Most of these can already be computed from `quizResults`, `quizAttempts`, `completedLessons` and `lastActivity`. The Strategist target uses the diagnostic before the first lesson, whose questions come back in the final challenge.
 
 ## Open questions to settle before building
 
 A few points in the GDD are unclear or clash with each other, and it is worth deciding them as a group first.
 
-The Strategist diagnostic quiz is mentioned but not described, so its format and length need defining.
+The Strategist diagnostic was mentioned but not described. It is settled now: ten questions that come back in the final challenge.
 
 The level 5 name is "Stackr Master" in both languages. This is settled, so the report should use it too.
 
-Sharing badges and certificates with friends needs a decision on how, since the app has no social features yet.
+Badges and certificates are shared as an image through the share menu of the device, since the app has no social features yet.

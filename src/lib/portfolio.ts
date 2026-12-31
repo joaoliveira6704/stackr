@@ -629,7 +629,7 @@ function parseManualValue(value: unknown): number | null {
 		: null;
 }
 
-function parseRecordIcon(value: unknown): RecordIcon | null {
+export function parseRecordIcon(value: unknown): RecordIcon | null {
 	return RECORD_ICONS.includes(value as RecordIcon)
 		? (value as RecordIcon)
 		: null;

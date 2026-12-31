@@ -3,16 +3,24 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import ChallengeCard from "../components/ChallengeCard.vue";
 import CompoundCard from "../components/CompoundCard.vue";
+import DailyGoalCard from "../components/DailyGoalCard.vue";
+import DailyReviewCard from "../components/DailyReviewCard.vue";
 import GlossaryCard from "../components/GlossaryCard.vue";
 import type { IconName } from "../components/icons";
 import LevelCard from "../components/LevelCard.vue";
 import LoadState from "../components/LoadState.vue";
+import MascotSays from "../components/MascotSays.vue";
 import NextStepCard from "../components/NextStepCard.vue";
 import RankingCard from "../components/RankingCard.vue";
 import StatCard from "../components/StatCard.vue";
+import StoryCard from "../components/StoryCard.vue";
 import type { Tone } from "../components/tones";
 import UserAvatar from "../components/UserAvatar.vue";
+import { todayKey } from "../lib/calendar";
+import { minutesOn } from "../lib/daily-goal";
+import { canReview } from "../lib/daily-review";
 import { nextLessonId } from "../lib/learning";
+import { dashboardMoment } from "../lib/mascot";
 import { estimatePace } from "../lib/pacing";
 import { seesRanking } from "../lib/ranking";
 import { levelProgress } from "../lib/rewards";
@@ -36,6 +44,19 @@ const pace = computed(() => {
 		(lesson) => !progress.completedLessons.includes(lesson.id),
 	);
 	return estimatePace(remainingXp, ahead);
+});
+
+const mascotMoment = computed(() => {
+	const today = todayKey();
+	return dashboardMoment({
+		finishedLessons: progress.completedLessons.length,
+		lessonsToReview: progress.lessonsToReview.length,
+		streak: progress.streak,
+		protectedToday: progress.protectedOn === today,
+		goalDone: minutesOn(progress.studied, today) >= progress.dailyGoal,
+		reviewReady:
+			progress.reviewedOn !== today && canReview(progress.completedLessons),
+	});
 });
 
 const firstName = computed(() => user.value?.name.split(" ")[0] ?? "");
@@ -72,6 +93,8 @@ const stats = computed<Stat[]>(() => [
 			</div>
 		</div>
 
+		<MascotSays :moment="mascotMoment" />
+
 		<LoadState
 			:loading="loading"
 			:error="error"
@@ -85,6 +108,11 @@ const stats = computed<Stat[]>(() => [
 				:cases="data.cases"
 			/>
 		</LoadState>
+
+		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<DailyGoalCard />
+			<DailyReviewCard />
+		</div>
 
 		<section class="card">
 			<h2 class="mb-4 text-sm font-semibold text-ink-muted">
@@ -104,13 +132,16 @@ const stats = computed<Stat[]>(() => [
 
 		<div
 			v-if="track"
-			class="grid grid-cols-1 items-start gap-4"
-			:class="{ 'lg:grid-cols-2': track === 'arena' || showsRanking }"
+			class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2"
 		>
 			<GlossaryCard v-if="track === 'foundation'" />
-			<CompoundCard v-if="track === 'strategist'" />
-			<ChallengeCard :highlighted="track === 'arena'" />
-			<RankingCard v-if="showsRanking && user" :key="track" :user-id="user.id" :track="track" />
+			<CompoundCard v-else-if="track === 'strategist'" />
+			<ChallengeCard v-else highlighted />
+			<div class="flex flex-col gap-4">
+				<ChallengeCard v-if="track !== 'arena'" :highlighted="false" />
+				<StoryCard />
+				<RankingCard v-if="showsRanking && user" :key="track" :user-id="user.id" :track="track" />
+			</div>
 		</div>
 
 		<section class="flex flex-col gap-4">

@@ -22,7 +22,21 @@ interface RiskQuestion {
 	options: string[];
 }
 
-export type OnboardingQuestion = KnowledgeQuestion | RiskQuestion;
+/** Asked on its own, so liking to compete never counts as knowing more. */
+interface CompetitionQuestion {
+	id: string;
+	kind: "competition";
+	options: string[];
+	/** The answer that turns the ranking on. */
+	yesOption: string;
+	/** The answer that turns it off. Any other leaves it to the track. */
+	noOption: string;
+}
+
+export type OnboardingQuestion =
+	| KnowledgeQuestion
+	| RiskQuestion
+	| CompetitionQuestion;
 
 /** Question id mapped to the chosen option id. */
 export type OnboardingAnswers = Record<string, string>;
@@ -66,6 +80,13 @@ export const ONBOARDING_QUESTIONS: OnboardingQuestion[] = [
 		kind: "risk",
 		options: ["ignore", "research", "buyNow"],
 	},
+	{
+		id: "competing",
+		kind: "competition",
+		options: ["withOthers", "ownPace", "notSure"],
+		yesOption: "withOthers",
+		noOption: "ownPace",
+	},
 ];
 
 export interface OnboardingScore {
@@ -85,7 +106,10 @@ export function isBeginner(score: OnboardingScore): boolean {
 	return score.knowledge < STRATEGIST_MIN_KNOWLEDGE;
 }
 
-function pointsFor(question: OnboardingQuestion, answer: string): number {
+function pointsFor(
+	question: KnowledgeQuestion | RiskQuestion,
+	answer: string,
+): number {
 	if (question.kind === "knowledge") {
 		return answer === question.correctOption ? 1 : 0;
 	}
@@ -99,10 +123,21 @@ export function scoreAnswers(
 	const score: OnboardingScore = { knowledge: 0, risk: 0 };
 	for (const question of questions) {
 		const answer = answers[question.id];
-		if (answer === undefined) continue;
+		if (answer === undefined || question.kind === "competition") continue;
 		score[question.kind] += pointsFor(question, answer);
 	}
 	return score;
+}
+
+/** Whether to show the ranking, null when the answer leaves it open. */
+export function rankingChoice(answers: OnboardingAnswers): boolean | null {
+	for (const question of ONBOARDING_QUESTIONS) {
+		if (question.kind !== "competition") continue;
+		const answer = answers[question.id];
+		if (answer === question.yesOption) return true;
+		if (answer === question.noOption) return false;
+	}
+	return null;
 }
 
 // Risk wins over knowledge on purpose: someone who knows the theory but

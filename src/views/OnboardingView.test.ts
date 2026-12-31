@@ -16,9 +16,9 @@ type Wrapper = Awaited<ReturnType<typeof mountAt>>["wrapper"];
 
 // The first option of every question is the careful one, and for the
 // knowledge questions the right answers are listed by position.
-const CAREFUL_EXPERT_PICKS = [0, 2, 1, 0, 0, 0];
-const BEGINNER_PICKS = [3, 3, 3, 1, 0, 0];
-const RISK_LOVER_PICKS = [3, 3, 3, 2, 2, 2];
+const CAREFUL_EXPERT_PICKS = [0, 2, 1, 0, 0, 0, 2];
+const BEGINNER_PICKS = [3, 3, 3, 1, 0, 0, 2];
+const RISK_LOVER_PICKS = [3, 3, 3, 2, 2, 2, 2];
 
 async function answerAll(wrapper: Wrapper, picks: number[]) {
 	await wrapper.get("button.btn-primary").trigger("click");
@@ -77,7 +77,7 @@ describe("OnboardingView", () => {
 		const { wrapper } = await mountForNewcomer();
 		await wrapper.get("button.btn-primary").trigger("click");
 
-		expect(wrapper.text()).toContain("Question 1 of 6");
+		expect(wrapper.text()).toContain("Question 1 of 7");
 	});
 
 	it("shows a blurred explanation of the current question", async () => {
@@ -240,7 +240,7 @@ describe("OnboardingView", () => {
 		await answerAll(wrapper, BEGINNER_PICKS);
 
 		expect(wrapper.text()).toContain("Could not save your track.");
-		expect(wrapper.text()).toContain("Question 6 of 6");
+		expect(wrapper.text()).toContain("Question 7 of 7");
 		expect(useProgressStore().xp).toBe(0);
 	});
 
@@ -252,5 +252,18 @@ describe("OnboardingView", () => {
 		await flushPromises();
 
 		expect(router.currentRoute.value.path).toBe("/dashboard");
+	});
+});
+
+describe("the question about competing", () => {
+	it.each([
+		["shows the ranking to who likes it", 0, true],
+		["hides it from who prefers their own pace", 1, false],
+	])("%s", async (_, competing, shown) => {
+		const { wrapper } = await mountForNewcomer();
+
+		await answerAll(wrapper, [...BEGINNER_PICKS.slice(0, -1), competing]);
+
+		expect(useProgressStore().showRanking).toBe(shown);
 	});
 });

@@ -1,33 +1,22 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../i18n";
 import { SCAMS_FOR_BADGE } from "../lib/badges";
 import { estimatePace } from "../lib/pacing";
 import { MIN_CLUES } from "../lib/scam-challenge";
+import {
+	endingFor,
+	nextScene,
+	openChoices,
+	type StoryStep,
+	storyState,
+} from "../lib/story";
 import { TRACKS } from "../lib/tracks";
-import type {
-	Lesson,
-	Localized,
-	OneOff,
-	PracticalCase,
-	Quiz,
-	ScamCase,
-	TrackContent,
-} from "./types";
+import { realContent } from "../test/real-content";
+import type { Localized, QuizQuestion, Story } from "./types";
 
 // Checks the real lessons and quizzes in db.json, so a typo in the content
 // fails here instead of on someone's screen.
-const db = JSON.parse(
-	readFileSync(resolve(process.cwd(), "db/db.json"), "utf8"),
-) as {
-	tracks: TrackContent[];
-	lessons: Lesson[];
-	quizzes: Quiz[];
-	oneOffs: OneOff[];
-	cases: PracticalCase[];
-	scamCases: ScamCase[];
-};
+const db = realContent;
 
 function isPrice(value: unknown) {
 	return Number.isInteger(value) && (value as number) >= 0;
@@ -173,6 +162,37 @@ describe("content in db.json", () => {
 		}
 	});
 
+	// A right answer that is always the longest, or the shortest, can be picked
+	// without reading the question.
+	it.each(
+		LOCALES,
+	)("does not give right answers away by length in %s", (locale) => {
+		const questions = db.quizzes.flatMap((quiz) => quiz.questions);
+		const lengths = ({ options, correctOptionId }: QuizQuestion) => ({
+			right: options
+				.filter(({ id }) => id === correctOptionId)
+				.map(({ text }) => text[locale].length)[0],
+			wrong: options
+				.filter(({ id }) => id !== correctOptionId)
+				.map(({ text }) => text[locale].length),
+		});
+		const share = (isTell: (question: QuizQuestion) => boolean) =>
+			questions.filter(isTell).length / questions.length;
+
+		expect(
+			share((question) => {
+				const { right, wrong } = lengths(question);
+				return right > Math.max(...wrong);
+			}),
+		).toBeLessThan(0.45);
+		expect(
+			share((question) => {
+				const { right, wrong } = lengths(question);
+				return right < Math.min(...wrong);
+			}),
+		).toBeLessThan(0.45);
+	});
+
 	it("never repeats a quiz question in a practical case", () => {
 		const quizPrompts = db.quizzes.flatMap((quiz) =>
 			quiz.questions.map((question) => question.prompt["pt-PT"]),
@@ -215,5 +235,61 @@ describe("content in db.json", () => {
 
 		expect(pace.lessons).toBe(lessons);
 		expect(pace.fewestSessions).toBeLessThanOrEqual(pace.mostSessions);
+	});
+});
+
+/** Every ending that some mix of choices leads to. */
+function reachableEndings(story: Story): Set<string> {
+	const found = new Set<string>();
+	const play = (steps: StoryStep[]) => {
+		const scene = nextScene(story, steps);
+		const state = storyState(story, steps);
+		if (!scene) {
+			found.add(endingFor(story, state).id);
+			return;
+		}
+		const choices = openChoices(scene, state);
+		expect(choices.length, scene.id).toBeGreaterThanOrEqual(2);
+		for (const choice of choices) play([...steps, { scene, choice }]);
+	};
+	play([]);
+	return found;
+}
+
+describe.each(db.stories)("story $id", (story) => {
+	it("has every text in both languages", () => {
+		const texts = [
+			story.title,
+			story.intro,
+			...[...story.scenes, ...story.endings].flatMap(({ title, text }) => [
+				title,
+				text,
+			]),
+			...story.scenes.flatMap(({ choices }) =>
+				choices.flatMap(({ label, outcome }) => [label, outcome]),
+			),
+		];
+
+		expect(texts.every(isFilledIn)).toBe(true);
+	});
+
+	it("keeps the days in order and only uses flags an earlier choice leaves", () => {
+		const flags = new Set<string>();
+		let day = 0;
+		for (const scene of story.scenes) {
+			expect(scene.day, scene.id).toBeGreaterThanOrEqual(day);
+			day = scene.day;
+			if (scene.onlyIf) expect(flags, scene.id).toContain(scene.onlyIf);
+			for (const { flag } of scene.choices) if (flag) flags.add(flag);
+		}
+		for (const { when } of story.endings) {
+			for (const flag of when.anyFlag ?? []) expect(flags).toContain(flag);
+		}
+	});
+
+	it("can reach every ending, always with a real choice to make", () => {
+		expect([...reachableEndings(story)].sort()).toEqual(
+			story.endings.map(({ id }) => id).sort(),
+		);
 	});
 });

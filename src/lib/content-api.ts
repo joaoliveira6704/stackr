@@ -4,6 +4,7 @@ import type {
 	PracticalCase,
 	Quiz,
 	ScamCase,
+	Story,
 	TrackContent,
 } from "../content/types";
 import { getJson } from "./api";
@@ -70,4 +71,11 @@ export async function fetchQuiz(lessonId: string): Promise<Quiz> {
 
 export function fetchQuizzes(lessonIds: readonly string[]): Promise<Quiz[]> {
 	return Promise.all(lessonIds.map(fetchQuiz));
+}
+
+/** The app has a single story for now, a month on a small salary. */
+export async function fetchStory(): Promise<Story> {
+	const [story] = await getJson<Story[]>("/stories");
+	if (!story) throw new AppError("contentNotFound");
+	return story;
 }

@@ -10,7 +10,9 @@ import { ONBOARDING_PATH } from "./lib/onboarding";
 import BudgetView from "./views/BudgetView.vue";
 import CaseView from "./views/CaseView.vue";
 import ChallengesView from "./views/ChallengesView.vue";
+import DailyReviewView from "./views/DailyReviewView.vue";
 import DashboardView from "./views/DashboardView.vue";
+import DiagnosticView from "./views/DiagnosticView.vue";
 import FinalView from "./views/FinalView.vue";
 import HomeView from "./views/HomeView.vue";
 import LearnView from "./views/LearnView.vue";
@@ -24,6 +26,7 @@ import RegisterView from "./views/RegisterView.vue";
 import ShopView from "./views/ShopView.vue";
 import SignupView from "./views/SignupView.vue";
 import SimulatorView from "./views/SimulatorView.vue";
+import StoryView from "./views/StoryView.vue";
 
 declare module "vue-router" {
 	interface RouteMeta {
@@ -80,6 +83,21 @@ const routes: RouteRecordRaw[] = [
 	{
 		path: "/challenges",
 		component: ChallengesView,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/review",
+		component: DailyReviewView,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/diagnostic",
+		component: DiagnosticView,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/story",
+		component: StoryView,
 		meta: { requiresAuth: true, layout: "app" },
 	},
 	{

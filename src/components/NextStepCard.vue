@@ -4,6 +4,7 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Lesson, PracticalCase, TrackContent } from "../content/types";
 import { useLocalized } from "../content/use-localized";
+import { diagnosticMinutes, offersDiagnostic } from "../lib/diagnostic";
 import { isModuleDone, type NextStep, nextStep } from "../lib/learning";
 import { useProgressStore } from "../stores/progress";
 import AppIcon from "./AppIcon.vue";
@@ -17,7 +18,7 @@ const props = defineProps<{
 }>();
 
 const progress = useProgressStore();
-const { t } = useI18n();
+const { t, n } = useI18n();
 const localized = useLocalized();
 
 const STEP_ICONS: Record<NextStep["kind"], IconName> = {
@@ -90,5 +91,20 @@ const modulesLabel = computed(() =>
 			{{ t(`trackHome.steps.${step.kind}.action`) }}
 			<AppIcon name="arrowRight" :size="18" />
 		</RouterLink>
+		<div
+			v-if="offersDiagnostic(content, progress)"
+			class="card-tint tone-grape flex flex-wrap items-center justify-between gap-4"
+			data-diagnostic
+		>
+			<div>
+				<p class="font-bold">{{ t("diagnostic.cardTitle") }}</p>
+				<p class="text-sm text-ink">
+					{{ t("diagnostic.cardDetail", { minutes: n(diagnosticMinutes(content)) }) }}
+				</p>
+			</div>
+			<RouterLink to="/diagnostic" class="btn-secondary btn-sm">
+				{{ t("diagnostic.start") }}
+			</RouterLink>
+		</div>
 	</section>
 </template>

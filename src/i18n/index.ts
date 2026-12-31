@@ -64,6 +64,7 @@ export type NumberFormatKey = keyof typeof NUMBER_FORMATS;
 const DATETIME_FORMATS = {
 	dayMonth: { day: "numeric", month: "short" },
 	dayMonthYear: { day: "numeric", month: "short", year: "numeric" },
+	monthYear: { month: "long", year: "numeric" },
 	dayMonthTime: {
 		day: "numeric",
 		month: "short",
