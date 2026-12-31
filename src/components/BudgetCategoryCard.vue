@@ -11,7 +11,7 @@ import { type ErrorCode, errorCode } from "../lib/errors";
 import { useBudgetStore } from "../stores/budget";
 import AppIcon from "./AppIcon.vue";
 import { BUDGET_GROUP_ICONS } from "./icons";
-import PaymentSlider from "./PaymentSlider.vue";
+import PaymentProgress from "./PaymentProgress.vue";
 import { BUDGET_GROUP_TONES, paymentColours, TONE_CLASSES } from "./tones";
 
 const props = defineProps<{
@@ -43,13 +43,23 @@ const dueLabel = computed(() =>
 	}),
 );
 
-function updatePaid(amount: number) {
+const canSettle = computed(() => progress.value.state === "left");
+
+function changePaid(change: () => void) {
 	paidError.value = null;
 	try {
-		store.setPaid(props.category.id, amount, props.today);
+		change();
 	} catch (cause) {
 		paidError.value = errorCode(cause);
 	}
+}
+
+function updatePaid(amount: number) {
+	changePaid(() => store.setPaid(props.category.id, amount, props.today));
+}
+
+function settle() {
+	changePaid(() => store.settle(props.category.id, props.today));
 }
 </script>
 
@@ -98,7 +108,7 @@ function updatePaid(amount: number) {
 		<p v-if="category.description" class="text-sm text-ink-muted">{{ category.description }}</p>
 
 		<div class="mt-auto flex flex-col gap-2">
-			<PaymentSlider
+			<PaymentProgress
 				:name="category.name"
 				:paid="spent"
 				:planned="category.planned"
@@ -106,6 +116,18 @@ function updatePaid(amount: number) {
 				:status="status"
 				@change="updatePaid"
 			/>
+			<!-- Stays in place once paid, so the card keeps its height. -->
+			<button
+				v-if="category.planned > 0"
+				type="button"
+				class="btn-primary btn-sm w-full"
+				:disabled="!canSettle"
+				:aria-label="t(canSettle ? 'budget.category.settleLabel' : 'budget.category.settledLabel', { name: category.name })"
+				@click="settle"
+			>
+				<AppIcon name="check" :size="16" />
+				{{ t(canSettle ? "budget.category.settle" : "budget.category.settled") }}
+			</button>
 			<p v-if="paidError" class="text-sm font-semibold text-tangerine-strong" role="alert">
 				{{ t(`errors.${paidError}`) }}
 			</p>

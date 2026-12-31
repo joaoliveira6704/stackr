@@ -30,7 +30,7 @@ bun run dev
 
 ## Content and saved progress
 
-Tracks, lessons and quizzes are stored in `db/db.json` and served by json-server, in both Portuguese and English. Each user's progress, such as XP, Stacks and finished lessons, is saved on their own record in the same file. If you edit `db.json` by hand while the servers are running, restart `bun run dev:all`, because json-server keeps its own copy of the data in memory and would write the old copy back on its next save.
+Tracks, lessons, quizzes, practical cases and scam challenges are stored in `db/db.json` and served by json-server, in both Portuguese and English. Each user's progress, such as XP, Stacks and finished lessons, is saved on their own record in the same file. The rules behind XP, Stacks and the ranking are explained in `docs/game-rules.md`. If you edit `db.json` by hand while the servers are running, restart `bun run dev:all`, because json-server keeps its own copy of the data in memory and would write the old copy back on its next save.
 
 ## Tests
 

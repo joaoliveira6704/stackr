@@ -159,9 +159,9 @@
             "initial": 1016.14,
             "shares": 6,
             "quote": {
-              "price": 159.34,
+              "price": 165.12,
               "currency": "EUR",
-              "time": 1795192549000,
+              "time": 1795447153000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -208,9 +208,9 @@
             "initial": 120,
             "shares": 3.21027287,
             "quote": {
-              "price": 31.98,
+              "price": 33.605,
               "currency": "EUR",
-              "time": 1795192710000,
+              "time": 1795447140000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -241,10 +241,10 @@
             "initial": 150,
             "shares": 2.20396574,
             "quote": {
-              "price": 52.47,
+              "price": 54.6,
               "currency": "GBP",
-              "time": 1795192500000,
-              "rateToEur": 1.1928
+              "time": 1795447150000,
+              "rateToEur": 1.1948
             },
             "manualValue": null,
             "startDate": "2026-11-22",
@@ -302,9 +302,9 @@
             "initial": 120,
             "shares": 3.98208063,
             "quote": {
-              "price": 28.335,
+              "price": 28.955,
               "currency": "EUR",
-              "time": 1795192560000,
+              "time": 1795447043000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -13358,6 +13358,1993 @@
       "id": "oneoff-first-job",
       "lessonId": "oneoff-first-job",
       "price": 45
+    }
+  ],
+  "cases": [
+    {
+      "id": "foundation-budget-case",
+      "trackId": "foundation",
+      "moduleId": "foundation-budget",
+      "title": {
+        "pt-PT": "O frigorífico avariou",
+        "en": "The fridge broke down"
+      },
+      "situation": {
+        "pt-PT": "O Rodrigo ganha 1000 € por mês. Gasta 550 € em necessidades, 300 € em desejos e guarda 150 €. Já tem 600 € num fundo de emergência. Hoje o frigorífico avariou e um novo custa 400 €.",
+        "en": "Rodrigo earns 1000 € a month. He spends 550 € on needs, 300 € on wants and saves 150 €. He already has 600 € in an emergency fund. Today the fridge broke and a new one costs 400 €."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Como deve pagar o frigorífico?",
+            "en": "How should he pay for the fridge?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "A prestações, para deixar o fundo de emergência intacto",
+                "en": "In instalments, to leave the emergency fund untouched"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Com o fundo de emergência",
+                "en": "With the emergency fund"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Espera três meses até juntar o valor com a poupança normal",
+                "en": "Wait three months until his usual savings cover it"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Um frigorífico avariado é urgente, necessário e inesperado. É para isto que o fundo existe. Pagar a crédito custava juros sem necessidade.",
+            "en": "A broken fridge is urgent, necessary and unexpected. This is what the fund is for. Paying on credit would cost interest for no reason."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Sobram 200 € no fundo. O que faz mais sentido no mês seguinte?",
+            "en": "The fund is down to 200 €. What makes most sense next month?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Baixar os desejos e reforçar o fundo primeiro",
+                "en": "Cut back on wants and refill the fund first"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Manter tudo igual, porque o azar não se repete no mesmo ano",
+                "en": "Keep everything the same, since bad luck does not strike twice in a year"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Investir os 150 € para recuperar o dinheiro mais depressa",
+                "en": "Invest the 150 € to win the money back faster"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "O fundo voltou a ficar curto e ele poupa 15%, abaixo dos 20% da regra. Os desejos são a parte mais fácil de cortar por uns meses.",
+            "en": "The fund is short again and he saves 15%, under the 20% in the rule. Wants are the easiest part to cut for a few months."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation-debt-case",
+      "trackId": "foundation",
+      "moduleId": "foundation-debt",
+      "title": {
+        "pt-PT": "Duas dívidas, um subsídio",
+        "en": "Two debts, one bonus"
+      },
+      "situation": {
+        "pt-PT": "A Inês recebeu 500 € de subsídio. Deve 500 € num cartão de crédito com 16% de juros ao ano e 2000 € num crédito com 6%. Paga sempre as prestações mínimas.",
+        "en": "Inês got a 500 € bonus. She owes 500 € on a credit card at 16% interest a year and 2000 € on a loan at 6%. She always makes the minimum payments."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Onde poupa mais juros com os 500 €?",
+            "en": "Where do the 500 € save her the most interest?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "No crédito de 2000 €, porque é a dívida maior das duas",
+                "en": "On the 2000 € loan, because it is the bigger of the two"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Metade em cada dívida, para as duas descerem ao mesmo ritmo",
+                "en": "Half on each debt, so both go down at the same pace"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "No cartão",
+                "en": "On the card"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Cada euro no cartão evita 16% de juros, contra 6% no crédito. O que conta é a taxa, não o tamanho da dívida.",
+            "en": "Each euro on the card avoids 16% interest, against 6% on the loan. What counts is the rate, not the size of the debt."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O cartão ficou a zero. Pagava 40 € por mês nele. E agora?",
+            "en": "The card is at zero. She used to pay 40 € a month on it. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Usa os 40 € em compras pequenas, já que se livrou da dívida mais cara",
+                "en": "Spend the 40 € on small things, now the costliest debt is gone"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Junta os 40 € à prestação do crédito",
+                "en": "Add the 40 € to the loan payment"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Pede um limite maior no cartão para ter mais folga em emergências",
+                "en": "Ask for a higher card limit to have more room in emergencies"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "O dinheiro já estava previsto no orçamento. Passá-lo para a dívida seguinte acaba com ela mais cedo e com menos juros.",
+            "en": "The money was already in the budget. Moving it to the next debt clears it sooner and with less interest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation-banking-case",
+      "trackId": "foundation",
+      "moduleId": "foundation-banking",
+      "title": {
+        "pt-PT": "A conta do Tomás",
+        "en": "Tomás's account"
+      },
+      "situation": {
+        "pt-PT": "O Tomás tem 3000 € na conta à ordem e paga 5 € por mês de manutenção. Gasta cerca de 700 € por mês. Outro banco oferece conta sem comissões e um depósito a 12 meses com 2% ao ano, que pode levantar antes perdendo os juros.",
+        "en": "Tomás has 3000 € in his current account and pays a 5 € monthly fee. He spends about 700 € a month. Another bank offers a free account and a 12 month deposit at 2% a year, which he can break early by losing the interest."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Quanto poupa por ano só por mudar para a conta sem comissões?",
+            "en": "How much does he save a year just by moving to the free account?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "60 €",
+                "en": "60 €"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "5 €",
+                "en": "5 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Nada, porque as comissões não mexem no saldo",
+                "en": "Nothing, because fees do not touch the balance"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "São 5 € vezes 12 meses. Parece pouco por mês, mas é o mesmo que o juro de um ano sobre 3000 € a 2%, antes de impostos.",
+            "en": "It is 5 € times 12 months. It looks small each month, yet it equals a year of interest on 3000 € at 2%, before tax."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Que divisão dos 3000 € faz mais sentido?",
+            "en": "Which split of the 3000 € makes most sense?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Tudo no depósito, porque o dinheiro na conta à ordem não rende nada",
+                "en": "All in the deposit, because money in the current account earns nothing"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Tudo na conta à ordem, porque um depósito pode perder o que lá puseste",
+                "en": "All in the current account, because a deposit can lose what you put in"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Uma parte na conta para as despesas, o resto no depósito",
+                "en": "Part in the account for spending, the rest in the deposit"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Precisa de dinheiro à mão para o mês e para imprevistos. O resto pode render. Em Portugal, os depósitos estão garantidos até 100 000 € por pessoa e por banco.",
+            "en": "He needs cash at hand for the month and for surprises. The rest can earn interest. In Portugal deposits are guaranteed up to 100,000 € per person and per bank."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation-goals-case",
+      "trackId": "foundation",
+      "moduleId": "foundation-goals",
+      "title": {
+        "pt-PT": "A carta de condução",
+        "en": "The driving licence"
+      },
+      "situation": {
+        "pt-PT": "O Rodrigo quer 900 € para tirar a carta daqui a 9 meses. Consegue guardar 70 € por mês e já tem 180 €.",
+        "en": "Rodrigo wants 900 € for his driving licence in 9 months. He can save 70 € a month and already has 180 €."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Ao ritmo atual, chega lá a tempo?",
+            "en": "At this pace, does he get there in time?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Sim, sobram-lhe 30 € ao fim dos nove meses",
+                "en": "Yes, with 30 € left over after the nine months"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Não, faltam 90 €",
+                "en": "No, he is 90 € short"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Não, faltam 270 €",
+                "en": "No, he is 270 € short"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Nove meses a 70 € são 630 €. Com os 180 € que já tem, chega a 810 €. Faltam 90 €.",
+            "en": "Nine months at 70 € is 630 €. With the 180 € he has, that makes 810 €. He is 90 € short."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O que resolve o problema sem arriscar o dinheiro?",
+            "en": "What fixes it without putting the money at risk?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Guardar 80 € por mês",
+                "en": "Save 80 € a month"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Comprar uma criptomoeda com os 180 € e esperar que suba até lá",
+                "en": "Buy crypto with the 180 € and hope it goes up by then"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Decidir no último mês, quando souber ao certo quanto falta",
+                "en": "Decide in the last month, once he knows exactly how much is missing"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "Faltam 90 € em 9 meses, ou seja, mais 10 € por mês. Dinheiro com data marcada e próxima não deve ficar sujeito a quedas.",
+            "en": "He needs 90 € more over 9 months, so 10 € more a month. Money with a close deadline should not be exposed to price drops."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foundation-taxes-case",
+      "trackId": "foundation",
+      "moduleId": "foundation-taxes",
+      "title": {
+        "pt-PT": "O primeiro IRS da Marta",
+        "en": "Marta's first tax return"
+      },
+      "situation": {
+        "pt-PT": "Ao longo do ano, a empresa da Marta descontou-lhe 1200 € de IRS no salário. Feitas as contas, o imposto do ano ficou em 950 €. Ela esqueceu-se de dar o NIF em quase todas as faturas.",
+        "en": "Over the year Marta's employer held back 1200 € of income tax from her pay. Her actual tax for the year came to 950 €. She forgot to give her tax number on almost every invoice."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "O que acontece quando entrega a declaração?",
+            "en": "What happens when she files her return?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Paga mais 950 €, porque os descontos do salário são outro imposto",
+                "en": "She pays another 950 €, because what was held back is a separate tax"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Paga 250 €, porque descontou acima do que devia ao Estado",
+                "en": "She pays 250 €, because more was held back than she owed"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Recebe 250 €",
+                "en": "She gets 250 € back"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Já adiantou 1200 € e só devia 950 €. O reembolso é a devolução do que pagou a mais, não um prémio.",
+            "en": "She already paid 1200 € up front and only owed 950 €. A refund is her own extra money coming back, not a prize."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O que pode fazer para pagar menos imposto no próximo ano?",
+            "en": "What can she do to pay less tax next year?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Dar o NIF nas compras e confirmar as faturas",
+                "en": "Give her tax number and check the invoices"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Gastar mais em tudo, porque qualquer despesa baixa o imposto por inteiro",
+                "en": "Spend more on everything, because any expense comes off the tax in full"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Pedir à empresa para descontar menos, o que baixa o imposto do ano",
+                "en": "Ask her employer to hold back less, which lowers the tax for the year"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "Faturas com NIF contam para deduções, com limites. Gastar para deduzir sai sempre mais caro, e descontar menos só muda quando pagas.",
+            "en": "Invoices with a tax number count towards deductions, up to a limit. Spending to deduct always costs more, and holding back less only changes when you pay."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategist-growth-case",
+      "trackId": "strategist",
+      "moduleId": "strategist-growth",
+      "title": {
+        "pt-PT": "O dinheiro parado da Sara",
+        "en": "Sara's idle money"
+      },
+      "situation": {
+        "pt-PT": "A Sara tem 10 000 € na conta à ordem, sem juros. A inflação está em 3% ao ano. Não vai precisar de 6000 € nos próximos 15 anos. Os outros 4000 € são o fundo de emergência.",
+        "en": "Sara has 10,000 € in a current account with no interest. Inflation is 3% a year. She will not need 6000 € for the next 15 years. The other 4000 € are her emergency fund."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Ao fim de um ano, o que mudou nos 10 000 €?",
+            "en": "After one year, what has changed about the 10,000 €?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Nada, porque o saldo da conta é exatamente o mesmo",
+                "en": "Nothing, because the account balance is exactly the same"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Compram menos cerca de 300 €",
+                "en": "They buy about 300 € less"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Passaram a 9700 €, porque o banco desconta a inflação ao saldo",
+                "en": "They became 9700 €, because the bank takes inflation off the balance"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "O saldo não mexe, mas os preços subiram 3%. O que perdeu foi poder de compra.",
+            "en": "The balance does not move, but prices went up 3%. What she lost is buying power."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O que faz mais sentido para tirar partido dos juros compostos?",
+            "en": "What makes most sense to benefit from compound interest?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Investir os 10 000 € inteiros, porque o tempo compensa sempre",
+                "en": "Invest the whole 10,000 €, because time always makes up for it"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Esperar uns anos até perceber tudo e depois investir os 6000 €",
+                "en": "Wait a few years until she knows it all, then invest the 6000 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Investir os 6000 € a longo prazo e manter o fundo à mão",
+                "en": "Invest the 6000 € for the long run and keep the fund at hand"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Os 6000 € têm 15 anos para crescer sobre o próprio crescimento. O fundo tem de estar disponível, mesmo que perca um pouco para a inflação.",
+            "en": "The 6000 € have 15 years to grow on their own growth. The fund must stay available, even if it loses a little to inflation."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategist-etfs-case",
+      "trackId": "strategist",
+      "moduleId": "strategist-etfs",
+      "title": {
+        "pt-PT": "Dois fundos parecidos",
+        "en": "Two similar funds"
+      },
+      "situation": {
+        "pt-PT": "A Sara compara dois ETFs que seguem o mesmo índice mundial. O A cobra 0,20% ao ano e o B cobra 0,60%. Ela já tem um terceiro fundo só de empresas de tecnologia americanas.",
+        "en": "Sara compares two ETFs that follow the same world index. A charges 0.20% a year and B charges 0.60%. She already owns a third fund with only American tech companies."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Com 10 000 € investidos, quanto custa a mais o B por ano?",
+            "en": "With 10,000 € invested, how much more does B cost a year?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Cerca de 40 €",
+                "en": "About 40 €"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Cerca de 4 €",
+                "en": "About 4 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Nada, porque a comissão só se paga quando se vende",
+                "en": "Nothing, because the fee is only paid when you sell"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "A diferença é de 0,40%, ou seja, 40 € por ano. O índice é o mesmo, por isso está a pagar mais pelo mesmo.",
+            "en": "The gap is 0.40%, so 40 € a year. The index is the same, so she would pay more for the same thing."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Juntar o ETF mundial ao fundo de tecnologia diversifica a carteira?",
+            "en": "Does adding the world ETF to the tech fund diversify her portfolio?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Sim, e por completo, porque passa a ter dois fundos diferentes",
+                "en": "Yes, completely, because she now has two different funds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Em parte, porque as mesmas empresas aparecem nos dois",
+                "en": "Partly, because the same companies are in both"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Não, um índice mundial não inclui empresas americanas",
+                "en": "No, a world index does not include American companies"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "O índice mundial traz outros países e setores, mas as grandes tecnológicas americanas pesam muito nele. Contar fundos não chega, é preciso ver o que têm dentro.",
+            "en": "The world index adds other countries and sectors, but big American tech weighs a lot in it. Counting funds is not enough, you have to look inside."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategist-plan-case",
+      "trackId": "strategist",
+      "moduleId": "strategist-plan",
+      "title": {
+        "pt-PT": "A bolsa caiu 25%",
+        "en": "The market fell 25%"
+      },
+      "situation": {
+        "pt-PT": "A Sara investe 150 € todos os meses. O plano dela é 80% ações e 20% obrigações, para daqui a 20 anos. A bolsa caiu 25% e a carteira está agora com 74% de ações.",
+        "en": "Sara invests 150 € every month. Her plan is 80% shares and 20% bonds, for 20 years from now. The market fell 25% and her portfolio is now 74% shares."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "O que faz com os 150 € deste mês?",
+            "en": "What does she do with this month's 150 €?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Investe em ações, como pede o plano",
+                "en": "Put them into shares, as the plan asks"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Guarda-os até a bolsa voltar ao valor de antes da queda",
+                "en": "Hold them until the market is back to where it was"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Compra obrigações, porque foram as que se portaram melhor agora",
+                "en": "Buy bonds, because they did better this time"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "As ações estão abaixo dos 80%. O reforço mensal repõe o equilíbrio sem ter de vender nada.",
+            "en": "Shares are below 80%. The monthly amount brings the balance back without selling anything."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Um colega diz para vender tudo e voltar a entrar quando acalmar. Qual é o maior problema?",
+            "en": "A colleague says to sell everything and get back in when it calms down. What is the main problem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Vender ações é proibido enquanto a bolsa está em queda",
+                "en": "Selling shares is not allowed while the market is falling"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Não há problema, desde que volte a comprar ao mesmo preço",
+                "en": "There is none, as long as she buys back at the same price"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Fixa a perda e arrisca perder a recuperação",
+                "en": "It locks in the loss and may miss the recovery"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Precisava de acertar duas vezes, na saída e na entrada. Os melhores dias aparecem muitas vezes perto dos piores.",
+            "en": "She would have to be right twice, getting out and getting in. The best days often come close to the worst ones."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategist-bonds-case",
+      "trackId": "strategist",
+      "moduleId": "strategist-bonds",
+      "title": {
+        "pt-PT": "Os juros subiram",
+        "en": "Rates went up"
+      },
+      "situation": {
+        "pt-PT": "O Paulo comprou uma obrigação de 1000 € a 5 anos que paga 2% ao ano. Um ano depois, obrigações novas parecidas pagam 4%.",
+        "en": "Paulo bought a 5 year bond for 1000 € that pays 2% a year. One year later, similar new bonds pay 4%."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Se quiser vender a dele hoje, o que deve esperar?",
+            "en": "If he wants to sell his today, what should he expect?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Os mesmos 1000 €, porque o valor está escrito na obrigação",
+                "en": "The same 1000 €, because the value is written on the bond"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Menos de 1000 €",
+                "en": "Less than 1000 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Mais de 1000 €, porque as taxas de juro estão mais altas",
+                "en": "More than 1000 €, because interest rates are higher"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Ninguém paga 1000 € por uma obrigação a 2% se há novas a 4%. O preço da antiga desce até compensar.",
+            "en": "No one pays 1000 € for a 2% bond when new ones pay 4%. The old one's price falls until it makes up for that."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Se a guardar até ao fim e o emissor cumprir, o que recebe?",
+            "en": "If he keeps it to the end and the issuer pays, what does he get?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "O valor de mercado que a obrigação tiver nesse dia",
+                "en": "Whatever the bond is worth on the market that day"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Os juros passam a 4%, porque acompanham as obrigações novas",
+                "en": "Its interest moves to 4%, because it follows the new bonds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Os 2% por ano e os 1000 € no fim",
+                "en": "The 2% a year and the 1000 € at the end"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "A descida do preço só pesa se vender antes. Até ao fim, o risco principal é o emissor não pagar.",
+            "en": "The lower price only matters if he sells early. Up to the end, the main risk is the issuer not paying."
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategist-retirement-case",
+      "trackId": "strategist",
+      "moduleId": "strategist-retirement",
+      "title": {
+        "pt-PT": "O PPR do Nuno",
+        "en": "Nuno's retirement plan"
+      },
+      "situation": {
+        "pt-PT": "O Nuno tem 30 anos e quer juntar para a reforma. Também conta dar entrada para uma casa daqui a 3 anos. O banco sugeriu pôr tudo num PPR que cobra 2% ao ano, por causa do benefício no IRS.",
+        "en": "Nuno is 30 and wants to save for retirement. He also plans a house deposit in 3 years. His bank suggested putting everything into a PPR, a Portuguese retirement plan, that charges 2% a year, because of the tax benefit."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "O dinheiro da entrada da casa deve ir para o PPR?",
+            "en": "Should the house deposit money go into the PPR?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Não, vai precisar dele cedo demais",
+                "en": "No, he will need it too soon"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Sim, o benefício no IRS compensa sempre, seja qual for o prazo",
+                "en": "Yes, the tax benefit is always worth it, whatever the timeframe"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Sim, porque num PPR o valor investido nunca pode descer",
+                "en": "Yes, because the amount in a PPR can never go down"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "Levantar fora das condições previstas pode obrigar a devolver o benefício com penalização, e muitos PPR podem perder valor em 3 anos.",
+            "en": "Taking money out outside the allowed cases can mean paying the tax benefit back with a penalty, and many PPRs can lose value over 3 years."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Para a reforma, o que deve comparar antes de escolher o PPR?",
+            "en": "For retirement, what should he compare before choosing the PPR?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Só o valor do benefício no IRS, que é igual para o ano todo",
+                "en": "Only the size of the tax benefit, which is the same all year"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Custos, risco e resultados de vários PPR",
+                "en": "Costs, risk and results of several PPRs"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "O brinde de adesão e se o balcão fica perto de casa",
+                "en": "The welcome gift and whether the branch is close to home"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Em 35 anos, 2% ao ano de custos come uma fatia enorme. O benefício fiscal ajuda, mas não salva um produto caro.",
+            "en": "Over 35 years, 2% a year in costs eats a huge slice. The tax benefit helps, but it does not rescue an expensive product."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-risk-case",
+      "trackId": "arena",
+      "moduleId": "arena-risk",
+      "title": {
+        "pt-PT": "O grupo do Tiago",
+        "en": "Tiago's group"
+      },
+      "situation": {
+        "pt-PT": "O Tiago tem 2000 € de poupanças e nenhum fundo de emergência. Num grupo de mensagens prometem 15% por mês, garantidos, e mostram capturas de ecrã de ganhos. O lugar está reservado só até à meia-noite.",
+        "en": "Tiago has 2000 € in savings and no emergency fund. A chat group promises 15% a month, guaranteed, and shows screenshots of profits. His spot is only held until midnight."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Qual é o sinal mais forte de que deve parar?",
+            "en": "What is the strongest sign that he should stop?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "O grupo ser numa aplicação de mensagens e não num site",
+                "en": "The group being on a chat app and not on a website"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "As capturas de ecrã terem fraca qualidade de imagem",
+                "en": "The screenshots having poor image quality"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Um ganho alto garantido, com prazo a acabar",
+                "en": "A high guaranteed profit with a deadline"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Ganho alto e garantia não existem juntos. O prazo serve para não te dar tempo de confirmar.",
+            "en": "High profit and a guarantee do not go together. The deadline is there so you have no time to check."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O Tiago para e confirma. O que ganha com isso?",
+            "en": "Tiago stops and checks. What does he gain?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Perde a oportunidade, porque ofertas boas nunca voltam a aparecer",
+                "en": "He loses the chance, because good offers never come back"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Mantém os 2000 €",
+                "en": "He keeps the 2000 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Nada, porque só arriscando é que saberia se era verdade",
+                "en": "Nothing, because only by trying would he know if it was true"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Confirmar custa uns minutos. Não confirmar podia custar tudo o que tem, e sem fundo de emergência.",
+            "en": "Checking costs a few minutes. Not checking could cost all he has, with no emergency fund."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-leverage-case",
+      "trackId": "arena",
+      "moduleId": "arena-leverage",
+      "title": {
+        "pt-PT": "Alavancagem de 10 para 1",
+        "en": "Ten to one leverage"
+      },
+      "situation": {
+        "pt-PT": "O Tiago pôs 200 € num CFD com alavancagem de 10 para 1. Controla assim uma posição de 2000 €. A ação desceu 6% num dia.",
+        "en": "Tiago put 200 € into a CFD with 10 to 1 leverage. That gives him a 2000 € position. The share fell 6% in a day."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "Quanto perdeu dos 200 €?",
+            "en": "How much of the 200 € did he lose?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "120 €",
+                "en": "120 €"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "12 €",
+                "en": "12 €"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "6 €",
+                "en": "6 €"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "São 6% sobre 2000 €, não sobre 200 €. Uma descida pequena levou 60% do dinheiro dele.",
+            "en": "It is 6% of 2000 €, not of 200 €. A small drop took 60% of his money."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Quer recuperar e pensa em pôr mais 500 € na mesma posição. O que o protege melhor?",
+            "en": "He wants it back and thinks of adding 500 € to the same position. What protects him best?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Aumentar a alavancagem, para precisar de uma subida mais pequena",
+                "en": "More leverage, so he needs a smaller rise"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Tirar a stop-loss, para a posição ter tempo de voltar a subir",
+                "en": "Remove the stop-loss, so the position has time to come back"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Parar e definir quanto aceita perder",
+                "en": "Stop and set how much he accepts losing"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Reforçar para recuperar é uma decisão tomada pela perda, não pelo investimento. O limite define-se antes, com a cabeça fria.",
+            "en": "Adding more to win it back is a choice made by the loss, not by the investment. Limits are set beforehand, with a cool head."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-crypto-case",
+      "trackId": "arena",
+      "moduleId": "arena-crypto",
+      "title": {
+        "pt-PT": "A chave da carteira",
+        "en": "The wallet key"
+      },
+      "situation": {
+        "pt-PT": "A Beatriz tem 800 € em criptomoedas numa carteira própria. Recebeu uma mensagem do suporte a dizer que a conta vai ser bloqueada. Pedem as 12 palavras de recuperação para confirmar que é ela.",
+        "en": "Beatriz has 800 € in crypto in her own wallet. She got a message from support saying her account will be blocked. They ask for her 12 recovery words to confirm it is her."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "O que deve fazer?",
+            "en": "What should she do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Enviar só metade das palavras, para provar quem é sem correr riscos",
+                "en": "Send only half the words, to prove who she is without risk"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Não enviar nada e abrir a aplicação oficial",
+                "en": "Send nothing and open the official app"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Enviar as palavras e mudar a palavra-passe logo a seguir",
+                "en": "Send the words and change her password right after"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "Quem tem as palavras tem o dinheiro, e nenhum suporte verdadeiro as pede. Vai sempre tu à aplicação oficial.",
+            "en": "Whoever has the words has the money, and no real support asks for them. Always go to the official app yourself."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Um amigo diz que uma moeda nova vai multiplicar por dez. Ela tem 800 € que não pode perder. E então?",
+            "en": "A friend says a new coin will go up ten times. She has 800 € she cannot afford to lose. So?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Não investe esse dinheiro",
+                "en": "She does not invest that money"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Investe tudo, porque com pouco dinheiro o ganho não se nota",
+                "en": "She invests it all, because with little money the gain is too small"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Investe metade, porque dividir ao meio é sempre um risco aceitável",
+                "en": "She invests half, because splitting it in two is always an acceptable risk"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "A primeira pergunta não é quanto pode ganhar, é se pode perder. Se a resposta é não, a conversa acaba aí.",
+            "en": "The first question is not how much she can win, it is whether she can lose it. If the answer is no, it ends there."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-mindset-case",
+      "trackId": "arena",
+      "moduleId": "arena-mindset",
+      "title": {
+        "pt-PT": "Três ganhos seguidos",
+        "en": "Three wins in a row"
+      },
+      "situation": {
+        "pt-PT": "O Tiago acertou em três ações seguidas e ganhou 90 €. Agora quer pôr na próxima cinco vezes mais do que o habitual, porque sente que percebeu o mercado. No grupo dele estão todos a comprar a mesma ação.",
+        "en": "Tiago got three shares right in a row and made 90 €. Now he wants to put five times his usual amount into the next one, because he feels he understands the market. Everyone in his group is buying the same share."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "O que provam os três acertos?",
+            "en": "What do the three wins prove?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Que tem um método, porque a sorte não acerta três vezes",
+                "en": "That he has a method, since luck does not hit three times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Que a próxima vai falhar, porque a sorte tem de equilibrar",
+                "en": "That the next one will fail, because luck has to even out"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Muito pouco, são poucos casos",
+                "en": "Very little, it is a small sample"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Acertar três vezes ao calhas acontece uma vez em cada oito. A próxima não depende das anteriores, nem para bem nem para mal.",
+            "en": "Three right by pure chance happens one time in eight. The next one does not depend on the earlier ones, for better or worse."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "Qual é a melhor forma de decidir?",
+            "en": "What is the best way to decide?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Manter o valor habitual e escrever porque compra",
+                "en": "Keep his usual amount and write down why he is buying"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Seguir o grupo, porque tantas pessoas não se enganam ao mesmo tempo",
+                "en": "Follow the group, because so many people cannot all be wrong"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Comprar depressa, antes que os outros façam subir mais o preço",
+                "en": "Buy fast, before the others push the price higher"
+              }
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": {
+            "pt-PT": "Um valor fixo limita o estrago de um erro. Escrever o motivo mostra se há uma razão ou só entusiasmo.",
+            "en": "A fixed amount limits the damage of a mistake. Writing down the reason shows whether there is one or just excitement."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arena-stocks-case",
+      "trackId": "arena",
+      "moduleId": "arena-stocks",
+      "title": {
+        "pt-PT": "A ação barata",
+        "en": "The cheap share"
+      },
+      "situation": {
+        "pt-PT": "A ação da empresa X custa 2 € e a da Y custa 200 €. A X tem prejuízo há três anos e muita dívida. A Y tem lucros estáveis. Saiu uma notícia a dizer que a X pode ser comprada por outra empresa, e já subiu 40% hoje.",
+        "en": "A share of company X costs 2 € and one of Y costs 200 €. X has lost money for three years and has a lot of debt. Y has steady profits. News came out that X may be bought by another company, and it is already up 40% today."
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "pt-PT": "A ação da X é mais barata do que a da Y?",
+            "en": "Is X's share cheaper than Y's?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Sim, custa cem vezes menos e por isso tem mais espaço para subir",
+                "en": "Yes, it costs a hundred times less, so it has more room to grow"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "O preço sozinho não diz",
+                "en": "The price alone does not tell"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "Não, uma ação de 200 € é sempre a melhor compra das duas",
+                "en": "No, a 200 € share is always the better buy of the two"
+              }
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": {
+            "pt-PT": "O preço depende de em quantas ações a empresa está dividida. Para saber se é cara, compara-o com os lucros e a dívida.",
+            "en": "The price depends on how many shares the company is split into. To know if it is expensive, compare it with profits and debt."
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": {
+            "pt-PT": "O que deves confirmar antes de comprar por causa da notícia?",
+            "en": "What should you check before buying because of the news?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-PT": "Quantas pessoas a partilharam nas redes sociais desde manhã",
+                "en": "How many people have shared it on social media since the morning"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-PT": "Se ainda vais a tempo de apanhar a subida de hoje",
+                "en": "Whether you are still in time to catch today's rise"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-PT": "A fonte, e se o preço já a reflete",
+                "en": "The source, and whether the price already reflects it"
+              }
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": {
+            "pt-PT": "Uma subida de 40% quer dizer que muita gente já reagiu. Se a notícia for falsa ou o negócio cair, o preço pode voltar atrás depressa.",
+            "en": "A 40% rise means many people have already reacted. If the news is false or the deal falls through, the price can drop back fast."
+          }
+        }
+      ]
+    }
+  ],
+  "scamCases": [
+    {
+      "id": "friend-tip",
+      "channel": {
+        "pt-PT": "Mensagem",
+        "en": "Message"
+      },
+      "sender": {
+        "pt-PT": "João, teu amigo",
+        "en": "João, a friend"
+      },
+      "message": {
+        "pt-PT": "Entrei nisto ontem e já ganhei 300 €! É 20% por semana, garantido. Só há lugar até daqui a um minuto. Manda 500 € para este IBAN que eu trato do resto.",
+        "en": "I joined yesterday and already made 300 €! It is 20% a week, guaranteed. Spots close in one minute. Send 500 € to this IBAN and I will do the rest."
+      },
+      "atStake": 500,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ligar ao João",
+            "en": "Call João"
+          },
+          "finding": {
+            "pt-PT": "O João atende e não sabe de nada. Perdeu o acesso à conta esta manhã.",
+            "en": "João picks up and knows nothing about it. He lost access to his account this morning."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Fazer as contas ao ganho",
+            "en": "Do the maths on the profit"
+          },
+          "finding": {
+            "pt-PT": "20% por semana transformava 500 € em mais de 6 milhões num ano. Ninguém paga isso.",
+            "en": "20% a week would turn 500 € into over 6 million in a year. Nobody pays that."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver o nome no IBAN",
+            "en": "Check the name on the IBAN"
+          },
+          "finding": {
+            "pt-PT": "A conta está em nome de uma pessoa que não conheces.",
+            "en": "The account belongs to someone you do not know."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Uma chamada de dois minutos salvou 500 €. O minuto a contar era a arma da burla: quem faz uma pausa para confirmar, ganha.",
+        "en": "A two minute call saved 500 €. The ticking minute was the scam's weapon: whoever stops to check, wins."
+      }
+    },
+    {
+      "id": "bank-block",
+      "channel": {
+        "pt-PT": "SMS",
+        "en": "Text message"
+      },
+      "sender": {
+        "pt-PT": "O teu banco",
+        "en": "Your bank"
+      },
+      "message": {
+        "pt-PT": "A sua conta será bloqueada hoje. Confirme já os seus dados em banco-seguro-pt.example para evitar o bloqueio.",
+        "en": "Your account will be blocked today. Confirm your details now at banco-seguro-pt.example to avoid it."
+      },
+      "atStake": 1200,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ler o endereço com atenção",
+            "en": "Read the address closely"
+          },
+          "finding": {
+            "pt-PT": "Não é o site do teu banco. Só tem um nome parecido.",
+            "en": "It is not your bank's website. It only has a similar name."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Abrir a aplicação do banco",
+            "en": "Open your bank's app"
+          },
+          "finding": {
+            "pt-PT": "Está tudo normal. Não há nenhum aviso.",
+            "en": "Everything is normal. There is no warning."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Procurar a mensagem na conversa",
+            "en": "Look at the message thread"
+          },
+          "finding": {
+            "pt-PT": "Aparece na mesma conversa que os SMS verdadeiros, mas o nome do remetente pode ser falsificado.",
+            "en": "It shows in the same thread as real texts, but a sender name can be faked."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "O banco não pede dados por SMS. Vai sempre tu à aplicação, nunca pela ligação da mensagem.",
+        "en": "Banks do not ask for details by text. Always open the app yourself, never the link in the message."
+      }
+    },
+    {
+      "id": "deposit-offer",
+      "channel": {
+        "pt-PT": "Email",
+        "en": "Email"
+      },
+      "sender": {
+        "pt-PT": "O teu banco",
+        "en": "Your bank"
+      },
+      "message": {
+        "pt-PT": "Já pode consultar na aplicação o novo depósito a 12 meses, com 2% ao ano. A campanha decorre até ao fim do mês.",
+        "en": "You can now see our new 12 month deposit in the app, at 2% a year. The offer runs until the end of the month."
+      },
+      "atStake": 1000,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Procurar na aplicação do banco",
+            "en": "Look in your bank's app"
+          },
+          "finding": {
+            "pt-PT": "O depósito está lá, com a mesma taxa e a ficha de informação.",
+            "en": "The deposit is there, with the same rate and its information sheet."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Comparar a taxa com outros bancos",
+            "en": "Compare the rate with other banks"
+          },
+          "finding": {
+            "pt-PT": "Outros bancos oferecem entre 1,5% e 2,5%. É um valor normal.",
+            "en": "Other banks offer between 1.5% and 2.5%. It is a normal rate."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver o que pedem",
+            "en": "See what they ask for"
+          },
+          "finding": {
+            "pt-PT": "O email não tem ligações nem pede dados.",
+            "en": "The email has no links and asks for no details."
+          },
+          "suspicious": false
+        }
+      ],
+      "verdict": "legit",
+      "explanation": {
+        "pt-PT": "Nem tudo é burla. A taxa é realista, a oferta existe na aplicação e ninguém te pressiona. Confirmar serviu para teres a certeza.",
+        "en": "Not everything is a scam. The rate is realistic, the offer is in the app and nobody is pushing you. Checking is how you know for sure."
+      }
+    },
+    {
+      "id": "celebrity-video",
+      "channel": {
+        "pt-PT": "Vídeo nas redes",
+        "en": "Social media video"
+      },
+      "sender": {
+        "pt-PT": "Um apresentador famoso",
+        "en": "A famous TV host"
+      },
+      "message": {
+        "pt-PT": "Nem acredito que me deixaram mostrar isto! Com 250 € nesta plataforma, a minha família vive sem trabalhar. Inscreve-te antes que tirem o vídeo.",
+        "en": "I cannot believe they let me show this! With 250 € on this platform my family lives without working. Sign up before they take the video down."
+      },
+      "atStake": 250,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ver a página oficial do apresentador",
+            "en": "Check the host's official page"
+          },
+          "finding": {
+            "pt-PT": "Ele avisou que andam vídeos falsos com a cara e a voz dele.",
+            "en": "He warned that fake videos with his face and voice are going around."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Procurar a plataforma na lista de entidades registadas",
+            "en": "Look the platform up in the register of authorised firms"
+          },
+          "finding": {
+            "pt-PT": "Não aparece em lado nenhum.",
+            "en": "It is not listed anywhere."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Olhar bem para o vídeo",
+            "en": "Watch the video closely"
+          },
+          "finding": {
+            "pt-PT": "A boca não acompanha as palavras e a voz soa estranha.",
+            "en": "The lips do not match the words and the voice sounds odd."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Caras famosas são fáceis de falsificar. O que conta é se a empresa está registada junto do regulador, em Portugal a CMVM.",
+        "en": "Famous faces are easy to fake. What counts is whether the firm is registered with the regulator, in Portugal the CMVM."
+      }
+    },
+    {
+      "id": "recovery-agent",
+      "channel": {
+        "pt-PT": "Chamada",
+        "en": "Phone call"
+      },
+      "sender": {
+        "pt-PT": "Agente de recuperação",
+        "en": "Recovery agent"
+      },
+      "message": {
+        "pt-PT": "Sabemos que perdeu dinheiro numa burla no ano passado. Conseguimos recuperar tudo. Só precisa de pagar já 150 € de taxa.",
+        "en": "We know you lost money in a scam last year. We can recover it all. You just need to pay a 150 € fee now."
+      },
+      "atStake": 150,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Perguntar como têm o teu contacto",
+            "en": "Ask how they got your number"
+          },
+          "finding": {
+            "pt-PT": "Mudam de assunto e insistem no pagamento.",
+            "en": "They change the subject and push for the payment."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Falar com a polícia",
+            "en": "Talk to the police"
+          },
+          "finding": {
+            "pt-PT": "Dizem que nenhuma autoridade cobra para recuperar dinheiro.",
+            "en": "They say no authority charges to recover money."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Pedir um contrato por escrito",
+            "en": "Ask for a written contract"
+          },
+          "finding": {
+            "pt-PT": "Respondem que não há tempo para isso.",
+            "en": "They answer that there is no time for that."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Quem já foi burlado entra em listas que se vendem. Pagar para receber é quase sempre a segunda burla.",
+        "en": "People who were scammed end up on lists that get sold. Paying to get paid is almost always the second scam."
+      }
+    },
+    {
+      "id": "broker-fee",
+      "channel": {
+        "pt-PT": "Notificação",
+        "en": "Notification"
+      },
+      "sender": {
+        "pt-PT": "A corretora que usas",
+        "en": "The broker you use"
+      },
+      "message": {
+        "pt-PT": "A partir de 1 de março, a comissão por ordem passa de 1 € para 1,50 €. Se não concordar, pode fechar a conta sem custos até lá.",
+        "en": "From 1 March, the fee per order goes from 1 € to 1.50 €. If you do not agree, you can close your account for free before then."
+      },
+      "atStake": 0,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Entrar na conta pelo teu atalho",
+            "en": "Log in through your own shortcut"
+          },
+          "finding": {
+            "pt-PT": "O mesmo aviso está na área de documentos.",
+            "en": "The same notice is in the documents area."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Confirmar o registo da corretora",
+            "en": "Check the broker's registration"
+          },
+          "finding": {
+            "pt-PT": "Está registada e com os mesmos contactos de sempre.",
+            "en": "It is registered, with the same contact details as always."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver o que tens de fazer",
+            "en": "See what you have to do"
+          },
+          "finding": {
+            "pt-PT": "Nada. Não pedem dados nem dinheiro, e dão tempo para decidir.",
+            "en": "Nothing. They ask for no details or money, and give you time to decide."
+          },
+          "suspicious": false
+        }
+      ],
+      "verdict": "legit",
+      "explanation": {
+        "pt-PT": "Más notícias não são o mesmo que burla. Deram prazo, alternativas e não pediram nada. Agora podes comparar com outras corretoras.",
+        "en": "Bad news is not the same as a scam. They gave notice, options and asked for nothing. Now you can compare with other brokers."
+      }
+    },
+    {
+      "id": "crypto-airdrop",
+      "channel": {
+        "pt-PT": "Mensagem privada",
+        "en": "Direct message"
+      },
+      "sender": {
+        "pt-PT": "Equipa de uma criptomoeda",
+        "en": "A crypto coin team"
+      },
+      "message": {
+        "pt-PT": "Parabéns, foste escolhido para receber 400 € em moedas grátis! Liga a tua carteira ao nosso site e aprova o pedido nos próximos 60 segundos.",
+        "en": "Congratulations, you were picked to get 400 € in free coins! Connect your wallet to our site and approve the request in the next 60 seconds."
+      },
+      "atStake": 800,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ler o que vais aprovar",
+            "en": "Read what you are about to approve"
+          },
+          "finding": {
+            "pt-PT": "O pedido dá autorização para mover todas as moedas da tua carteira.",
+            "en": "The request lets them move every coin out of your wallet."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Procurar o anúncio no canal oficial",
+            "en": "Look for it on the official channel"
+          },
+          "finding": {
+            "pt-PT": "Não há oferta nenhuma. Há um aviso sobre mensagens falsas.",
+            "en": "There is no giveaway. There is a warning about fake messages."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver há quanto tempo existe a conta",
+            "en": "See how old the account is"
+          },
+          "finding": {
+            "pt-PT": "Foi criada há três dias.",
+            "en": "It was created three days ago."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Para receber moedas ninguém precisa de autorização para tirar as tuas. Ler o pedido antes de aprovar fez toda a diferença.",
+        "en": "Nobody needs permission to take your coins in order to send you some. Reading the request before approving made all the difference."
+      }
+    },
+    {
+      "id": "job-task",
+      "channel": {
+        "pt-PT": "Mensagem",
+        "en": "Message"
+      },
+      "sender": {
+        "pt-PT": "Recrutadora",
+        "en": "A recruiter"
+      },
+      "message": {
+        "pt-PT": "Trabalho simples em casa: dás gostos em vídeos e ganhas 80 € por dia. Para desbloquear as tarefas premium só precisas de carregar 100 €.",
+        "en": "Easy work from home: like videos and earn 80 € a day. To unlock premium tasks you just need to top up 100 €."
+      },
+      "atStake": 100,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ver quem paga a quem",
+            "en": "See who pays whom"
+          },
+          "finding": {
+            "pt-PT": "Para trabalhares, tens de ser tu a pagar primeiro.",
+            "en": "To work, you have to pay first."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Procurar a empresa",
+            "en": "Look the company up"
+          },
+          "finding": {
+            "pt-PT": "A empresa verdadeira diz que não recruta por mensagem.",
+            "en": "The real company says it does not recruit by message."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Perguntar pelo contrato",
+            "en": "Ask about the contract"
+          },
+          "finding": {
+            "pt-PT": "Dizem que o contrato vem depois do carregamento.",
+            "en": "They say the contract comes after the top up."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Um emprego paga-te, não te cobra. Costumam devolver valores pequenos no início para ganhar confiança e depois pedem mais.",
+        "en": "A job pays you, it does not charge you. They often pay back small amounts at first to win trust, then ask for more."
+      }
+    },
+    {
+      "id": "friend-split",
+      "channel": {
+        "pt-PT": "Mensagem",
+        "en": "Message"
+      },
+      "sender": {
+        "pt-PT": "Rita, tua amiga",
+        "en": "Rita, a friend"
+      },
+      "message": {
+        "pt-PT": "Olá! O jantar de ontem deu 18 € a cada um. Podes mandar por MB WAY quando der jeito?",
+        "en": "Hi! Dinner last night was 18 € each. Can you send it over when you have a moment?"
+      },
+      "atStake": 18,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ver as contas do jantar",
+            "en": "Check the dinner bill"
+          },
+          "finding": {
+            "pt-PT": "Eram cinco pessoas e a conta foi 90 €. Bate certo.",
+            "en": "There were five of you and the bill was 90 €. It adds up."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Confirmar o número",
+            "en": "Check the number"
+          },
+          "finding": {
+            "pt-PT": "É o número da Rita que tens guardado há anos.",
+            "en": "It is the number you have had saved for Rita for years."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Reler a mensagem",
+            "en": "Read the message again"
+          },
+          "finding": {
+            "pt-PT": "Não há pressa, ameaças nem ligações.",
+            "en": "No rush, no threats, no links."
+          },
+          "suspicious": false
+        }
+      ],
+      "verdict": "legit",
+      "explanation": {
+        "pt-PT": "Valor certo, número conhecido e nenhuma pressa. Desconfiar de tudo também cansa, por isso vale a pena saber o que torna um pedido normal.",
+        "en": "Right amount, known number and no rush. Doubting everything is tiring too, so it helps to know what makes a request normal."
+      }
+    },
+    {
+      "id": "clone-broker",
+      "channel": {
+        "pt-PT": "Anúncio",
+        "en": "Advert"
+      },
+      "sender": {
+        "pt-PT": "Corretora conhecida",
+        "en": "A well known broker"
+      },
+      "message": {
+        "pt-PT": "Conta VIP com bónus de 100% no primeiro depósito, só hoje. Deposita 300 € e negoceia com 600 €.",
+        "en": "VIP account with a 100% bonus on your first deposit, today only. Deposit 300 € and trade with 600 €."
+      },
+      "atStake": 300,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Comparar o site com o oficial",
+            "en": "Compare the site with the official one"
+          },
+          "finding": {
+            "pt-PT": "O logótipo é igual, mas o endereço tem uma letra a mais.",
+            "en": "The logo is the same, but the address has one extra letter."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Ler as condições do bónus",
+            "en": "Read the bonus terms"
+          },
+          "finding": {
+            "pt-PT": "Só podes levantar o dinheiro depois de negociar 30 000 €.",
+            "en": "You can only take money out after trading 30,000 €."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ligar para o número do registo oficial",
+            "en": "Call the number on the official register"
+          },
+          "finding": {
+            "pt-PT": "A corretora verdadeira diz que não tem essa campanha.",
+            "en": "The real broker says it has no such offer."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Copiar o site de uma empresa registada é um truque comum. Usa os contactos do registo oficial, não os do anúncio.",
+        "en": "Copying the site of a registered firm is a common trick. Use the contact details in the official register, not the ones in the advert."
+      }
+    },
+    {
+      "id": "tax-refund",
+      "channel": {
+        "pt-PT": "Email",
+        "en": "Email"
+      },
+      "sender": {
+        "pt-PT": "Finanças",
+        "en": "Tax office"
+      },
+      "message": {
+        "pt-PT": "O seu reembolso de 312,40 € está pendente. Introduza os dados do cartão na próxima hora para o receber.",
+        "en": "Your refund of 312.40 € is pending. Enter your card details within the hour to receive it."
+      },
+      "atStake": 600,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Entrar no Portal das Finanças",
+            "en": "Log in to the tax office website"
+          },
+          "finding": {
+            "pt-PT": "Não há nenhum reembolso pendente.",
+            "en": "There is no pending refund."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Pensar em como se paga um reembolso",
+            "en": "Think about how refunds are paid"
+          },
+          "finding": {
+            "pt-PT": "Vai para o IBAN que já deste. Nunca precisam do teu cartão.",
+            "en": "It goes to the IBAN you already gave them. They never need your card."
+          },
+          "suspicious": true
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver o remetente completo",
+            "en": "See the full sender address"
+          },
+          "finding": {
+            "pt-PT": "O endereço acaba num domínio que não é do Estado.",
+            "en": "The address ends in a domain that is not the government's."
+          },
+          "suspicious": true
+        }
+      ],
+      "verdict": "scam",
+      "explanation": {
+        "pt-PT": "Um valor certinho faz a mensagem parecer verdadeira. Para receber dinheiro, ninguém precisa do código do teu cartão.",
+        "en": "An exact amount makes the message look real. Nobody needs your card's code to pay you."
+      }
+    },
+    {
+      "id": "etf-newsletter",
+      "channel": {
+        "pt-PT": "Newsletter",
+        "en": "Newsletter"
+      },
+      "sender": {
+        "pt-PT": "Site de finanças que segues",
+        "en": "A finance site you follow"
+      },
+      "message": {
+        "pt-PT": "Este mês explicamos como comparar os custos de dois ETFs. Lembra-te: resultados passados não garantem resultados futuros, e podes perder dinheiro.",
+        "en": "This month we explain how to compare the costs of two ETFs. Remember: past results do not guarantee future ones, and you can lose money."
+      },
+      "atStake": 0,
+      "clues": [
+        {
+          "id": "c1",
+          "label": {
+            "pt-PT": "Ver o que querem que faças",
+            "en": "See what they want you to do"
+          },
+          "finding": {
+            "pt-PT": "Só ler. Não pedem depósito nem registo.",
+            "en": "Just read. They ask for no deposit or sign up."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c2",
+          "label": {
+            "pt-PT": "Procurar promessas",
+            "en": "Look for promises"
+          },
+          "finding": {
+            "pt-PT": "Não prometem ganhos e avisam que podes perder.",
+            "en": "They promise no profit and warn that you can lose."
+          },
+          "suspicious": false
+        },
+        {
+          "id": "c3",
+          "label": {
+            "pt-PT": "Ver quem escreve",
+            "en": "See who writes it"
+          },
+          "finding": {
+            "pt-PT": "Os autores estão identificados e dizem como o site é pago.",
+            "en": "The authors are named and they say how the site is paid for."
+          },
+          "suspicious": false
+        }
+      ],
+      "verdict": "legit",
+      "explanation": {
+        "pt-PT": "Fontes sérias falam dos riscos e não têm pressa. É o contrário das mensagens que prometem ganhos garantidos.",
+        "en": "Serious sources talk about risk and are in no hurry. It is the opposite of messages that promise guaranteed profit."
+      }
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

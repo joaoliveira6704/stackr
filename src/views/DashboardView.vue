@@ -1,17 +1,42 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import ChallengeCard from "../components/ChallengeCard.vue";
+import CompoundCard from "../components/CompoundCard.vue";
+import GlossaryCard from "../components/GlossaryCard.vue";
 import type { IconName } from "../components/icons";
 import LevelCard from "../components/LevelCard.vue";
+import LoadState from "../components/LoadState.vue";
+import NextStepCard from "../components/NextStepCard.vue";
+import RankingCard from "../components/RankingCard.vue";
 import StatCard from "../components/StatCard.vue";
 import type { Tone } from "../components/tones";
 import UserAvatar from "../components/UserAvatar.vue";
+import { nextLessonId } from "../lib/learning";
+import { estimatePace } from "../lib/pacing";
+import { seesRanking } from "../lib/ranking";
+import { levelProgress } from "../lib/rewards";
 import { useAuth } from "../lib/use-auth";
+import { useTrackContent } from "../lib/use-track-content";
 import { useProgressStore } from "../stores/progress";
 
 const { user } = useAuth();
 const progress = useProgressStore();
 const { t, n } = useI18n();
+const { data, loading, error, reload } = useTrackContent();
+
+const track = computed(() => user.value?.track ?? null);
+const showsRanking = computed(() => seesRanking(progress.showRanking, track.value));
+
+// Counts from the next lesson on, so the time matches what is really left.
+const pace = computed(() => {
+	const { remainingXp, nextLevel } = levelProgress(progress.xp);
+	if (!data.value || !nextLevel || !nextLessonId(data.value.content, progress)) return null;
+	const ahead = data.value.lessons.filter(
+		(lesson) => !progress.completedLessons.includes(lesson.id),
+	);
+	return estimatePace(remainingXp, ahead);
+});
 
 const firstName = computed(() => user.value?.name.split(" ")[0] ?? "");
 
@@ -47,12 +72,46 @@ const stats = computed<Stat[]>(() => [
 			</div>
 		</div>
 
+		<LoadState
+			:loading="loading"
+			:error="error"
+			:loading-text="t('learn.loading')"
+			@retry="reload"
+		>
+			<NextStepCard
+				v-if="data"
+				:content="data.content"
+				:lessons="data.lessons"
+				:cases="data.cases"
+			/>
+		</LoadState>
+
 		<section class="card">
 			<h2 class="mb-4 text-sm font-semibold text-ink-muted">
 				{{ t("dashboard.currentLevel") }}
 			</h2>
 			<LevelCard :xp="progress.xp" />
+			<p v-if="pace?.lessons" class="mt-2 text-sm text-ink-muted" data-pace>
+				{{
+					t("trackHome.pace", {
+						lessons: t("trackHome.paceLessons", { count: pace.lessons }, pace.lessons),
+						fewest: t("trackHome.paceSessions", { count: pace.fewestSessions }, pace.fewestSessions),
+						most: pace.mostSessions,
+					})
+				}}
+			</p>
 		</section>
+
+		<div
+			v-if="track"
+			class="grid grid-cols-1 items-start gap-4"
+			:class="{ 'lg:grid-cols-2': track === 'arena' || showsRanking }"
+		>
+			<GlossaryCard v-if="track === 'foundation'" />
+			<CompoundCard v-if="track === 'strategist'" />
+			<ChallengeCard :highlighted="track === 'arena'" />
+			<RankingCard v-if="showsRanking && user" :key="track" :user-id="user.id" :track="track" />
+		</div>
 
 		<section class="flex flex-col gap-4">
 			<h2 class="text-heading">{{ t("dashboard.statsTitle") }}</h2>

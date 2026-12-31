@@ -7,6 +7,7 @@ import type { IconName } from "../components/icons";
 import OnboardingResult from "../components/OnboardingResult.vue";
 import ProgressBar from "../components/ProgressBar.vue";
 import QuestionExplanation from "../components/QuestionExplanation.vue";
+import TrackChange from "../components/TrackChange.vue";
 import { TONE_CLASSES } from "../components/tones";
 import { type ErrorCode, errorCode } from "../lib/errors";
 import {
@@ -21,7 +22,7 @@ import type { Track } from "../lib/tracks";
 import { useAuth } from "../lib/use-auth";
 import { useProgressStore } from "../stores/progress";
 
-type Step = "intro" | "questions" | "result";
+type Step = "intro" | "questions" | "change" | "result";
 
 const INTRO_FACTS = [
 	{ key: "questions", icon: "quiz", tone: "brand" },
@@ -46,6 +47,9 @@ const step = ref<Step>("intro");
 const questionIndex = ref(0);
 const answers = ref<OnboardingAnswers>({});
 const assignedTrack = ref<Track | null>(null);
+/** The track waiting for the user to agree to the change. */
+const proposedTrack = ref<Track | null>(null);
+const score = computed(() => scoreAnswers(answers.value));
 const earnedXp = ref(false);
 const pending = ref(false);
 const error = ref<ErrorCode | null>(null);
@@ -56,6 +60,7 @@ const selected = computed(() => answers.value[question.value.id]);
 const isLastQuestion = computed(() => questionIndex.value === total - 1);
 
 function start() {
+	earnedXp.value = false;
 	answers.value = {};
 	questionIndex.value = 0;
 	error.value = null;
@@ -86,12 +91,28 @@ function goNext() {
 function applyOnboardingResult(track: Track, isFirstTime: boolean) {
 	progress.setTrack(track);
 	progress.completeOnboarding();
-	earnedXp.value = isFirstTime;
-	if (isFirstTime) progress.addXp(ONBOARDING_XP);
+	if (!isFirstTime) return;
+	earnedXp.value = true;
+	progress.addXp(ONBOARDING_XP);
 }
 
 async function finish() {
-	const track = trackForScore(scoreAnswers(answers.value));
+	await suggestTrack(trackForScore(score.value));
+}
+
+// The first track is saved straight away. After that a different track is
+// only a suggestion, until the user has seen what it changes.
+async function suggestTrack(track: Track) {
+	const current = user.value?.track;
+	if (user.value?.onboardingDone && current && current !== track) {
+		proposedTrack.value = track;
+		step.value = "change";
+		return;
+	}
+	await saveTrack(track);
+}
+
+async function saveTrack(track: Track) {
 	const isFirstTime = !user.value?.onboardingDone;
 	pending.value = true;
 	error.value = null;
@@ -226,10 +247,26 @@ async function finish() {
 				/>
 			</section>
 
+			<div v-else-if="step === 'change' && proposedTrack && user?.track" key="change">
+				<TrackChange
+					:from="user.track"
+					:to="proposedTrack"
+					:pending="pending"
+					@confirm="saveTrack(proposedTrack)"
+					@cancel="router.push('/dashboard')"
+				/>
+				<p v-if="error" class="mt-4 text-sm font-semibold text-tangerine-strong" role="alert">
+					{{ t(`errors.${error}`) }}
+				</p>
+			</div>
+
 			<OnboardingResult
 				v-else-if="assignedTrack"
 				key="result"
 				:track="assignedTrack"
+				:score="score"
+				:pending="pending"
+				@choose="suggestTrack"
 				:earned-xp="earnedXp"
 				@continue="router.push('/dashboard')"
 				@retake="start"

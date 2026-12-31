@@ -9,7 +9,8 @@ fades into the colour of the next one, so the backdrop keeps changing while
 staying inside the theme's palette. The delays are negative and different per
 light, so they start mid way and never move in step. The default and the
 static themes stand still, and so does everything for people who ask for less
-motion. -->
+motion. The lights move when the page changes height, so they are kept out of
+scroll anchoring, or the browser would scroll to follow them. -->
 <script setup lang="ts">
 import { computed } from "vue";
 import { isAnimatedTheme } from "../lib/shop";
@@ -51,7 +52,7 @@ const LIGHTS = [
 <template>
 	<div
 		aria-hidden="true"
-		class="group pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+		class="group print:hidden pointer-events-none absolute inset-0 -z-10 overflow-hidden [overflow-anchor:none]"
 		:data-animated="animated || undefined"
 	>
 		<div

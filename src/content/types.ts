@@ -44,6 +44,47 @@ export interface QuizQuestion {
 	explanation: Localized;
 }
 
+/** A question of a practical case, which goes with a situation, not a lesson. */
+export type CaseQuestion = Omit<QuizQuestion, "sectionId">;
+
+/**
+ * A new situation that closes a module, stored in the "cases" collection. It
+ * asks the user to use the ideas, not to repeat them.
+ */
+export interface PracticalCase {
+	id: string;
+	trackId: Track;
+	moduleId: string;
+	title: Localized;
+	situation: Localized;
+	questions: CaseQuestion[];
+}
+
+export interface ScamClue {
+	id: string;
+	/** What the user can go and check, such as "Look up the sender". */
+	label: Localized;
+	finding: Localized;
+	/** True when the finding points to a scam. */
+	suspicious: boolean;
+}
+
+export type ScamVerdict = "scam" | "legit";
+
+/** One offer to judge, stored in the "scamCases" collection. */
+export interface ScamCase {
+	id: string;
+	channel: Localized;
+	sender: Localized;
+	message: Localized;
+	/** Euros the user would send if they said yes on the spot. */
+	atStake: number;
+	clues: ScamClue[];
+	verdict: ScamVerdict;
+	/** Why it is or is not a scam, and what stopping to check was worth. */
+	explanation: Localized;
+}
+
 /** One quiz as stored in the "quizzes" collection, one per lesson. */
 export interface Quiz {
 	id: string;

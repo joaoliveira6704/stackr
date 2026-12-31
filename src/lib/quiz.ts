@@ -15,7 +15,10 @@ export interface QuizScore {
 	sectionsToReview: string[];
 }
 
-export function isCorrect(question: QuizQuestion, answer?: string): boolean {
+export function isCorrect(
+	question: Pick<QuizQuestion, "correctOptionId">,
+	answer?: string,
+): boolean {
 	return answer === question.correctOptionId;
 }
 

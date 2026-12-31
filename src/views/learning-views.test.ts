@@ -1,8 +1,8 @@
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MODULE_REWARD } from "../lib/rewards";
 import { useAuth } from "../lib/use-auth";
 import { useProgressStore } from "../stores/progress";
-import { MODULE_REWARD } from "../lib/rewards";
 import {
 	extraLesson,
 	extraOneOff,

@@ -70,7 +70,7 @@ onUnmounted(() => window.removeEventListener("keydown", closeOnEscape));
 </script>
 
 <template>
-	<nav :aria-label="t('nav.mainNavigation')" class="sidebar">
+	<nav :aria-label="t('nav.mainNavigation')" class="sidebar print:hidden">
 		<RouterLink
 			to="/"
 			:aria-label="t('nav.home')"

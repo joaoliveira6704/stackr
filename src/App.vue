@@ -6,6 +6,7 @@ import AppBackdrop from "./components/AppBackdrop.vue";
 import AppFooter from "./components/AppFooter.vue";
 import AppSidebar from "./components/AppSidebar.vue";
 import ConfirmDialog from "./components/ConfirmDialog.vue";
+import ProgressNotices from "./components/ProgressNotices.vue";
 import PublicNavbar from "./components/PublicNavbar.vue";
 import { useColourTheme } from "./lib/use-colour-theme";
 import { useProgressSync } from "./lib/use-progress-sync";
@@ -50,6 +51,7 @@ useColourTheme();
 			</main>
 			<AppFooter v-if="!route.meta.hideFooter" />
 		</template>
+		<ProgressNotices />
 		<ConfirmDialog />
 	</div>
 </template>

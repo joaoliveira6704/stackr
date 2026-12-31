@@ -2,8 +2,10 @@ import type {
 	Lesson,
 	Localized,
 	OneOff,
+	PracticalCase,
 	Quiz,
 	QuizQuestion,
+	ScamCase,
 	TrackContent,
 } from "../content/types";
 
@@ -111,11 +113,59 @@ export const foundationTrack: TrackContent = {
 	],
 };
 
+/** The case that closes the budget module. "a" is right in every question. */
+export const budgetCase: PracticalCase = {
+	id: "budget-case",
+	trackId: "foundation",
+	moduleId: "budget",
+	title: both("The broken fridge"),
+	situation: both("The fridge broke today"),
+	questions: [question("q1", "first"), question("q2", "second")].map(
+		({ sectionId: _section, ...rest }) => rest,
+	),
+};
+
+export function scamCase(
+	id: string,
+	verdict: ScamCase["verdict"] = "scam",
+): ScamCase {
+	return {
+		id,
+		channel: both("Message"),
+		sender: both(`Sender ${id}`),
+		message: both("Send 500 euros in one minute"),
+		atStake: 500,
+		clues: ["c1", "c2", "c3"].map((clue) => ({
+			id: clue,
+			label: both(`Clue ${clue}`),
+			finding: both(`Finding ${clue}`),
+			suspicious: verdict === "scam",
+		})),
+		verdict,
+		explanation: both("Stopping to check paid off"),
+	};
+}
+
+/** The other track with its one module, free like every first module. */
+export const arenaTrack: TrackContent = {
+	id: "arena",
+	modules: [
+		{
+			id: "risk",
+			title: both("Risk"),
+			summary: both("Risk summary"),
+			price: 0,
+			lessonIds: [otherTrackLesson.id],
+		},
+	],
+};
+
 export const fixtureContent = {
 	tracks: [foundationTrack],
 	lessons: [lessonOne, lessonTwo, lessonThree, otherTrackLesson, extraLesson],
 	quizzes,
 	oneOffs: [extraOneOff],
+	cases: [budgetCase],
 };
 
 /** Picks answers by option id for every question, "a" being right. */

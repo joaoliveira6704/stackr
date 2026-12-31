@@ -49,6 +49,8 @@ interface FakeData {
 	lessons: { id: string; trackId: string | null }[];
 	quizzes: { lessonId: string }[];
 	oneOffs: unknown[];
+	cases: { id: string; trackId: string }[];
+	scamCases: unknown[];
 }
 
 function findById<T extends { id: string }>(items: T[], id?: string) {
@@ -64,6 +66,8 @@ export function fakeApi(data: Partial<FakeData> = {}) {
 		lessons: data.lessons ?? [],
 		quizzes: data.quizzes ?? [],
 		oneOffs: data.oneOffs ?? [],
+		cases: data.cases ?? [],
+		scamCases: data.scamCases ?? [],
 	};
 	const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
 		const { pathname, searchParams } = new URL(url, "http://localhost");
@@ -86,7 +90,18 @@ export function fakeApi(data: Partial<FakeData> = {}) {
 		}
 		if (collection === "users") {
 			const email = searchParams.get("email");
+			if (email === null) return jsonResponse(db.users);
 			return jsonResponse(db.users.filter((user) => user.email === email));
+		}
+		if (collection === "tracks" && !id) return jsonResponse(db.tracks);
+		if (collection === "scamCases") return jsonResponse(db.scamCases);
+		if (collection === "cases" && id) {
+			const item = findById(db.cases, id);
+			return item ? jsonResponse(item) : jsonResponse({}, 404);
+		}
+		if (collection === "cases") {
+			const trackId = searchParams.get("trackId");
+			return jsonResponse(db.cases.filter((item) => item.trackId === trackId));
 		}
 		if (collection === "tracks") {
 			const track = findById(db.tracks as { id: string }[], id);

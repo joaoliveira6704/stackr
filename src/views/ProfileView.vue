@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import BadgeList from "../components/BadgeList.vue";
 import { TRACK_ICONS } from "../components/icons";
 import LevelCard from "../components/LevelCard.vue";
 import StatRow from "../components/StatRow.vue";
 import { TONE_CLASSES, TRACK_TONES } from "../components/tones";
 import UserAvatar from "../components/UserAvatar.vue";
+import { allBadges } from "../lib/badges";
+import { firstTryRate, passedWithinTwo } from "../lib/learning-evidence";
 import { ONBOARDING_PATH } from "../lib/onboarding";
+import { seesRanking } from "../lib/ranking";
 import { useAuth } from "../lib/use-auth";
 import { useLogout } from "../lib/use-logout";
 import { useProgressStore } from "../stores/progress";
@@ -15,6 +20,25 @@ const { user } = useAuth();
 const { logOut } = useLogout();
 const progress = useProgressStore();
 const { t, n } = useI18n();
+
+const badges = computed(() => allBadges(progress.badges));
+const showsRanking = computed(() =>
+	seesRanking(progress.showRanking, user.value?.track ?? null),
+);
+const hasCertificate = computed(
+	() => !!user.value?.track && !!progress.certificates[user.value.track],
+);
+
+// Passing a quiz shows the idea was understood. The case and the scams show
+// it can be used somewhere new, so the three are read side by side.
+const evidence = computed(
+	() =>
+		[
+			{ key: "quizzes", icon: "quiz", ...passedWithinTwo(progress.attemptsToPass) },
+			{ key: "cases", icon: "target", ...firstTryRate(progress.caseResults) },
+			{ key: "scams", icon: "shield", ...firstTryRate(progress.scamResults) },
+		] as const,
+);
 
 </script>
 
@@ -95,6 +119,24 @@ const { t, n } = useI18n();
 					<RouterLink :to="ONBOARDING_PATH" class="btn-secondary btn-sm self-start">
 						{{ t("profile.changeTrack") }}
 					</RouterLink>
+					<RouterLink v-if="user?.track" to="/final" class="btn-secondary btn-sm self-start">
+						{{ t(hasCertificate ? "profile.certificate" : "profile.finalChallenge") }}
+					</RouterLink>
+					<button
+						type="button"
+						role="switch"
+						:aria-checked="showsRanking"
+						class="flex items-center justify-between gap-4 border-t border-line pt-4 text-left"
+						@click="progress.setShowRanking(!showsRanking)"
+					>
+						<span>
+							<span class="block font-bold">{{ t("profile.ranking") }}</span>
+							<span class="block text-sm text-ink-muted">{{ t("profile.rankingDetail") }}</span>
+						</span>
+						<span class="chip shrink-0" :class="showsRanking ? 'tone-brand' : 'tone-neutral'">
+							{{ t(showsRanking ? "profile.on" : "profile.off") }}
+						</span>
+					</button>
 				</section>
 
 				<section class="card-tint flex flex-col gap-3 bg-brand/12">
@@ -107,5 +149,26 @@ const { t, n } = useI18n();
 				</section>
 			</div>
 		</div>
+
+		<section class="card" aria-labelledby="evidence-title">
+			<h2 id="evidence-title" class="text-subheading">{{ t("profile.evidence.title") }}</h2>
+			<p class="text-sm text-ink-muted">{{ t("profile.evidence.subtitle") }}</p>
+			<div class="divide-y divide-line">
+				<StatRow
+					v-for="item in evidence"
+					:key="item.key"
+					:icon="item.icon"
+					:title="t(`profile.evidence.${item.key}`)"
+					:detail="t('profile.evidence.count', { right: item.right, total: item.total })"
+					:value="item.percent === null ? '—' : `${n(item.percent)}%`"
+				/>
+			</div>
+		</section>
+
+		<BadgeList
+			:badges="badges"
+			:title="t('profile.badgesTitle')"
+			:subtitle="t('profile.badgesSubtitle')"
+		/>
 	</div>
 </template>

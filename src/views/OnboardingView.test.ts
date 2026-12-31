@@ -29,6 +29,15 @@ async function answerAll(wrapper: Wrapper, picks: number[]) {
 	await flushPromises();
 }
 
+async function clickButton(wrapper: Wrapper, label: string) {
+	const button = wrapper
+		.findAll("button")
+		.find((item) => item.text().includes(label));
+	if (!button) throw new Error(`No button "${label}"`);
+	await button.trigger("click");
+	await flushPromises();
+}
+
 async function mountForNewcomer() {
 	fakeUsersApi();
 	await useAuth().signIn(newcomer.email, DEMO_PASSWORD);
@@ -161,10 +170,64 @@ describe("OnboardingView", () => {
 		const { wrapper } = await mountAt("/onboarding", OnboardingView);
 
 		await answerAll(wrapper, RISK_LOVER_PICKS);
+		await clickButton(wrapper, "Move to Arena");
 
 		expect(useProgressStore().xp).toBe(0);
 		expect(wrapper.text()).not.toContain("+50 XP");
 		expect(useAuth().user.value?.track).toBe("arena");
+	});
+
+	it("says what stays and what changes before moving a user to another track", async () => {
+		fakeUsersApi();
+		await useAuth().signIn(demoUser.email, DEMO_PASSWORD);
+		const { wrapper } = await mountAt("/onboarding", OnboardingView);
+
+		await answerAll(wrapper, RISK_LOVER_PICKS);
+
+		expect(useAuth().user.value?.track).toBe("foundation");
+		expect(wrapper.text()).toContain("All of this stays yours");
+		expect(wrapper.text()).toContain("Spent Stacks do not come back.");
+	});
+
+	it("keeps the old track when the user decides to stay", async () => {
+		fakeUsersApi();
+		await useAuth().signIn(demoUser.email, DEMO_PASSWORD);
+		const { wrapper, router } = await mountAt("/onboarding", OnboardingView);
+
+		await answerAll(wrapper, RISK_LOVER_PICKS);
+		await clickButton(wrapper, "Stay in Foundation");
+
+		expect(useAuth().user.value?.track).toBe("foundation");
+		expect(router.currentRoute.value.path).toBe("/dashboard");
+	});
+
+	it("shows knowledge and comfort with risk as two separate scores", async () => {
+		const { wrapper } = await mountForNewcomer();
+
+		await answerAll(wrapper, RISK_LOVER_PICKS);
+
+		expect(wrapper.text()).toContain("What you already know0/3");
+		expect(wrapper.text()).toContain("Comfort with risk6/6");
+	});
+
+	it("keeps a bold beginner in the Arena and points them to the basics", async () => {
+		const { wrapper } = await mountForNewcomer();
+
+		await answerAll(wrapper, RISK_LOVER_PICKS);
+
+		expect(useAuth().user.value?.track).toBe("arena");
+		expect(wrapper.text()).toContain("budgeting module for free");
+	});
+
+	it("lets a careful beginner choose the Arena anyway", async () => {
+		const { wrapper } = await mountForNewcomer();
+		await answerAll(wrapper, BEGINNER_PICKS);
+
+		await wrapper.get('[aria-label="Choose the Arena track"]').trigger("click");
+		await clickButton(wrapper, "Move to Arena");
+
+		expect(useAuth().user.value?.track).toBe("arena");
+		expect(useProgressStore().xp).toBe(50);
 	});
 
 	it("shows a clear error and stays on the last question when saving fails", async () => {

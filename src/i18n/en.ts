@@ -99,7 +99,6 @@ export const en: MessageSchema = {
 		tooManyCategories: "Your budget already has the most expenses it can hold.",
 		categoryMissing: "Pick the expense this spending belongs to.",
 		categoryNameMissing: "Give the expense a name.",
-		dueDateMissing: "Pick the due date for this expense.",
 		unknown: "Something went wrong.",
 	},
 	levels: {
@@ -150,7 +149,7 @@ export const en: MessageSchema = {
 			description:
 				"You will learn to tell volatility from permanent loss, spot scams and never invest more than you can afford to lose.",
 			reason:
-				"You enjoy taking risks, so your focus will be managing them well, with quick challenges and instant feedback.",
+				"You enjoy taking risks, so your focus will be managing them well, with short challenges and instant feedback.",
 		},
 	},
 	home: {
@@ -250,6 +249,24 @@ export const en: MessageSchema = {
 		nextStepDetail: "Your lessons are waiting for you.",
 		goToLessons: "Go to lessons",
 		changeAvatar: "Change it in the shop",
+		certificate: "See certificate",
+		finalChallenge: "Final challenge",
+		ranking: "Weekly ranking",
+		rankingDetail:
+			"Shows the ranking on your dashboard and puts you in it, never with your name.",
+		on: "On",
+		off: "Off",
+		badgesTitle: "Your badges",
+		badgesSubtitle: "What you have earned and what is left.",
+		evidence: {
+			title: "What you can already put to use",
+			subtitle:
+				"Passing a quiz is one step. Getting a new situation right shows you learned.",
+			quizzes: "Quizzes passed by the second attempt",
+			cases: "Practical cases solved on the first try",
+			scams: "Scams judged right on the first try",
+			count: "{right} of {total}",
+		},
 	},
 	learn: {
 		title: "Learn",
@@ -279,6 +296,11 @@ export const en: MessageSchema = {
 			reward: "+{amount} Stacks",
 			open: "Open lesson",
 			empty: "There are no extra lessons yet.",
+		},
+		others: {
+			title: "From other tracks",
+			subtitle:
+				"What you bought or started is still yours, and the basics are open to everyone.",
 		},
 	},
 	unlock: {
@@ -334,8 +356,14 @@ export const en: MessageSchema = {
 			sun: { name: "Sun", detail: "Your pattern in yellow." },
 			duo: { name: "Duo", detail: "Green and purple mixed." },
 			ember: { name: "Ember", detail: "Orange and yellow mixed." },
-			wave: { name: "Wave", detail: "A wave of light runs across the pattern." },
-			prism: { name: "Prism", detail: "Every square cycles through all four colours." },
+			wave: {
+				name: "Wave",
+				detail: "A wave of light runs across the pattern.",
+			},
+			prism: {
+				name: "Prism",
+				detail: "Every square cycles through all four colours.",
+			},
 		},
 	},
 	scroller: {
@@ -372,6 +400,8 @@ export const en: MessageSchema = {
 		stacksEarned: "+{amount} Stacks",
 		alreadyDone:
 			"You had already finished this lesson, so there is no reward this time.",
+		passMessageLast:
+			"You got {correct} of {total} right. That was the last lesson of this module.",
 		passMessageOneOff:
 			"You got {correct} of {total} right. You earned back the Stacks you spent and then some.",
 		moduleDoneTitle: "Module complete!",
@@ -385,6 +415,14 @@ export const en: MessageSchema = {
 		readFirstMessage:
 			"The quiz only opens after you read the lesson to the end. If you fail, you read it again before the next try.",
 		goToLesson: "Go to the lesson",
+		goToCase: "Go to the practical case",
+		xpLines: {
+			lesson: "Lesson done",
+			answers: "Right answers",
+			firstTry: "First try bonus",
+			afterReview: "Bonus for reviewing the lesson",
+			streak: "Bonus for days in a row",
+		},
 	},
 	onboarding: {
 		intro: {
@@ -417,6 +455,17 @@ export const en: MessageSchema = {
 			xp: "+{amount} XP",
 			continue: "Go to my dashboard",
 			retake: "Retake the quiz",
+			scoresTitle: "What your answers show",
+			knowledge: "What you already know",
+			risk: "Comfort with risk",
+			scoresNote:
+				"These are different things. Liking risk or competition does not say how much you know.",
+			basics:
+				"You stay in the Arena, and in Learn you also get the budgeting module for free, to build your basics.",
+			otherTitle: "Prefer another track?",
+			otherDetail: "This is only a suggestion. It is your choice.",
+			choose: "Choose",
+			chooseLabel: "Choose the {track} track",
 		},
 		questions: {
 			budgetRule: {
@@ -492,7 +541,6 @@ export const en: MessageSchema = {
 		title: "Project your investment.",
 		subtitle:
 			"Start from the portfolio you recorded, see what it could be worth and try a new investment before you commit to it.",
-		save: "Save settings",
 		saved: "Settings saved.",
 		loading: "Loading your portfolio...",
 		retry: "Try again",
@@ -703,7 +751,7 @@ export const en: MessageSchema = {
 		categories: {
 			title: "Spending this month",
 			subtitle:
-				"Record your bills, current and upcoming. The amount paid goes back to zero after each due date. Up to {max} expenses.",
+				"Record your bills, current and upcoming. The amount paid goes back to zero each new period. Up to {max} expenses.",
 			add: "New record",
 			full: "You reached the limit of {max} expenses.",
 			emptyTitle: "You have no expenses yet.",
@@ -718,11 +766,12 @@ export const en: MessageSchema = {
 			recurrence: "Repeats",
 			recurrences: {
 				once: "One time",
+				weekly: "Weekly",
+				biweekly: "Every 2 weeks",
 				monthly: "Monthly",
 				quarterly: "Quarterly",
 				yearly: "Yearly",
 			},
-			dueDate: "Due date",
 			dueDateOptional: "Due date (optional)",
 			due: "Due {date}",
 			overdue: "Overdue since {date}",
@@ -732,7 +781,11 @@ export const en: MessageSchema = {
 			paid: "Paid so far",
 			editPaid: "Edit the amount paid on {name}, now {amount}",
 			paidInput: "Amount paid on {name}",
-			paidSlider: "How much of {name} you have paid",
+			paidProgress: "How much of {name} you have paid",
+			settle: "Settle",
+			settled: "Settled",
+			settleLabel: "Settle {name}",
+			settledLabel: "{name} is already settled",
 			status: {
 				left: "{amount} to pay",
 				paidOff: "Paid off",
@@ -744,7 +797,7 @@ export const en: MessageSchema = {
 			addTitle: "New record",
 			editTitle: "Edit expense",
 			subtitle:
-				"Say what it is, how much it costs, how often it repeats and when it is due.",
+				"Say what it is, how much it costs and how often it repeats. The due date is optional.",
 			addSubmit: "Save record",
 			editSubmit: "Save changes",
 		},
@@ -1008,8 +1061,259 @@ export const en: MessageSchema = {
 			},
 			prudentInvestor: {
 				name: "Prudent Investor",
-				lesson: "Finish the Strategist track",
+				lesson: "Pass the final challenge of the Strategist track",
+			},
+			scamDetector: {
+				name: "Scam Detector",
+				lesson: "Solve 10 scam challenges",
+			},
+			unstoppable: {
+				name: "Unstoppable",
+				lesson: "Study 7 days in a row",
 			},
 		},
+	},
+	trackHome: {
+		modulesDone: "{done} of {total} modules done",
+		pace: "You get there with about {lessons}, in {fewest} of ten minutes or {most} of five.",
+		paceSessions: "{count} session | {count} sessions",
+		paceLessons: "{count} lesson | {count} lessons",
+		steps: {
+			review: {
+				label: "To review",
+				title: "Review the lesson",
+				detail: "Read the highlighted parts and try the quiz again.",
+				action: "Review now",
+			},
+			lesson: {
+				label: "Next lesson",
+				title: "Keep going",
+				detail: "A short lesson and five questions.",
+				action: "Start lesson",
+			},
+			case: {
+				label: "Practical case",
+				title: "Use what you learned",
+				detail: "A new situation to use the ideas of the module.",
+				action: "Open the case",
+			},
+			module: {
+				label: "Module to unlock",
+				title: "Pick a module",
+				detail:
+					"Use your Stacks to go on. You can pick another module if you like.",
+				action: "See modules",
+			},
+			final: {
+				label: "Final challenge",
+				title: "You are ready",
+				detail:
+					"One question from every lesson. Pass it and you get the certificate.",
+				action: "Go to the challenge",
+			},
+			earnXp: {
+				label: "Almost there",
+				title: "You still need level 5",
+				detail:
+					"You finished the lessons and cases. Scam challenges still give XP every day.",
+				action: "Go to challenges",
+			},
+			finished: {
+				label: "Track finished",
+				title: "Well done!",
+				detail: "You have the certificate for this track.",
+				action: "See certificate",
+			},
+		},
+	},
+	glossary: {
+		title: "Plain words",
+		subtitle: "The terms you will meet the most.",
+		terms: {
+			budget: {
+				name: "Budget",
+				meaning: "The plan for what comes in and goes out each month.",
+			},
+			emergencyFund: {
+				name: "Emergency fund",
+				meaning: "Money at hand for what you did not expect.",
+			},
+			interest: {
+				name: "Interest",
+				meaning:
+					"The price of using money. You get it when you save and pay it when you owe.",
+			},
+			inflation: {
+				name: "Inflation",
+				meaning: "How much prices go up. The same money buys less.",
+			},
+			etf: {
+				name: "ETF",
+				meaning: "A basket of many companies you buy in one go.",
+			},
+			spread: {
+				name: "Spread",
+				meaning: "The margin a bank adds to the interest on a loan.",
+			},
+		},
+	},
+	compound: {
+		title: "Your money over time",
+		subtitle: "Change the numbers and see why the result changes.",
+		monthly: "Each month",
+		years: "Years",
+		rate: "Return per year",
+		why: "You put in {deposited} yourself. The rest, {growth}, is growth on top of growth.",
+		later: "Start {years} years later and you end up with {total}.",
+		note: "This is an estimate, before tax and inflation. Real returns vary and can be negative.",
+		openSimulator: "Open the full simulator",
+	},
+	ranking: {
+		title: "This week's ranking",
+		subtitle: "{track} track, with made up names only.",
+		loading: "Loading the ranking...",
+		you: "You",
+		xp: "{xp} XP",
+		alone: "You are the only one here so far this week.",
+		note: "Counts XP earned on this track since Monday. Retaking a quiz you already passed gives no XP.",
+		animals: {
+			fox: "Fox",
+			owl: "Owl",
+			otter: "Otter",
+			lynx: "Lynx",
+			heron: "Heron",
+			badger: "Badger",
+			dolphin: "Dolphin",
+			falcon: "Falcon",
+			turtle: "Turtle",
+			squirrel: "Squirrel",
+			wolf: "Wolf",
+			bee: "Bee",
+		},
+	},
+	notices: {
+		badge: "New badge: {name}",
+		badgeDetail: "See them all on your profile.",
+		streak: "{days} day in a row | {days} days in a row",
+		streakDetail: "+{xp} XP and +{stacks} Stacks for studying today.",
+		close: "Close",
+	},
+	trackChange: {
+		title: "Move to {to}?",
+		keptTitle: "All of this stays yours",
+		kept: {
+			xp: "XP and level",
+			stacks: "Stacks",
+			purchases: "Purchases",
+			lessons: "Lessons done",
+			badges: "Badges",
+			streak: "Days in a row",
+		},
+		purchasesNote:
+			"Modules you bought stay open in Learn, under other tracks. Spent Stacks do not come back.",
+		changesTitle: "What changes",
+		changes: {
+			home: "Your dashboard and lessons become the ones from {to}.",
+			ranking:
+				"You enter the weekly ranking of {to} with {xp} XP. This week's XP from {from} stays there in case you go back.",
+		},
+		confirm: "Move to {to}",
+		cancel: "Stay in {from}",
+	},
+	cases: {
+		tag: "Practical case",
+		loading: "Loading the case...",
+		locked: "Finish the lessons of the module to open this case.",
+		intro:
+			"Take your time to read. The questions are about this situation, and you need to get them all right.",
+		start: "Start",
+		passHint: "Get them all right to solve it",
+		solvedTitle: "Case solved!",
+		solvedMessage: "You used what you learned in a new situation.",
+		missedTitle: "Not yet",
+		missedMessage:
+			"Read the situation and the explanations again, then have another go.",
+		tryAgain: "Try again",
+		continue: "Go on",
+	},
+	challenges: {
+		title: "Scam detector",
+		subtitle:
+			"Messages that could reach your phone. Some are scams and some are not.",
+		loading: "Loading the challenges...",
+		cardDetail: "A message in a hurry. Stop, check and decide.",
+		badgeProgress: "{done} of {total} for the Scam Detector badge",
+		open: "See challenges",
+		signs: {
+			guaranteed: "High, guaranteed profit",
+			hurry: "Pressure to decide right now",
+			details: "Requests for codes, cards or recovery words",
+		},
+		daily: "Today's challenge",
+		dailyDetail:
+			"Get it right for {xp} XP, plus {extra} if you check every clue. Being fast earns nothing.",
+		practiceDetail:
+			"Today's XP is done. You can keep practising for the badge.",
+		allDone: "No more challenges for today. Come back tomorrow.",
+		start: "Start",
+		listTitle: "All challenges",
+		solvedCount: "{done} of {total} solved",
+		firstTry: "{percent}% on the first try",
+		practice: "Practise",
+		practiceLabel: "Practise with the message from: {sender}",
+		status: {
+			tomorrow: "Back tomorrow",
+			solved: "Solved",
+		},
+		playTitle: "Scam or not?",
+		clock: {
+			label: "Time the message gives you",
+			running: "Decide in {seconds} s",
+			stopped: "You stopped the clock",
+			over: "Time is up",
+			stoppedDetail:
+				"The rush was the message's, not yours. Now you can check in peace.",
+			overDetail:
+				"And you lost nothing. A serious offer is still there tomorrow. Check the clues.",
+		},
+		cluesTitle: "Check first",
+		cluesDetail: "Open at least two clues before you answer.",
+		check: "Check",
+		checkClue: "Check: {clue}",
+		question: "What do you think?",
+		verdicts: {
+			scam: "It is a scam",
+			legit: "It looks genuine",
+		},
+		cluesMissing: "{count} clue left to open. | {count} clues left to open.",
+		noRush: "No rush. Answer when you are sure.",
+		confirm: "Answer",
+		outcome: {
+			scamRight: "It was a scam, and you kept your {amount}",
+			scamWrong: "It was a scam. You would have lost {amount}",
+			legitRight: "Right, it was genuine",
+			legitWrong: "This one was genuine",
+		},
+		comeBack:
+			"This challenge comes back tomorrow, so you can try with a fresh mind.",
+		backToList: "Back to challenges",
+	},
+	final: {
+		loading: "Loading the challenge...",
+		title: "Final challenge",
+		subtitle:
+			"{total} questions, one from each lesson of the track. With 80% you get the certificate.",
+		failMessage:
+			"You got {correct} of {total} right. You need 80%. Review the lessons and try whenever you like.",
+		conditions: {
+			level: "Reach level 5",
+			modules: "Finish every module",
+			cases: "Solve every practical case",
+		},
+		start: "Start the challenge",
+		certificateTitle: "Certificate of completion",
+		certificateText: "Finished the {track} track on {date}.",
+		print: "Print or save as PDF",
+		seeProfile: "See profile",
 	},
 };

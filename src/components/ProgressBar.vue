@@ -5,6 +5,8 @@ const props = defineProps<{
 	value: number;
 	max: number;
 	label: string;
+	/** Replaces the brand green when the colour depends on the value. */
+	colour?: string;
 }>();
 
 // Anything above a goal of zero has already passed it, so the bar is full.
@@ -25,7 +27,7 @@ const percent = computed(() => {
 	>
 		<div
 			class="h-full rounded-full bg-brand transition-[width,background-color] duration-500 ease-out"
-			:style="{ width: `${percent}%` }"
+			:style="{ width: `${percent}%`, backgroundColor: colour }"
 		/>
 	</div>
 </template>

@@ -145,4 +145,6 @@ export const BADGE_ICONS: Record<BadgeId, IconName> = {
 	inflation: "inflation",
 	diversification: "simulator",
 	prudentInvestor: "trophy",
+	scamDetector: "search",
+	unstoppable: "flame",
 };

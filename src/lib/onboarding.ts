@@ -73,6 +73,18 @@ export interface OnboardingScore {
 	risk: number;
 }
 
+export const MAX_KNOWLEDGE = ONBOARDING_QUESTIONS.filter(
+	(question) => question.kind === "knowledge",
+).length;
+export const MAX_RISK = ONBOARDING_QUESTIONS.filter(
+	(question) => question.kind === "risk",
+).reduce((sum, question) => sum + question.options.length - 1, 0);
+
+/** Knows less than the Strategist track asks for, whatever they enjoy. */
+export function isBeginner(score: OnboardingScore): boolean {
+	return score.knowledge < STRATEGIST_MIN_KNOWLEDGE;
+}
+
 function pointsFor(question: OnboardingQuestion, answer: string): number {
 	if (question.kind === "knowledge") {
 		return answer === question.correctOption ? 1 : 0;

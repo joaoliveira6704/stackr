@@ -8,6 +8,9 @@ import {
 	ONE_OFF_STACKS_PROFIT,
 	rewardForPassedLesson,
 	rewardForPassedOneOff,
+	streakBonusPercent,
+	streakBonusXp,
+	xpLinesForLesson,
 } from "./rewards";
 
 describe("levelForXp", () => {
@@ -185,5 +188,43 @@ describe("rewardForPassedOneOff", () => {
 		expect(() => rewardForPassedOneOff(firstTry, 12.5)).toThrow(
 			"Price must be",
 		);
+	});
+});
+
+describe("xpLinesForLesson", () => {
+	const total = (correctAnswers: number, attempt: number) =>
+		rewardForPassedLesson({
+			correctAnswers,
+			attempt,
+			afterReview: attempt > 1,
+		}).xp;
+
+	it("adds 20 XP on the first try and 15 after a review, as in the rules", () => {
+		expect(total(5, 1)).toBe(30 + 50 + 20);
+		expect(total(4, 1)).toBe(30 + 40 + 20);
+		expect(total(5, 2)).toBe(30 + 50 + 15);
+	});
+
+	it("never gives both bonuses for the same lesson", () => {
+		const kinds = xpLinesForLesson({
+			correctAnswers: 5,
+			attempt: 1,
+			afterReview: true,
+		}).map((line) => line.kind);
+
+		expect(kinds).toEqual(["lesson", "answers", "firstTry"]);
+	});
+});
+
+describe("streak bonus", () => {
+	it("starts at zero, grows 5% a day and stops at 25%", () => {
+		expect([0, 1, 2, 5, 6, 30].map(streakBonusPercent)).toEqual([
+			0, 0, 5, 20, 25, 25,
+		]);
+	});
+
+	it("rounds down to whole XP", () => {
+		expect(streakBonusXp(90, 2)).toBe(4);
+		expect(streakBonusXp(0, 7)).toBe(0);
 	});
 });

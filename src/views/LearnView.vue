@@ -6,15 +6,28 @@ import LoadState from "../components/LoadState.vue";
 import ModuleCard from "../components/ModuleCard.vue";
 import OneOffCard from "../components/OneOffCard.vue";
 import StacksBalance from "../components/StacksBalance.vue";
-import type { Lesson, Module } from "../content/types";
+import type {
+	Lesson,
+	Module,
+	PracticalCase,
+	TrackContent,
+} from "../content/types";
 import { useLocalized } from "../content/use-localized";
 import {
+	fetchCases,
 	fetchLessons,
 	fetchOneOffLessons,
-	fetchTrack,
+	fetchTracks,
 } from "../lib/content-api";
 import { AppError } from "../lib/errors";
-import { lessonStatuses, moduleStatus, oneOffStatus } from "../lib/learning";
+import {
+	caseStatus,
+	lessonStatuses,
+	moduleStatus,
+	oneOffStatus,
+	studyableTrack,
+} from "../lib/learning";
+import type { Track } from "../lib/tracks";
 import { useAuth } from "../lib/use-auth";
 import { useLoad } from "../lib/use-load";
 import { useUnlock } from "../lib/use-unlock";
@@ -29,31 +42,57 @@ const { unlock, error: unlockError } = useUnlock();
 const { data, loading, error, reload } = useLoad(async () => {
 	const track = user.value?.track;
 	if (!track) throw new AppError("contentNotFound");
-	const [content, lessons, oneOffs] = await Promise.all([
-		fetchTrack(track),
-		fetchLessons(track),
-		fetchOneOffLessons(),
-	]);
-	const byId = new Map<string, Lesson>(lessons.map((lesson) => [lesson.id, lesson]));
-	return { content, byId, oneOffs };
+	const [tracks, oneOffs] = await Promise.all([fetchTracks(), fetchOneOffLessons()]);
+	const studyable = tracks
+		.map((content) => studyableTrack(content, track, progress))
+		.filter((content) => content.modules.length > 0);
+	const loaded = await Promise.all(studyable.map(withLessons));
+	const own = loaded.find(({ content }) => content.id === track);
+	if (!own) throw new AppError("contentNotFound");
+	return { own, others: loaded.filter((item) => item !== own), oneOffs };
 });
 
-const statuses = computed(() =>
-	data.value ? lessonStatuses(data.value.content, progress) : {},
-);
+interface LoadedTrack {
+	content: TrackContent;
+	lessons: Lesson[];
+	cases: PracticalCase[];
+}
+
+async function withLessons(content: TrackContent): Promise<LoadedTrack> {
+	const [lessons, cases] = await Promise.all([
+		fetchLessons(content.id),
+		fetchCases(content.id),
+	]);
+	return { content, lessons, cases };
+}
 
 // Each module with its lessons in order, ready for the template.
-const modules = computed(() => {
-	const loaded = data.value;
-	if (!loaded) return [];
-	return loaded.content.modules.map((module) => {
+function moduleCards({ content, lessons: loaded, cases }: LoadedTrack) {
+	const statuses = lessonStatuses(content, progress);
+	return content.modules.map((module) => {
 		const lessons = module.lessonIds.flatMap((id) => {
-			const lesson = loaded.byId.get(id);
-			return lesson ? [{ lesson, status: statuses.value[id] ?? "locked" }] : [];
+			const lesson = loaded.find((item) => item.id === id);
+			return lesson ? [{ lesson, status: statuses[id] ?? "locked" }] : [];
 		});
-		return { module, lessons, status: moduleStatus(module, progress) };
+		const item = cases.find(({ moduleId }) => moduleId === module.id);
+		return {
+			module,
+			lessons,
+			status: moduleStatus(module, progress),
+			practicalCase: item && {
+				item,
+				status: caseStatus(module, item.id, progress),
+			},
+		};
 	});
-});
+}
+
+const modules = computed(() => (data.value ? moduleCards(data.value.own) : []));
+const otherModules = computed(() =>
+	(data.value?.others ?? []).flatMap((loaded) =>
+		moduleCards(loaded).map((card) => ({ ...card, track: loaded.content.id as Track })),
+	),
+);
 
 const oneOffs = computed(() =>
 	(data.value?.oneOffs ?? []).map((item) => ({
@@ -121,17 +160,37 @@ function unlockOneOff(id: string, price: number, lesson: Lesson) {
 		>
 			<div class="grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				<ModuleCard
-					v-for="({ module, lessons, status }, index) in modules"
+					v-for="({ module, lessons, status, practicalCase }, index) in modules"
 					:key="module.id"
 					:module="module"
 					:number="index + 1"
 					:status="status"
 					:lessons="lessons"
+					:practical-case="practicalCase"
 					:expanded="expandedModuleId === module.id"
 					@toggle="toggleModule(module.id)"
 					@unlock="unlockModule(module)"
 				/>
 			</div>
+
+			<section v-if="otherModules.length" aria-labelledby="other-tracks-title" data-other-tracks>
+				<h2 id="other-tracks-title" class="text-heading">{{ t("learn.others.title") }}</h2>
+				<p class="mt-2 mb-4 text-ink-muted">{{ t("learn.others.subtitle") }}</p>
+				<div class="grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<ModuleCard
+						v-for="{ module, lessons, status, practicalCase, track } in otherModules"
+						:key="module.id"
+						:module="module"
+						:heading="t(`tracks.${track}.name`)"
+						:status="status"
+						:lessons="lessons"
+						:practical-case="practicalCase"
+						:expanded="expandedModuleId === module.id"
+						@toggle="toggleModule(module.id)"
+						@unlock="unlockModule(module)"
+					/>
+				</div>
+			</section>
 
 			<section aria-labelledby="extras-title">
 				<HorizontalScroller v-if="oneOffs.length" :label="t('learn.extras.title')">

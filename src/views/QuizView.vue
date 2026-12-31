@@ -3,11 +3,11 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import LoadState from "../components/LoadState.vue";
-import ProgressBar from "../components/ProgressBar.vue";
-import type { QuizQuestion } from "../content/types";
+import QuestionRunner from "../components/QuestionRunner.vue";
+import RewardChips from "../components/RewardChips.vue";
 import { useLocalized } from "../content/use-localized";
 import { canOpenLesson } from "../lib/learning";
-import { isCorrect, type QuizAnswers } from "../lib/quiz";
+import type { QuizAnswers } from "../lib/quiz";
 import { useLesson } from "../lib/use-lesson";
 import { type QuizOutcome, useProgressStore } from "../stores/progress";
 
@@ -21,49 +21,33 @@ const { data, loading, error, reload, status, nextLesson, place } = useLesson(
 	{ withQuiz: true },
 );
 
-// Letters are a visual key next to each answer, so they are not translated.
-const OPTION_LETTERS = ["A", "B", "C", "D"];
-
-const index = ref(0);
-const answers = ref<QuizAnswers>({});
-const checked = ref(false);
 const outcome = ref<QuizOutcome | null>(null);
 
 const questions = computed(() => data.value?.quiz?.questions ?? []);
-const question = computed<QuizQuestion | undefined>(
-	() => questions.value[index.value],
-);
-const selected = computed(() =>
-	question.value ? answers.value[question.value.id] : undefined,
-);
-const isLast = computed(() => index.value === questions.value.length - 1);
-const passMessageKey = computed(() =>
-	place.value?.kind === "oneOff" ? "quiz.passMessageOneOff" : "quiz.passMessage",
-);
+const passMessageKey = computed(() => {
+	if (place.value?.kind === "oneOff") return "quiz.passMessageOneOff";
+	return outcome.value?.moduleReward
+		? "quiz.passMessageLast"
+		: "quiz.passMessage";
+});
+// The lines of the sum, with the streak bonus last because it is worked out
+// from the others.
+const xpLines = computed(() => {
+	if (!outcome.value) return [];
+	const { xpLines: lines, streakBonusXp } = outcome.value;
+	return streakBonusXp > 0
+		? [...lines, { kind: "streak" as const, xp: streakBonusXp }]
+		: lines;
+});
 
-function choose(optionId: string) {
-	if (!question.value || checked.value) return;
-	answers.value = { ...answers.value, [question.value.id]: optionId };
-}
-
-function resultFor(optionId: string): "correct" | "wrong" | undefined {
-	if (!checked.value || !question.value) return undefined;
-	if (optionId === question.value.correctOptionId) return "correct";
-	return optionId === selected.value ? "wrong" : undefined;
-}
-
-function goNext() {
-	if (isLast.value) {
-		outcome.value = progress.submitQuiz(
-			props.lessonId,
-			questions.value,
-			answers.value,
-			place.value,
-		);
-		return;
-	}
-	index.value += 1;
-	checked.value = false;
+function finish(answers: QuizAnswers) {
+	progress.logActivity();
+	outcome.value = progress.submitQuiz(
+		props.lessonId,
+		questions.value,
+		answers,
+		place.value,
+	);
 }
 </script>
 
@@ -125,16 +109,20 @@ function goNext() {
 					<p class="text-title tabular-nums">{{ n(outcome.score.percent) }}%</p>
 				</div>
 				<div v-if="outcome.score.passed" class="flex flex-wrap gap-2">
-					<template v-if="outcome.firstCompletion">
-						<span class="chip tone-grape tabular-nums">
-							{{ t("quiz.xpEarned", { amount: n(outcome.reward.xp) }) }}
-						</span>
-						<span class="chip tone-sun tabular-nums">
-							{{ t("quiz.stacksEarned", { amount: n(outcome.reward.stacks) }) }}
-						</span>
-					</template>
+					<RewardChips
+						v-if="outcome.firstCompletion"
+						:reward="{ xp: outcome.reward.xp + outcome.streakBonusXp, stacks: outcome.reward.stacks }"
+					/>
 					<p v-else class="text-sm text-ink-muted">{{ t("quiz.alreadyDone") }}</p>
 				</div>
+				<dl v-if="xpLines.length" class="flex flex-col gap-1.5 text-sm" data-xp-lines>
+					<div v-for="line in xpLines" :key="line.kind" class="flex justify-between gap-4">
+						<dt class="text-ink-muted">{{ t(`quiz.xpLines.${line.kind}`) }}</dt>
+						<dd class="font-semibold tabular-nums">
+							{{ t("quiz.xpEarned", { amount: n(line.xp) }) }}
+						</dd>
+					</div>
+				</dl>
 				<div
 					v-if="outcome.moduleReward"
 					role="status"
@@ -146,19 +134,20 @@ function goNext() {
 							<p class="font-bold">{{ t("quiz.moduleDoneTitle") }}</p>
 							<p class="mt-1 text-sm text-ink">{{ t("quiz.moduleDoneMessage") }}</p>
 						</div>
-						<div class="flex flex-wrap gap-2">
-							<span class="chip tone-grape tabular-nums">
-								{{ t("quiz.xpEarned", { amount: n(outcome.moduleReward.xp) }) }}
-							</span>
-							<span class="chip tone-sun tabular-nums">
-								{{ t("quiz.stacksEarned", { amount: n(outcome.moduleReward.stacks) }) }}
-							</span>
-						</div>
+						<RewardChips :reward="outcome.moduleReward" />
 					</div>
 				</div>
 				<div class="flex flex-col gap-3 sm:flex-row">
 					<template v-if="outcome.score.passed">
-						<RouterLink v-if="nextLesson" :to="`/learn/${nextLesson}`" class="btn-primary">
+						<RouterLink
+							v-if="outcome.moduleReward && place?.kind === 'module'"
+							:to="`/cases/${place.moduleId}-case`"
+							class="btn-primary"
+						>
+							{{ t("quiz.goToCase") }}
+							<AppIcon name="arrowRight" :size="18" />
+						</RouterLink>
+						<RouterLink v-else-if="nextLesson" :to="`/learn/${nextLesson}`" class="btn-primary">
 							{{ t("quiz.nextLesson") }}
 							<AppIcon name="arrowRight" :size="18" />
 						</RouterLink>
@@ -177,80 +166,12 @@ function goNext() {
 				</div>
 			</section>
 
-			<section v-else-if="question" :key="question.id" class="flex flex-col gap-6">
-				<div class="flex flex-col gap-3">
-					<div class="flex items-center justify-between text-sm">
-						<span class="text-ink-muted tabular-nums">
-							{{ t("quiz.progress", { current: index + 1, total: questions.length }) }}
-						</span>
-						<span class="text-ink-faint">{{ t("quiz.passMark") }}</span>
-					</div>
-					<ProgressBar
-						:value="index + 1"
-						:max="questions.length"
-						:label="t('quiz.progress', { current: index + 1, total: questions.length })"
-					/>
-				</div>
-
-				<h1 class="text-heading sm:text-title">{{ localized(question.prompt) }}</h1>
-
-				<fieldset class="flex flex-col gap-3">
-					<legend class="sr-only">{{ localized(question.prompt) }}</legend>
-					<label
-						v-for="(option, optionIndex) in question.options"
-						:key="option.id"
-						class="choice"
-						:data-result="resultFor(option.id)"
-					>
-						<input
-							type="radio"
-							class="sr-only"
-							:name="question.id"
-							:value="option.id"
-							:checked="selected === option.id"
-							:disabled="checked"
-							@change="choose(option.id)"
-						/>
-						<span aria-hidden="true" class="choice-key">
-							{{ OPTION_LETTERS[optionIndex] }}
-						</span>
-						<span class="flex-1 font-semibold">{{ localized(option.text) }}</span>
-						<span aria-hidden="true" class="choice-mark" />
-					</label>
-				</fieldset>
-
-				<div
-					v-if="checked"
-					role="status"
-					class="card-tint flex items-start gap-3"
-					:class="isCorrect(question, selected) ? 'tone-brand' : 'tone-tangerine'"
-				>
-					<AppIcon
-						:name="isCorrect(question, selected) ? 'check' : 'alert'"
-						class="mt-0.5 shrink-0"
-					/>
-					<div>
-						<p class="font-bold">
-							{{ isCorrect(question, selected) ? t("quiz.correct") : t("quiz.wrong") }}
-						</p>
-						<p class="mt-1 text-sm text-ink">{{ localized(question.explanation) }}</p>
-					</div>
-				</div>
-
-				<button
-					v-if="!checked"
-					type="button"
-					class="btn-primary self-end"
-					:disabled="!selected"
-					@click="checked = true"
-				>
-					{{ t("quiz.check") }}
-				</button>
-				<button v-else type="button" class="btn-primary self-end" @click="goNext">
-					{{ isLast ? t("quiz.finish") : t("quiz.next") }}
-					<AppIcon name="arrowRight" :size="18" />
-				</button>
-			</section>
+			<QuestionRunner
+				v-else
+				:questions="questions"
+				:pass-hint="t('quiz.passMark')"
+				@finish="finish"
+			/>
 		</LoadState>
 	</div>
 </template>
