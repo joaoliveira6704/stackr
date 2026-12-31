@@ -5,20 +5,25 @@ lessons, and pressing the name again closes it. -->
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import type { Lesson, Module } from "../content/types";
+import type { Lesson, Module, PracticalCase } from "../content/types";
 import { useLocalized } from "../content/use-localized";
-import type { LessonStatus, ModuleStatus } from "../lib/learning";
+import type { LessonStatus, ModuleStatus, StepStatus } from "../lib/learning";
 import { MODULE_REWARD } from "../lib/rewards";
 import AppIcon from "./AppIcon.vue";
+import CaseRow from "./CaseRow.vue";
 import LessonRow from "./LessonRow.vue";
 import ProgressBar from "./ProgressBar.vue";
 import UnlockButton from "./UnlockButton.vue";
 
 const props = defineProps<{
 	module: Module;
-	number: number;
+	/** Its place in the track. Modules from other tracks show a heading instead. */
+	number?: number;
+	heading?: string;
 	status: ModuleStatus;
 	lessons: { lesson: Lesson; status: LessonStatus }[];
+	/** The practical case that closes the module, when it has one. */
+	practicalCase?: { item: PracticalCase; status: StepStatus };
 	expanded: boolean;
 }>();
 defineEmits<{ toggle: []; unlock: [] }>();
@@ -42,7 +47,7 @@ const bodyId = computed(() => `module-${props.module.id}-lessons`);
 	>
 		<div class="flex items-center justify-between gap-3">
 			<p class="text-sm font-semibold text-ink-muted">
-				{{ t("learn.module", { number }) }}
+				{{ heading ?? t("learn.module", { number }) }}
 			</p>
 			<span v-if="status === 'locked'" class="chip tone-neutral tabular-nums">
 				<AppIcon name="lock" :size="14" />
@@ -97,6 +102,11 @@ const bodyId = computed(() => `module-${props.module.id}-lessons`);
 					:lesson="row.lesson"
 					:status="row.status"
 					:locked-hint="status === 'locked' ? t('learn.moduleLockedHint') : undefined"
+				/>
+				<CaseRow
+					v-if="practicalCase"
+					:item="practicalCase.item"
+					:status="practicalCase.status"
 				/>
 			</div>
 		</div>

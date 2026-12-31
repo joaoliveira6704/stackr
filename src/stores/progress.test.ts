@@ -547,6 +547,225 @@ describe("loading cosmetics that left the shop", () => {
 			equipped: { avatar: "prism", colourTheme: "aurora" },
 		});
 
-		expect(progress.equipped).toEqual({ avatar: "prism", colourTheme: "aurora" });
+		expect(progress.equipped).toEqual({
+			avatar: "prism",
+			colourTheme: "aurora",
+		});
+	});
+});
+
+describe("days in a row", () => {
+	it("pays once a day, however much the user does", () => {
+		const progress = useProgressStore();
+
+		progress.logActivity("2026-12-30");
+		progress.logActivity("2026-12-30");
+
+		expect(progress.streak).toBe(1);
+		expect(progress.xp).toBe(5);
+		expect(progress.stacks).toBe(5);
+		expect(progress.notices).toHaveLength(1);
+	});
+
+	it("grows the next day and starts over after a missed one", () => {
+		const progress = useProgressStore();
+		progress.logActivity("2026-12-28");
+		progress.logActivity("2026-12-29");
+		expect(progress.streak).toBe(2);
+
+		progress.logActivity("2026-12-31");
+
+		expect(progress.streak).toBe(1);
+	});
+
+	it("drops to zero on opening the app after a missed day", () => {
+		const progress = useProgressStore();
+		progress.logActivity("2026-12-28");
+
+		progress.catchUp("2026-12-29");
+		expect(progress.streak).toBe(1);
+		progress.catchUp("2026-12-30");
+		expect(progress.streak).toBe(0);
+	});
+
+	it("adds the bonus of the streak to a passed lesson", () => {
+		const progress = useProgressStore();
+		for (const day of ["28", "29", "30"])
+			progress.logActivity(`2026-12-${day}`);
+		const [quiz] = quizzes;
+
+		const outcome = progress.submitQuiz(
+			quiz.lessonId,
+			quiz.questions,
+			answersFor(quiz, ["a", "a", "a", "a", "a"]),
+		);
+
+		// 10% of 30 + 50 + 20.
+		expect(outcome.streakBonusXp).toBe(10);
+		expect(progress.xp).toBe(3 * 5 + 100 + 10);
+	});
+});
+
+describe("a new week", () => {
+	it("clears only the weekly XP", () => {
+		const progress = useProgressStore();
+		progress.setTrack("foundation");
+		progress.logActivity("2026-12-30");
+		progress.addXp(200);
+		progress.addStacks(60);
+		progress.unlockContent("fund", FUND_PRICE);
+		progress.completeLesson("budget-1");
+		progress.unlockBadge("budgetRule");
+		const before = progress.snapshot();
+
+		progress.resetWeek();
+
+		expect(progress.snapshot()).toEqual({
+			...before,
+			weeklyXp: 0,
+			weeklyXpByTrack: {},
+		});
+	});
+
+	it("starts on Monday and not before", () => {
+		const progress = useProgressStore();
+		progress.startWeek("2026-12-28");
+		progress.weeklyXp = 80;
+
+		progress.startWeek("2027-01-03");
+		expect(progress.weeklyXp).toBe(80);
+		progress.startWeek("2027-01-04");
+		expect(progress.weeklyXp).toBe(0);
+	});
+});
+
+describe("practical cases", () => {
+	it("pay more on the first try", () => {
+		const progress = useProgressStore();
+
+		expect(progress.submitCase("one", true)).toEqual({ xp: 25, stacks: 10 });
+		expect(progress.submitCase("two", false)).toEqual({ xp: 0, stacks: 0 });
+		expect(progress.submitCase("two", true)).toEqual({ xp: 10, stacks: 5 });
+		expect(progress.caseResults.two).toEqual({
+			firstTryRight: false,
+			solved: true,
+		});
+	});
+
+	it("pay only once and stay solved after a wrong repeat", () => {
+		const progress = useProgressStore();
+		progress.submitCase("one", true);
+
+		expect(progress.submitCase("one", true).xp).toBe(0);
+		progress.submitCase("one", false);
+
+		expect(progress.caseResults.one.solved).toBe(true);
+		expect(progress.xp).toBe(25);
+	});
+});
+
+describe("scam challenges", () => {
+	const answer = { caseId: "a", right: true, sawAllClues: true };
+
+	it("pay more when every clue was checked", () => {
+		const progress = useProgressStore();
+
+		expect(progress.submitScam(answer, "2026-12-29")).toBe(15);
+		expect(
+			progress.submitScam(
+				{ caseId: "b", right: true, sawAllClues: false },
+				"2026-12-30",
+			),
+		).toBe(10);
+	});
+
+	it("pay only for the first answer of the day, but all of them count", () => {
+		const progress = useProgressStore();
+		progress.submitScam(answer, "2026-12-30");
+
+		expect(progress.submitScam({ ...answer, caseId: "b" }, "2026-12-30")).toBe(
+			0,
+		);
+		expect(progress.scamResults.b.solved).toBe(true);
+	});
+
+	it("pay nothing for a guess after a wrong answer on the same day", () => {
+		const progress = useProgressStore();
+		progress.submitScam({ ...answer, right: false }, "2026-12-30");
+
+		expect(progress.submitScam({ ...answer, caseId: "b" }, "2026-12-30")).toBe(
+			0,
+		);
+		expect(progress.xp).toBe(0);
+	});
+
+	it("give the badge after ten are solved", () => {
+		const progress = useProgressStore();
+		for (let index = 0; index < 10; index++) {
+			expect(progress.badges).not.toContain("scamDetector");
+			progress.submitScam({ ...answer, caseId: `s${index}` }, "2026-12-30");
+		}
+
+		expect(progress.badges).toContain("scamDetector");
+	});
+});
+
+describe("the final challenge", () => {
+	it("pays and gives the certificate once", () => {
+		const progress = useProgressStore();
+
+		expect(progress.finishTrack("strategist", "2026-12-30").xp).toBe(100);
+		expect(progress.finishTrack("strategist", "2026-12-31").xp).toBe(0);
+		expect(progress.certificates.strategist).toBe("2026-12-30");
+		expect(progress.badges).toContain("prudentInvestor");
+	});
+});
+
+// The scenario from the review of the GDD: buy something, change track, then
+// repeat a quiz.
+describe("changing track after a purchase", () => {
+	function buyThenMove() {
+		const progress = useProgressStore();
+		progress.setTrack("foundation");
+		const [quiz] = quizzes;
+		const pass = () =>
+			progress.submitQuiz(
+				quiz.lessonId,
+				quiz.questions,
+				answersFor(quiz, ["a", "a", "a", "a", "a"]),
+			);
+		pass();
+		progress.addStacks(50);
+		progress.unlockContent("fund", FUND_PRICE);
+		const before = progress.snapshot();
+		progress.setTrack("arena");
+		return { progress, before, pass };
+	}
+
+	it("changes nothing that was earned or bought", () => {
+		const { progress, before } = buyThenMove();
+
+		expect(progress.snapshot()).toEqual(before);
+		expect(progress.stacks).toBe(25 + 50 - FUND_PRICE);
+		expect(progress.unlockedContent).toEqual(["fund"]);
+	});
+
+	it("pays nothing for repeating a passed quiz, on the balance or the ranking", () => {
+		const { progress, before, pass } = buyThenMove();
+
+		const outcome = pass();
+
+		expect(outcome.reward).toEqual({ xp: 0, stacks: 0 });
+		expect(progress.stacks).toBe(before.stacks);
+		expect(progress.weeklyXp).toBe(before.weeklyXp);
+		expect(progress.weeklyXpByTrack.arena ?? 0).toBe(0);
+	});
+
+	it("counts XP for the ranking of the track it was earned on", () => {
+		const { progress } = buyThenMove();
+
+		progress.addXp(30);
+
+		expect(progress.weeklyXpByTrack).toEqual({ foundation: 100, arena: 30 });
 	});
 });

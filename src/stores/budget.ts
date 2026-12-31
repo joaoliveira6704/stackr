@@ -42,9 +42,7 @@ export const useBudgetStore = defineStore("budget", () => {
 	}
 
 	function updateCategory(id: string, changes: NewCategory): void {
-		const category = budget.value.categories.find((entry) => entry.id === id);
-		if (!category) throw new AppError("categoryMissing");
-		Object.assign(category, checkedCategory(changes));
+		Object.assign(findCategory(id), checkedCategory(changes));
 	}
 
 	/** Removes the category together with every expense logged on it. */
@@ -57,18 +55,25 @@ export const useBudgetStore = defineStore("budget", () => {
 		);
 	}
 
+	function findCategory(id: string): BudgetCategory {
+		const category = budget.value.categories.find((entry) => entry.id === id);
+		if (!category) throw new AppError("categoryMissing");
+		return category;
+	}
+
 	/** Sets how much of a bill is paid in its cycle around `today`. */
 	function setPaid(categoryId: string, paid: number, today: string): void {
-		const category = budget.value.categories.find(
-			({ id }) => id === categoryId,
-		);
-		if (!category) throw new AppError("categoryMissing");
 		budget.value.expenses = withPaidAmount(
 			budget.value.expenses,
-			category,
+			findCategory(categoryId),
 			paid,
 			today,
 		);
+	}
+
+	/** Marks the bill as fully paid in its cycle around `today`. */
+	function settle(categoryId: string, today: string): void {
+		setPaid(categoryId, findCategory(categoryId).planned, today);
 	}
 
 	return {
@@ -81,5 +86,6 @@ export const useBudgetStore = defineStore("budget", () => {
 		updateCategory,
 		removeCategory,
 		setPaid,
+		settle,
 	};
 });

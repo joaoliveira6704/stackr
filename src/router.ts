@@ -8,7 +8,10 @@ import {
 import { getSession } from "./lib/auth";
 import { ONBOARDING_PATH } from "./lib/onboarding";
 import BudgetView from "./views/BudgetView.vue";
+import CaseView from "./views/CaseView.vue";
+import ChallengesView from "./views/ChallengesView.vue";
 import DashboardView from "./views/DashboardView.vue";
+import FinalView from "./views/FinalView.vue";
 import HomeView from "./views/HomeView.vue";
 import LearnView from "./views/LearnView.vue";
 import LessonView from "./views/LessonView.vue";
@@ -66,6 +69,22 @@ const routes: RouteRecordRaw[] = [
 		path: "/learn/:lessonId/quiz",
 		component: QuizView,
 		props: true,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/cases/:caseId",
+		component: CaseView,
+		props: true,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/challenges",
+		component: ChallengesView,
+		meta: { requiresAuth: true, layout: "app" },
+	},
+	{
+		path: "/final",
+		component: FinalView,
 		meta: { requiresAuth: true, layout: "app" },
 	},
 	{

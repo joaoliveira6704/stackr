@@ -43,7 +43,6 @@ const recurrenceOptions = computed(() =>
 		label: t(`budget.category.recurrences.${recurrence}`),
 	})),
 );
-const isDueDateOptional = computed(() => draft.value.recurrence === "once");
 
 function save() {
 	error.value = null;
@@ -92,8 +91,8 @@ function save() {
 				<TextField
 					v-model="draft.dueDate"
 					type="date"
-					:label="t(isDueDateOptional ? 'budget.category.dueDateOptional' : 'budget.category.dueDate')"
-					:optional="isDueDateOptional"
+					:label="t('budget.category.dueDateOptional')"
+					optional
 				/>
 			</div>
 			<p v-if="error" class="text-sm font-semibold text-tangerine-strong" role="alert">

@@ -275,19 +275,72 @@ describe("BudgetView", () => {
 		fakeAppApi({ budget: savedBudget });
 		const { wrapper } = await mountBudget();
 
-		const slider = card(wrapper, "Home").get('input[type="range"]');
-		expect((slider.element as HTMLInputElement).value).toBe("50");
+		const bar = card(wrapper, "Home").get('[role="progressbar"]');
+		expect(bar.attributes("aria-valuenow")).toBe("50");
+		expect(bar.attributes("aria-valuemax")).toBe("600");
 		expect(card(wrapper, "Home").text()).toContain("€50.00");
 		expect(spendingStatus(wrapper, "Home")).toBe("€550.00 to pay");
 	});
 
-	it("updates the amount when the slider is dragged", async () => {
+	it("shows progress without a control to drag", async () => {
 		fakeAppApi({ budget: savedBudget });
 		const { wrapper } = await mountBudget();
 
-		await card(wrapper, "Fun").get('input[type="range"]').setValue("120");
+		expect(card(wrapper, "Home").find('input[type="range"]').exists()).toBe(
+			false,
+		);
+	});
 
+	it("fills the bar when a typed amount is saved", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+
+		await typePaid(wrapper, "Fun", "120");
+
+		expect(
+			card(wrapper, "Fun")
+				.get('[role="progressbar"]')
+				.attributes("aria-valuenow"),
+		).toBe("120");
 		expect(spendingStatus(wrapper, "Fun")).toBe("€80.00 to pay");
+	});
+
+	it("changes the colour of the bar as a bill gets paid", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+		const fillColour = () =>
+			(
+				card(wrapper, "Home").get('[role="progressbar"] > div')
+					.element as HTMLElement
+			).style.backgroundColor;
+		const partlyPaid = fillColour();
+
+		await typePaid(wrapper, "Home", "600");
+
+		expect(partlyPaid).not.toBe("");
+		expect(fillColour()).not.toBe(partlyPaid);
+	});
+
+	it("keeps the bar full when a bill is paid over its amount", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+
+		await typePaid(wrapper, "Home", "700");
+
+		const bar = card(wrapper, "Home").get('[role="progressbar"]');
+		expect(bar.attributes("aria-valuemax")).toBe("700");
+		expect(bar.get("div").attributes("style")).toContain("width: 100%");
+	});
+
+	it("names the progress bar in Portuguese", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget("pt-PT");
+
+		expect(
+			card(wrapper, "Home")
+				.get('[role="progressbar"]')
+				.attributes("aria-label"),
+		).toBe("Quanto já pagaste de Home");
 	});
 
 	it("keeps the amount when typing is cancelled with Escape", async () => {
@@ -306,21 +359,104 @@ describe("BudgetView", () => {
 		expect(spendingStatus(wrapper, "Home")).toBe("€550.00 to pay");
 	});
 
-	it("asks for a date on a recurring expense and adds nothing", async () => {
+	it("lets recurring shopping go without a date", async () => {
 		fakeAppApi();
 		const { wrapper } = await mountBudget();
 
 		await click(wrapper, "New record");
 		await fillCategoryDialog(wrapper, {
-			name: "Gym",
-			planned: "35",
+			name: "Groceries",
+			planned: "60",
+			recurrence: "weekly",
 			dueDate: "",
 		});
 
-		expect(categoryDialog(wrapper).text()).toContain(
-			"Pick the due date for this expense.",
+		expect(categoryTitles(wrapper)).toEqual(["Groceries"]);
+		expect(wrapper.text()).toContain("€60.00 · Weekly");
+		expect(card(wrapper, "Groceries").text()).not.toContain("Due");
+	});
+
+	it("offers a repeat every two weeks in Portuguese", async () => {
+		fakeAppApi();
+		const { wrapper } = await mountBudget("pt-PT");
+
+		await click(wrapper, "Novo registo");
+
+		const labels = categoryDialog(wrapper)
+			.findAll("select")[1]
+			.findAll("option")
+			.map((option) => option.text());
+		expect(labels).toContain("Semanal");
+		expect(labels).toContain("De 2 em 2 semanas");
+	});
+
+	it("settles what is left of a bill with one click and saves it", async () => {
+		const { saved } = fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+		holdAutoSave();
+
+		await card(wrapper, "Home")
+			.get('button[aria-label="Settle Home"]')
+			.trigger("click");
+		await waitForAutoSave();
+
+		expect(spendingStatus(wrapper, "Home")).toBe("Paid off");
+		expect(saved).toHaveLength(1);
+		expect(saved[0]).toMatchObject({
+			budget: { expenses: [{ categoryId: "home", amount: 600 }] },
+		});
+	});
+
+	it("does not offer to settle a bill already paid off", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+
+		await typePaid(wrapper, "Home", "600");
+
+		const button = card(wrapper, "Home").get(
+			'button[aria-label="Home is already settled"]',
 		);
-		expect(categoryTitles(wrapper)).toEqual([]);
+		expect(button.attributes("disabled")).toBeDefined();
+		expect(button.text()).toBe("Settled");
+	});
+
+	it("never lowers a bill that was paid over its amount", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget();
+
+		await typePaid(wrapper, "Home", "700");
+
+		expect(
+			card(wrapper, "Home")
+				.get('button[aria-label="Home is already settled"]')
+				.attributes("disabled"),
+		).toBeDefined();
+		expect(spendingStatus(wrapper, "Home")).toContain("Over by");
+	});
+
+	it("hides the settle button when nothing is planned", async () => {
+		fakeAppApi({
+			budget: {
+				...savedBudget,
+				categories: [{ ...savedBudget.categories[0], planned: 0 }],
+				expenses: [],
+			},
+		});
+		const { wrapper } = await mountBudget();
+
+		expect(
+			card(wrapper, "Home").find('button[aria-label="Settle Home"]').exists(),
+		).toBe(false);
+	});
+
+	it("names the settle button in Portuguese", async () => {
+		fakeAppApi({ budget: savedBudget });
+		const { wrapper } = await mountBudget("pt-PT");
+
+		const button = card(wrapper, "Home").get(
+			'button[aria-label="Liquidar Home"]',
+		);
+		expect(button.text()).toBe("Liquidar");
 	});
 
 	it("lets a one time expense go without a date", async () => {
@@ -597,11 +733,10 @@ describe("BudgetView", () => {
 		const { saved } = fakeAppApi({ budget: savedBudget });
 		const { wrapper } = await mountBudget();
 		holdAutoSave();
-		const slider = card(wrapper, "Home").get('input[type="range"]');
 
-		await slider.setValue("100");
-		await slider.setValue("200");
-		await slider.setValue("300");
+		await typePaid(wrapper, "Home", "100");
+		await typePaid(wrapper, "Home", "200");
+		await typePaid(wrapper, "Home", "300");
 		await waitForAutoSave();
 
 		expect(saved).toHaveLength(1);

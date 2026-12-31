@@ -85,9 +85,9 @@ async function waitForAutoSave() {
 }
 
 function recordInput(wrapper: VueWrapper, field: "monthly" | "rate") {
-	return wrapper
-		.get("article")
-		.findAll('input[type="number"]')[field === "monthly" ? 0 : 1];
+	return wrapper.get("article").findAll('input[type="number"]')[
+		field === "monthly" ? 0 : 1
+	];
 }
 
 // The results below have sections of their own, without record cards.

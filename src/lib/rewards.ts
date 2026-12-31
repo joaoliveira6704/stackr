@@ -64,22 +64,75 @@ export interface PassedLesson {
 	afterReview: boolean;
 }
 
+export type XpLineKind = "lesson" | "answers" | "firstTry" | "afterReview";
+
+export interface XpLine {
+	kind: XpLineKind;
+	xp: number;
+}
+
+/**
+ * Where the XP of a passed lesson comes from, so the screen can show the sum.
+ * The two bonuses never meet: the first try bonus needs attempt one, and a
+ * review only happens after a failed attempt.
+ */
+export function xpLinesForLesson(result: PassedLesson): XpLine[] {
+	const lines: XpLine[] = [
+		{ kind: "lesson", xp: LESSON_REWARDS.xpForLesson },
+		{
+			kind: "answers",
+			xp: result.correctAnswers * LESSON_REWARDS.xpPerCorrectAnswer,
+		},
+	];
+	if (result.attempt === 1) {
+		lines.push({ kind: "firstTry", xp: LESSON_REWARDS.xpFirstTryBonus });
+	} else if (result.afterReview) {
+		lines.push({ kind: "afterReview", xp: LESSON_REWARDS.xpAfterReview });
+	}
+	return lines;
+}
+
 // Rewards are only paid the first time a lesson is passed. Failing gives
 // nothing and retaking a finished lesson gives nothing, so nobody can farm
 // XP by answering the same quiz again and again.
 export function rewardForPassedLesson(result: PassedLesson): Reward {
-	const firstTry = result.attempt === 1;
-	const xp =
-		result.correctAnswers * LESSON_REWARDS.xpPerCorrectAnswer +
-		LESSON_REWARDS.xpForLesson +
-		(firstTry ? LESSON_REWARDS.xpFirstTryBonus : 0) +
-		(result.afterReview ? LESSON_REWARDS.xpAfterReview : 0);
+	const xp = xpLinesForLesson(result).reduce((sum, line) => sum + line.xp, 0);
 	const stacks =
 		LESSON_REWARDS.stacksForLesson +
 		LESSON_REWARDS.stacksForPass +
-		(firstTry ? LESSON_REWARDS.stacksFirstTryBonus : 0);
+		(result.attempt === 1 ? LESSON_REWARDS.stacksFirstTryBonus : 0);
 	return { xp, stacks };
 }
+
+/** Paid once a day, on the first lesson, quiz, case or challenge of the day. */
+export const STREAK_DAY_REWARD: Reward = { xp: 5, stacks: 5 };
+const STREAK_BONUS_PER_DAY = 5;
+const MAX_STREAK_BONUS = 25;
+
+/** 0% on the first day, then 5% more for each day in a row, up to 25%. */
+export function streakBonusPercent(streak: number): number {
+	const daysAfterFirst = Math.max(streak - 1, 0);
+	return Math.min(daysAfterFirst * STREAK_BONUS_PER_DAY, MAX_STREAK_BONUS);
+}
+
+/** Extra XP on a passed lesson, rounded down to whole points. */
+export function streakBonusXp(xp: number, streak: number): number {
+	return Math.floor((xp * streakBonusPercent(streak)) / 100);
+}
+
+/** A case solved on the first try pays more, so guessing does not pay off. */
+export const CASE_REWARDS = {
+	firstTry: { xp: 25, stacks: 10 },
+	later: { xp: 10, stacks: 5 },
+} as const satisfies Record<string, Reward>;
+
+/**
+ * The daily scam challenge pays for being right and for checking every clue.
+ * Speed is never part of it.
+ */
+export const CHALLENGE_REWARDS = { xpForRight: 10, xpForAllClues: 5 } as const;
+
+export const FINAL_REWARD: Reward = { xp: 100, stacks: 50 };
 
 /** Paid once, on top of the lesson reward, when a whole module is finished. */
 export const MODULE_REWARD: Reward = { xp: 50, stacks: 20 };

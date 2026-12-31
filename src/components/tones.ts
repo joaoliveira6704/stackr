@@ -35,6 +35,8 @@ export const BADGE_TONES: Record<BadgeId, Tone> = {
 	inflation: "tangerine",
 	diversification: "brand",
 	prudentInvestor: "sun",
+	scamDetector: "tangerine",
+	unstoppable: "tangerine",
 };
 
 // The palette strip on each colour theme card in the shop. Class names are

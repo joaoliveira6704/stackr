@@ -8,22 +8,40 @@ import {
 	fetchTrack,
 } from "./content-api";
 import { AppError } from "./errors";
-import { lessonStatuses, nextLessonId, oneOffStatus } from "./learning";
+import {
+	type LearningProgress,
+	lessonStatuses,
+	nextLessonId,
+	oneOffStatus,
+	studyableTrack,
+} from "./learning";
 import type { Track } from "./tracks";
 import { useAuth } from "./use-auth";
 import { useLoad } from "./use-load";
 
-// A core lesson is looked up in the user's own track, and a one-off lesson in
-// the shared catalogue. A lesson from another track is reported as not found,
-// so not even its title reaches the screen.
-async function loadSetting(lesson: Lesson, track: Track) {
+// A core lesson is looked up in its track, and a one-off lesson in the shared
+// catalogue. A lesson the user cannot study, such as one from a module of
+// another track they never bought, is reported as not found, so not even its
+// title reaches the screen.
+async function loadSetting(
+	lesson: Lesson,
+	userTrack: Track,
+	progress: LearningProgress,
+) {
 	if (lesson.trackId === null) {
 		const oneOffs = await fetchOneOffs();
 		const oneOff = oneOffs.find((item) => item.lessonId === lesson.id) ?? null;
 		return { content: null, oneOff };
 	}
-	if (lesson.trackId !== track) throw new AppError("contentNotFound");
-	return { content: await fetchTrack(track), oneOff: null };
+	const content = studyableTrack(
+		await fetchTrack(lesson.trackId),
+		userTrack,
+		progress,
+	);
+	if (!content.modules.some(({ id }) => id === lesson.moduleId)) {
+		throw new AppError("contentNotFound");
+	}
+	return { content, oneOff: null };
 }
 
 function placeOf(
@@ -53,7 +71,7 @@ export function useLesson(lessonId: string, options = { withQuiz: false }) {
 		if (!track) throw new AppError("contentNotFound");
 		const lesson = await fetchLesson(lessonId);
 		const [{ content, oneOff }, quiz] = await Promise.all([
-			loadSetting(lesson, track),
+			loadSetting(lesson, track, progress),
 			options.withQuiz ? fetchQuiz(lessonId) : Promise.resolve(null),
 		]);
 		return { content, oneOff, lesson, quiz };

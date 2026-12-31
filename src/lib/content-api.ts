@@ -1,10 +1,33 @@
-import type { Lesson, OneOff, Quiz, TrackContent } from "../content/types";
+import type {
+	Lesson,
+	OneOff,
+	PracticalCase,
+	Quiz,
+	ScamCase,
+	TrackContent,
+} from "../content/types";
 import { getJson } from "./api";
 import { AppError } from "./errors";
 import type { Track } from "./tracks";
 
 export function fetchTrack(track: Track): Promise<TrackContent> {
 	return getJson<TrackContent>(`/tracks/${track}`);
+}
+
+export function fetchTracks(): Promise<TrackContent[]> {
+	return getJson<TrackContent[]>("/tracks");
+}
+
+export function fetchCases(track: Track): Promise<PracticalCase[]> {
+	return getJson<PracticalCase[]>(`/cases?trackId=${track}`);
+}
+
+export function fetchCase(caseId: string): Promise<PracticalCase> {
+	return getJson<PracticalCase>(`/cases/${encodeURIComponent(caseId)}`);
+}
+
+export function fetchScamCases(): Promise<ScamCase[]> {
+	return getJson<ScamCase[]>("/scamCases");
 }
 
 export function fetchLessons(track: Track): Promise<Lesson[]> {
@@ -43,4 +66,8 @@ export async function fetchQuiz(lessonId: string): Promise<Quiz> {
 	const quiz = quizzes[0];
 	if (!quiz) throw new AppError("contentNotFound");
 	return quiz;
+}
+
+export function fetchQuizzes(lessonIds: readonly string[]): Promise<Quiz[]> {
+	return Promise.all(lessonIds.map(fetchQuiz));
 }

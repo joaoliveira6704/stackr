@@ -18,13 +18,34 @@ export const RULE_SHARES: Record<BudgetGroup, number> = {
 /** The types a user can pick. Savings come from the register. */
 export const EXPENSE_GROUPS = ["needs", "wants"] as const;
 
-export const RECURRENCES = ["once", "monthly", "quarterly", "yearly"] as const;
+export const RECURRENCES = [
+	"once",
+	"weekly",
+	"biweekly",
+	"monthly",
+	"quarterly",
+	"yearly",
+] as const;
 export type Recurrence = (typeof RECURRENCES)[number];
+type RepeatingRecurrence = Exclude<Recurrence, "once">;
 
-const CYCLE_MONTHS: Record<Exclude<Recurrence, "once">, number> = {
-	monthly: 1,
-	quarterly: 3,
-	yearly: 12,
+const PAYMENTS_PER_YEAR: Record<RepeatingRecurrence, number> = {
+	weekly: 52,
+	biweekly: 26,
+	monthly: 12,
+	quarterly: 4,
+	yearly: 1,
+};
+
+const CYCLE_LENGTHS: Record<
+	RepeatingRecurrence,
+	{ unit: "days" | "months"; length: number }
+> = {
+	weekly: { unit: "days", length: 7 },
+	biweekly: { unit: "days", length: 14 },
+	monthly: { unit: "months", length: 1 },
+	quarterly: { unit: "months", length: 3 },
+	yearly: { unit: "months", length: 12 },
 };
 
 export const MAX_CATEGORIES = 20;
@@ -40,7 +61,7 @@ export interface BudgetCategory {
 	/** What each payment of this bill costs, in euros. */
 	planned: number;
 	recurrence: Recurrence;
-	/** The deadline as YYYY-MM-DD. Only a one off bill may go without one. */
+	/** The deadline as YYYY-MM-DD, empty for spending with no fixed day. */
 	dueDate: string;
 }
 
@@ -72,25 +93,24 @@ function parseDueDate(value: unknown): string {
 	return typeof value === "string" && DATE_PATTERN.test(value) ? value : "";
 }
 
-// Monthly bills saved before deadlines existed stay monthly without a date.
-function parseRecurrence(value: unknown, dueDate: string): Recurrence {
-	if (value === "once") return "once";
-	const isKnown = RECURRENCES.includes(value as Recurrence);
-	return isKnown && dueDate ? (value as Recurrence) : "monthly";
+// Bills saved before recurrences existed are monthly.
+function parseRecurrence(value: unknown): Recurrence {
+	return RECURRENCES.includes(value as Recurrence)
+		? (value as Recurrence)
+		: "monthly";
 }
 
 function parseCategory(value: unknown): BudgetCategory | null {
 	if (!isRecord(value) || typeof value.id !== "string") return null;
 	if (typeof value.name !== "string") return null;
-	const dueDate = parseDueDate(value.dueDate);
 	return {
 		id: value.id,
 		name: value.name,
 		description: typeof value.description === "string" ? value.description : "",
 		group: isBudgetGroup(value.group) ? value.group : "needs",
 		planned: Math.max(numberOr(value.planned, 0), 0),
-		recurrence: parseRecurrence(value.recurrence, dueDate),
-		dueDate,
+		recurrence: parseRecurrence(value.recurrence),
+		dueDate: parseDueDate(value.dueDate),
 	};
 }
 
@@ -175,17 +195,13 @@ export function checkedCategory(
 	const name = category.name.trim();
 	if (!name) throw new AppError("categoryNameMissing");
 	assertAmount(category.planned, "invalidPlannedAmount");
-	const dueDate = parseDueDate(category.dueDate);
-	if (category.recurrence !== "once" && !dueDate) {
-		throw new AppError("dueDateMissing");
-	}
 	return {
 		name,
 		description: category.description.trim(),
 		group: category.group,
 		planned: roundCents(category.planned),
 		recurrence: category.recurrence,
-		dueDate,
+		dueDate: parseDueDate(category.dueDate),
 	};
 }
 
@@ -208,16 +224,14 @@ export function monthlyCost(category: BudgetCategory, month: string): number {
 	if (category.recurrence === "once") {
 		return category.dueDate.startsWith(`${month}-`) ? category.planned : 0;
 	}
-	return category.planned / CYCLE_MONTHS[category.recurrence];
+	return yearlyCost(category, month.slice(0, 4)) / MONTHS_PER_YEAR;
 }
 
 export function yearlyCost(category: BudgetCategory, year: string): number {
 	if (category.recurrence === "once") {
 		return category.dueDate.startsWith(`${year}-`) ? category.planned : 0;
 	}
-	return (
-		(category.planned * MONTHS_PER_YEAR) / CYCLE_MONTHS[category.recurrence]
-	);
+	return category.planned * PAYMENTS_PER_YEAR[category.recurrence];
 }
 
 /**
@@ -331,6 +345,9 @@ export interface BillCycle {
 
 const FIRST_DAY = "0000-01-01";
 const LAST_DAY = "9999-12-31";
+const MS_PER_DAY = 86_400_000;
+/** 5 January 1970, the Monday every two week period is counted from. */
+const FIRST_MONDAY = 4;
 
 function dayAfter(key: string): string {
 	const date = dateFromKey(key);
@@ -338,16 +355,22 @@ function dayAfter(key: string): string {
 	return dateKey(date);
 }
 
-function recurringCycle(
-	dueDate: string,
-	length: number,
+// Counted in UTC so a daylight saving change never makes a day longer or shorter.
+function dayNumber(key: string): number {
+	const [year, month, day] = key.split("-").map(Number);
+	return Date.UTC(year, month - 1, day) / MS_PER_DAY;
+}
+
+function keyFromDayNumber(day: number): string {
+	return new Date(day * MS_PER_DAY).toISOString().slice(0, 10);
+}
+
+function cycleAround(
+	occurrence: (count: number) => string,
+	firstGuess: number,
 	today: string,
 ): BillCycle {
-	const firstDue = monthIndex(dueDate);
-	const occurrence = (count: number) =>
-		dueDateInMonth(dueDate, firstDue + count * length);
-	const monthsPassed = monthIndex(today) - firstDue;
-	let count = Math.max(Math.ceil(monthsPassed / length), 0);
+	let count = Math.max(firstGuess, 0);
 	if (occurrence(count) < today) count++;
 	return {
 		from: count > 0 ? dayAfter(occurrence(count - 1)) : FIRST_DAY,
@@ -356,20 +379,69 @@ function recurringCycle(
 	};
 }
 
+function datedCycle(
+	dueDate: string,
+	recurrence: RepeatingRecurrence,
+	today: string,
+): BillCycle {
+	const { unit, length } = CYCLE_LENGTHS[recurrence];
+	if (unit === "days") {
+		const firstDue = dayNumber(dueDate);
+		return cycleAround(
+			(count) => keyFromDayNumber(firstDue + count * length),
+			Math.ceil((dayNumber(today) - firstDue) / length),
+			today,
+		);
+	}
+	const firstDue = monthIndex(dueDate);
+	return cycleAround(
+		(count) => dueDateInMonth(dueDate, firstDue + count * length),
+		Math.ceil((monthIndex(today) - firstDue) / length),
+		today,
+	);
+}
+
+/** Without a deadline, a bill follows the calendar: weeks start on Monday. */
+function calendarCycle(
+	recurrence: RepeatingRecurrence,
+	today: string,
+): BillCycle {
+	const { unit, length } = CYCLE_LENGTHS[recurrence];
+	if (unit === "days") {
+		const day = dayNumber(today);
+		const start = day - positiveModulo(day - FIRST_MONDAY, length);
+		return {
+			from: keyFromDayNumber(start),
+			to: keyFromDayNumber(start + length - 1),
+			dueDate: "",
+		};
+	}
+	const index = monthIndex(today);
+	const start = index - (index % length);
+	return {
+		from: dueDateInMonth("0000-01-01", start),
+		to: dueDateInMonth("0000-01-31", start + length - 1),
+		dueDate: "",
+	};
+}
+
+function positiveModulo(value: number, divisor: number): number {
+	return ((value % divisor) + divisor) % divisor;
+}
+
 /**
  * The days a payment counts towards. The deadline is the last day to pay, and
- * a recurring bill starts again at zero on the day after it.
+ * a recurring bill starts again at zero on the day after it. One with no
+ * deadline starts again with each calendar period.
  */
 export function billCycle(category: BudgetCategory, today: string): BillCycle {
 	const { recurrence, dueDate } = category;
 	if (recurrence === "once") {
 		return { from: FIRST_DAY, to: LAST_DAY, dueDate };
 	}
-	if (!dueDate) {
-		const month = today.slice(0, 7);
-		return { from: `${month}-01`, to: `${month}-31`, dueDate };
-	}
-	return recurringCycle(dueDate, CYCLE_MONTHS[recurrence], today);
+	return dueDate
+		? datedCycle(dueDate, recurrence, today)
+		: calendarCycle(recurrence, today);
 }
 
 function isInCycle(expense: Expense, cycle: BillCycle): boolean {
@@ -424,13 +496,6 @@ export function paidByCategory(
 			return [category.id, sumMoney(payments.map(({ amount }) => amount))];
 		}),
 	);
-}
-
-/** How far one notch of the slider moves, so dragging lands on round amounts. */
-export function paymentStep(planned: number): number {
-	if (planned <= 20) return 0.5;
-	if (planned <= 200) return 1;
-	return planned <= 1000 ? 5 : 10;
 }
 
 /** What the line under the bar says. */

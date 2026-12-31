@@ -101,7 +101,6 @@ export const pt = {
 		tooManyCategories: "O orçamento já tem o máximo de despesas.",
 		categoryMissing: "Escolhe a despesa a que este gasto pertence.",
 		categoryNameMissing: "Dá um nome à despesa.",
-		dueDateMissing: "Escolhe a data limite desta despesa.",
 		unknown: "Algo correu mal.",
 	},
 	levels: {
@@ -109,7 +108,7 @@ export const pt = {
 		apprentice: "Aprendiz",
 		saver: "Poupador",
 		investor: "Investidor",
-		stackrMaster: "Mestre Stackr",
+		stackrMaster: "Stackr Master",
 	},
 	progress: {
 		label: "O teu progresso",
@@ -152,7 +151,7 @@ export const pt = {
 			description:
 				"Vais aprender a distinguir volatilidade de perda definitiva, a reconhecer burlas e a nunca investir mais do que podes perder.",
 			reason:
-				"Tens apetite pelo risco, por isso o teu foco vai ser geri-lo bem, com desafios rápidos e feedback imediato.",
+				"Tens apetite pelo risco, por isso o teu foco vai ser geri-lo bem, com desafios curtos e feedback imediato.",
 		},
 	},
 	home: {
@@ -253,6 +252,24 @@ export const pt = {
 		nextStepDetail: "As tuas aulas estão à tua espera.",
 		goToLessons: "Ir para as aulas",
 		changeAvatar: "Mudar na loja",
+		certificate: "Ver certificado",
+		finalChallenge: "Desafio final",
+		ranking: "Ranking semanal",
+		rankingDetail:
+			"Mostra o ranking no painel e inclui-te nele, sempre sem o teu nome.",
+		on: "Ligado",
+		off: "Desligado",
+		badgesTitle: "Os teus badges",
+		badgesSubtitle: "O que já conquistaste e o que falta.",
+		evidence: {
+			title: "O que já sabes aplicar",
+			subtitle:
+				"Passar um quiz é um passo. Acertar numa situação nova mostra que aprendeste.",
+			quizzes: "Quizzes passados até à segunda tentativa",
+			cases: "Casos práticos resolvidos à primeira",
+			scams: "Burlas avaliadas bem à primeira",
+			count: "{right} de {total}",
+		},
 	},
 	learn: {
 		title: "Aprender",
@@ -282,6 +299,11 @@ export const pt = {
 			reward: "+{amount} Stacks",
 			open: "Abrir aula",
 			empty: "Ainda não há aulas extra.",
+		},
+		others: {
+			title: "De outros trilhos",
+			subtitle:
+				"O que compraste ou começaste continua teu, e as bases estão abertas a toda a gente.",
 		},
 	},
 	unlock: {
@@ -338,7 +360,10 @@ export const pt = {
 			duo: { name: "Duo", detail: "Verde e roxo misturados." },
 			ember: { name: "Brasa", detail: "Laranja e amarelo misturados." },
 			wave: { name: "Onda", detail: "Uma onda de luz passa pelo padrão." },
-			prism: { name: "Prisma", detail: "Cada quadrado passa pelas quatro cores." },
+			prism: {
+				name: "Prisma",
+				detail: "Cada quadrado passa pelas quatro cores.",
+			},
 		},
 	},
 	scroller: {
@@ -375,6 +400,8 @@ export const pt = {
 		stacksEarned: "+{amount} Stacks",
 		alreadyDone:
 			"Já tinhas concluído esta aula, por isso desta vez não há recompensa.",
+		passMessageLast:
+			"Acertaste {correct} de {total}. Era a última aula deste módulo.",
 		passMessageOneOff:
 			"Acertaste {correct} de {total}. Recuperaste os Stacks que gastaste e ainda ganhaste mais.",
 		moduleDoneTitle: "Módulo concluído!",
@@ -388,6 +415,14 @@ export const pt = {
 		readFirstMessage:
 			"O quiz só abre depois de leres a aula teórica até ao fim. Se falhares, voltas a ler antes de tentar outra vez.",
 		goToLesson: "Ir para a aula",
+		goToCase: "Ir para o caso prático",
+		xpLines: {
+			lesson: "Aula concluída",
+			answers: "Respostas certas",
+			firstTry: "Bónus à primeira tentativa",
+			afterReview: "Bónus por rever a aula",
+			streak: "Bónus por dias seguidos",
+		},
 	},
 	onboarding: {
 		intro: {
@@ -420,6 +455,17 @@ export const pt = {
 			xp: "+{amount} XP",
 			continue: "Ir para o meu painel",
 			retake: "Refazer o questionário",
+			scoresTitle: "O que as tuas respostas mostram",
+			knowledge: "O que já sabes",
+			risk: "À vontade com o risco",
+			scoresNote:
+				"São coisas diferentes. Gostar de risco ou de competir não diz quanto já sabes.",
+			basics:
+				"Ficas na Arena, e em Aprender tens também o módulo de orçamento, grátis, para ganhares bases.",
+			otherTitle: "Preferes outro trilho?",
+			otherDetail: "Isto é só uma sugestão. A escolha é tua.",
+			choose: "Escolher",
+			chooseLabel: "Escolher o trilho {track}",
 		},
 		questions: {
 			budgetRule: {
@@ -706,7 +752,7 @@ export const pt = {
 		categories: {
 			title: "Gastos deste mês",
 			subtitle:
-				"Regista as tuas contas, atuais e futuras. O valor pago volta a zero depois de cada data limite. Até {max} despesas.",
+				"Regista as tuas contas, atuais e futuras. O valor pago volta a zero em cada novo período. Até {max} despesas.",
 			add: "Novo registo",
 			full: "Chegaste ao máximo de {max} despesas.",
 			emptyTitle: "Ainda não tens despesas.",
@@ -721,11 +767,12 @@ export const pt = {
 			recurrence: "Recorrência",
 			recurrences: {
 				once: "Uma vez",
+				weekly: "Semanal",
+				biweekly: "De 2 em 2 semanas",
 				monthly: "Mensal",
 				quarterly: "Trimestral",
 				yearly: "Anual",
 			},
-			dueDate: "Data limite",
 			dueDateOptional: "Data limite (opcional)",
 			due: "Até {date}",
 			overdue: "Em atraso desde {date}",
@@ -735,7 +782,11 @@ export const pt = {
 			paid: "Já pago",
 			editPaid: "Editar o valor pago em {name}, agora {amount}",
 			paidInput: "Valor pago em {name}",
-			paidSlider: "Quanto já pagaste de {name}",
+			paidProgress: "Quanto já pagaste de {name}",
+			settle: "Liquidar",
+			settled: "Liquidada",
+			settleLabel: "Liquidar {name}",
+			settledLabel: "{name} já está liquidada",
 			status: {
 				left: "Faltam {amount}",
 				paidOff: "Liquidada",
@@ -747,7 +798,7 @@ export const pt = {
 			addTitle: "Novo registo",
 			editTitle: "Editar despesa",
 			subtitle:
-				"Diz o que é, quanto custa, de quanto em quanto tempo se paga e até quando.",
+				"Diz o que é, quanto custa e de quanto em quanto tempo se paga. A data limite é opcional.",
 			addSubmit: "Registar",
 			editSubmit: "Guardar alterações",
 		},
@@ -1013,9 +1064,258 @@ export const pt = {
 			},
 			prudentInvestor: {
 				name: "Investidor Prudente",
-				lesson: "Termina o trilho Strategist",
+				lesson: "Passa o desafio final do trilho Estratega",
+			},
+			scamDetector: {
+				name: "Detetor de Burlas",
+				lesson: "Resolve 10 desafios de burlas",
+			},
+			unstoppable: {
+				name: "Imparável",
+				lesson: "Estuda 7 dias seguidos",
 			},
 		},
+	},
+	trackHome: {
+		modulesDone: "{done} de {total} módulos concluídos",
+		pace: "Chegas lá com cerca de {lessons}, em {fewest} de dez minutos ou {most} de cinco.",
+		paceSessions: "{count} sessão | {count} sessões",
+		paceLessons: "{count} aula | {count} aulas",
+		steps: {
+			review: {
+				label: "Para rever",
+				title: "Revê a aula",
+				detail: "Lê as partes em destaque e tenta o quiz outra vez.",
+				action: "Rever agora",
+			},
+			lesson: {
+				label: "Próxima aula",
+				title: "Continua o trilho",
+				detail: "Uma aula curta e cinco perguntas.",
+				action: "Começar aula",
+			},
+			case: {
+				label: "Caso prático",
+				title: "Aplica o que aprendeste",
+				detail: "Uma situação nova para usares as ideias do módulo.",
+				action: "Abrir o caso",
+			},
+			module: {
+				label: "Módulo por desbloquear",
+				title: "Escolhe um módulo",
+				detail:
+					"Usa os teus Stacks para continuar. Podes escolher outro módulo, se preferires.",
+				action: "Ver módulos",
+			},
+			final: {
+				label: "Desafio final",
+				title: "Está tudo pronto",
+				detail:
+					"Uma pergunta de cada aula. Se passares, recebes o certificado.",
+				action: "Ir para o desafio",
+			},
+			earnXp: {
+				label: "Quase no fim",
+				title: "Falta-te chegar ao nível 5",
+				detail:
+					"Acabaste as aulas e os casos. Os desafios de burlas ainda dão XP todos os dias.",
+				action: "Ir para os desafios",
+			},
+			finished: {
+				label: "Trilho concluído",
+				title: "Parabéns!",
+				detail: "Já tens o certificado deste trilho.",
+				action: "Ver certificado",
+			},
+		},
+	},
+	glossary: {
+		title: "Palavras simples",
+		subtitle: "Os termos que mais vais encontrar.",
+		terms: {
+			budget: {
+				name: "Orçamento",
+				meaning: "O plano do que entra e do que sai todos os meses.",
+			},
+			emergencyFund: {
+				name: "Fundo de emergência",
+				meaning: "Dinheiro à mão para o que não estavas à espera.",
+			},
+			interest: {
+				name: "Juros",
+				meaning: "O preço de usar dinheiro. Recebes se poupas, pagas se deves.",
+			},
+			inflation: {
+				name: "Inflação",
+				meaning: "Quanto sobem os preços. O mesmo dinheiro compra menos.",
+			},
+			etf: {
+				name: "ETF",
+				meaning: "Um cesto com muitas empresas que compras de uma vez.",
+			},
+			spread: {
+				name: "Spread",
+				meaning: "A margem que o banco junta ao juro de um crédito.",
+			},
+		},
+	},
+	compound: {
+		title: "O teu dinheiro ao longo do tempo",
+		subtitle: "Muda os valores e vê porque muda o resultado.",
+		monthly: "Por mês",
+		years: "Anos",
+		rate: "Rentabilidade por ano",
+		why: "Pões {deposited} do teu bolso. O resto, {growth}, é crescimento sobre crescimento.",
+		later: "Se começares {years} anos mais tarde, ficas com {total}.",
+		note: "É uma estimativa, sem impostos nem inflação. A rentabilidade real varia e pode ser negativa.",
+		openSimulator: "Abrir o simulador completo",
+	},
+	ranking: {
+		title: "Ranking da semana",
+		subtitle: "Trilho {track}, só com nomes inventados.",
+		loading: "A carregar o ranking...",
+		you: "Tu",
+		xp: "{xp} XP",
+		alone: "Ainda és a única pessoa aqui esta semana.",
+		note: "Conta o XP ganho neste trilho desde segunda-feira. Repetir um quiz já passado não dá XP.",
+		animals: {
+			fox: "Raposa",
+			owl: "Coruja",
+			otter: "Lontra",
+			lynx: "Lince",
+			heron: "Garça",
+			badger: "Texugo",
+			dolphin: "Golfinho",
+			falcon: "Falcão",
+			turtle: "Tartaruga",
+			squirrel: "Esquilo",
+			wolf: "Lobo",
+			bee: "Abelha",
+		},
+	},
+	notices: {
+		badge: "Novo badge: {name}",
+		badgeDetail: "Vê todos no teu perfil.",
+		streak: "{days} dia seguido | {days} dias seguidos",
+		streakDetail: "+{xp} XP e +{stacks} Stacks por estudares hoje.",
+		close: "Fechar",
+	},
+	trackChange: {
+		title: "Mudar para {to}?",
+		keptTitle: "Fica tudo contigo",
+		kept: {
+			xp: "XP e nível",
+			stacks: "Stacks",
+			purchases: "Compras",
+			lessons: "Aulas concluídas",
+			badges: "Badges",
+			streak: "Dias seguidos",
+		},
+		purchasesNote:
+			"Os módulos que compraste continuam abertos em Aprender, na parte de outros trilhos. Os Stacks gastos não voltam.",
+		changesTitle: "O que muda",
+		changes: {
+			home: "O painel e as aulas passam a ser os do trilho {to}.",
+			ranking:
+				"No ranking semanal de {to} contas com {xp} XP. O XP desta semana em {from} fica guardado lá, se voltares.",
+		},
+		confirm: "Mudar para {to}",
+		cancel: "Ficar em {from}",
+	},
+	cases: {
+		tag: "Caso prático",
+		loading: "A carregar o caso...",
+		locked: "Conclui as aulas do módulo para abrir este caso.",
+		intro:
+			"Lê com calma. As perguntas são sobre esta situação e tens de acertar em todas.",
+		start: "Começar",
+		passHint: "Acerta em todas para resolver",
+		solvedTitle: "Caso resolvido!",
+		solvedMessage: "Usaste o que aprendeste numa situação nova.",
+		missedTitle: "Ainda não",
+		missedMessage:
+			"Lê outra vez a situação e as explicações, e volta a tentar.",
+		tryAgain: "Tentar outra vez",
+		continue: "Continuar",
+	},
+	challenges: {
+		title: "Detetor de burlas",
+		subtitle:
+			"Mensagens que podiam chegar ao teu telemóvel. Umas são burlas, outras não.",
+		loading: "A carregar os desafios...",
+		cardDetail: "Uma mensagem com pressa. Para, confirma e decide.",
+		badgeProgress: "{done} de {total} para o badge Detetor de Burlas",
+		open: "Ver desafios",
+		signs: {
+			guaranteed: "Ganhos altos e garantidos",
+			hurry: "Pressa para decidires já",
+			details: "Pedidos de códigos, cartões ou palavras de recuperação",
+		},
+		daily: "Desafio de hoje",
+		dailyDetail:
+			"Acerta e ganhas {xp} XP, mais {extra} se vires todas as pistas. Ser rápido não dá nada.",
+		practiceDetail:
+			"O XP de hoje já está feito. Podes continuar a treinar para o badge.",
+		allDone: "Não há mais desafios por hoje. Volta amanhã.",
+		start: "Começar",
+		listTitle: "Todos os desafios",
+		solvedCount: "{done} de {total} resolvidos",
+		firstTry: "{percent}% à primeira",
+		practice: "Treinar",
+		practiceLabel: "Treinar com a mensagem de: {sender}",
+		status: {
+			tomorrow: "Volta amanhã",
+			solved: "Resolvido",
+		},
+		playTitle: "É burla ou não?",
+		clock: {
+			label: "Tempo que a mensagem te dá",
+			running: "Decide em {seconds} s",
+			stopped: "Paraste o relógio",
+			over: "O tempo acabou",
+			stoppedDetail:
+				"A pressa era da mensagem, não tua. Agora podes confirmar com calma.",
+			overDetail:
+				"E não perdeste nada. Uma oferta séria ainda cá está amanhã. Vê as pistas.",
+		},
+		cluesTitle: "Confirma primeiro",
+		cluesDetail: "Abre pelo menos duas pistas antes de responder.",
+		check: "Confirmar",
+		checkClue: "Confirmar: {clue}",
+		question: "O que achas?",
+		verdicts: {
+			scam: "É burla",
+			legit: "Parece legítimo",
+		},
+		cluesMissing: "Falta ver {count} pista. | Falta ver {count} pistas.",
+		noRush: "Sem pressa. Responde quando tiveres a certeza.",
+		confirm: "Responder",
+		outcome: {
+			scamRight: "Era burla, e ficaste com os teus {amount}",
+			scamWrong: "Era burla. Tinhas perdido {amount}",
+			legitRight: "Certo, era legítimo",
+			legitWrong: "Desta vez era legítimo",
+		},
+		comeBack: "Este desafio volta amanhã, para tentares com a cabeça fresca.",
+		backToList: "Voltar aos desafios",
+	},
+	final: {
+		loading: "A carregar o desafio...",
+		title: "Desafio final",
+		subtitle:
+			"{total} perguntas, uma de cada aula do trilho. Com 80% recebes o certificado.",
+		failMessage:
+			"Acertaste {correct} de {total}. Precisas de 80%. Revê as aulas e tenta quando quiseres.",
+		conditions: {
+			level: "Chegar ao nível 5",
+			modules: "Concluir todos os módulos",
+			cases: "Resolver todos os casos práticos",
+		},
+		start: "Começar o desafio",
+		certificateTitle: "Certificado de conclusão",
+		certificateText: "Concluiu o trilho {track} a {date}.",
+		print: "Imprimir ou guardar em PDF",
+		seeProfile: "Ver perfil",
 	},
 };
 

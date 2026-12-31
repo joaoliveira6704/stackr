@@ -52,7 +52,7 @@ const LIGHTS = [
 <template>
 	<div
 		aria-hidden="true"
-		class="group pointer-events-none absolute inset-0 -z-10 overflow-hidden [overflow-anchor:none]"
+		class="group print:hidden pointer-events-none absolute inset-0 -z-10 overflow-hidden [overflow-anchor:none]"
 		:data-animated="animated || undefined"
 	>
 		<div

@@ -142,6 +142,19 @@ describe("router", () => {
 		expect(router.currentRoute.value.meta.layout).toBe("app");
 	});
 
+	it("opens the quiz of a lesson in the app layout for a signed in user", async () => {
+		storeSessionFor(demoUser);
+		const router = createAppRouter(createMemoryHistory());
+
+		await router.push("/learn/some-lesson/quiz");
+
+		expect(router.currentRoute.value.matched[0]?.path).toBe(
+			"/learn/:lessonId/quiz",
+		);
+		expect(router.currentRoute.value.params.lessonId).toBe("some-lesson");
+		expect(router.currentRoute.value.meta.layout).toBe("app");
+	});
+
 	it("opens the budget in the app layout for a signed in user", async () => {
 		signInAsDemoUser();
 		const router = createAppRouter(createMemoryHistory());

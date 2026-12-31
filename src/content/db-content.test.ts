@@ -2,8 +2,19 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "../i18n";
+import { SCAMS_FOR_BADGE } from "../lib/badges";
+import { estimatePace } from "../lib/pacing";
+import { MIN_CLUES } from "../lib/scam-challenge";
 import { TRACKS } from "../lib/tracks";
-import type { Lesson, Localized, OneOff, Quiz, TrackContent } from "./types";
+import type {
+	Lesson,
+	Localized,
+	OneOff,
+	PracticalCase,
+	Quiz,
+	ScamCase,
+	TrackContent,
+} from "./types";
 
 // Checks the real lessons and quizzes in db.json, so a typo in the content
 // fails here instead of on someone's screen.
@@ -14,6 +25,8 @@ const db = JSON.parse(
 	lessons: Lesson[];
 	quizzes: Quiz[];
 	oneOffs: OneOff[];
+	cases: PracticalCase[];
+	scamCases: ScamCase[];
 };
 
 function isPrice(value: unknown) {
@@ -127,5 +140,80 @@ describe("content in db.json", () => {
 				);
 			}
 		}
+	});
+
+	it("closes every module with one practical case, named after the module", () => {
+		for (const track of db.tracks) {
+			for (const module of track.modules) {
+				const cases = db.cases.filter((item) => item.moduleId === module.id);
+				expect(cases, module.id).toHaveLength(1);
+				expect(cases[0].id).toBe(`${module.id}-case`);
+				expect(cases[0].trackId, module.id).toBe(track.id);
+			}
+		}
+	});
+
+	it("fills in every practical case and gives each question a right answer", () => {
+		for (const item of db.cases) {
+			expect(isFilledIn(item.title), item.id).toBe(true);
+			expect(isFilledIn(item.situation), item.id).toBe(true);
+			for (const question of item.questions) {
+				const where = `${item.id} ${question.id}`;
+				const texts = [
+					question.prompt,
+					question.explanation,
+					...question.options.map((option) => option.text),
+				];
+				expect(texts.every(isFilledIn), where).toBe(true);
+				expect(
+					question.options.map((option) => option.id),
+					where,
+				).toContain(question.correctOptionId);
+			}
+		}
+	});
+
+	it("never repeats a quiz question in a practical case", () => {
+		const quizPrompts = db.quizzes.flatMap((quiz) =>
+			quiz.questions.map((question) => question.prompt["pt-PT"]),
+		);
+		for (const question of db.cases.flatMap((item) => item.questions)) {
+			expect(quizPrompts).not.toContain(question.prompt["pt-PT"]);
+		}
+	});
+
+	it("gives every scam challenge enough clues that agree with the answer", () => {
+		for (const scam of db.scamCases) {
+			expect(scam.clues.length, scam.id).toBeGreaterThanOrEqual(MIN_CLUES);
+			for (const clue of scam.clues) {
+				expect(clue.suspicious, `${scam.id} ${clue.id}`).toBe(
+					scam.verdict === "scam",
+				);
+				expect(isFilledIn(clue.label) && isFilledIn(clue.finding)).toBe(true);
+			}
+			const texts = [scam.channel, scam.sender, scam.message, scam.explanation];
+			expect(texts.every(isFilledIn), scam.id).toBe(true);
+		}
+	});
+
+	it("has enough scam challenges for the badge, and some that are genuine", () => {
+		expect(db.scamCases.length).toBeGreaterThanOrEqual(SCAMS_FOR_BADGE);
+		expect(db.scamCases.some((scam) => scam.verdict === "legit")).toBe(true);
+	});
+
+	it.each([
+		["foundation", 3],
+		["strategist", 3],
+		["arena", 3],
+	] as const)("reaches 200 XP in %s within %i lessons", (trackId, lessons) => {
+		const track = db.tracks.find((item) => item.id === trackId);
+		const order = track?.modules.flatMap((module) => module.lessonIds) ?? [];
+		const pace = estimatePace(
+			200,
+			order.flatMap((id) => db.lessons.filter((lesson) => lesson.id === id)),
+		);
+
+		expect(pace.lessons).toBe(lessons);
+		expect(pace.fewestSessions).toBeLessThanOrEqual(pace.mostSessions);
 	});
 });

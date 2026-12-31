@@ -8,11 +8,13 @@ The app runs on Vue 3, Vue Router, Vite and Tailwind, with json-server reading `
 
 ## The product in one paragraph
 
-Stackr is a small gamified finance school for young people. A short onboarding quiz sends each user to one of three tracks: Foundation for people starting from zero, Strategist for people who want to invest for the long term, and Arena for risk lovers who need to learn to control risk. Each track has four modules, each module has three short lessons, a five question quiz after each lesson and a practical case at the end. A quiz score of 80% or more unlocks the next lesson. Below that, the user goes back to the lesson, sees the parts linked to their wrong answers highlighted, and tries again. Every activity earns XP, which drives five levels, and Stacks, a virtual currency the user spends on extra content.
+Stackr is a small gamified finance school for young people. A short onboarding quiz sends each user to one of three tracks: Foundation for people starting from zero, Strategist for people who want to invest for the long term, and Arena for risk lovers who need to learn to control risk. Each track has five modules, each module has three short lessons, a five question quiz after each lesson and a practical case at the end. A quiz score of 80% or more unlocks the next lesson. Below that, the user goes back to the lesson, sees the parts linked to their wrong answers highlighted, and tries again. Every activity earns XP, which drives five levels, and Stacks, a virtual currency the user spends on extra content.
 
 ## Status
 
-Phase 0 and phase 1 are done. Phase 2 is under way: each track has three modules in `db.json` with three lessons and their quizzes, and there are three one-off lessons. The lessons map, lesson and quiz screens, the 80% rule, the review with highlighted sections, buying modules with Stacks and saved progress all work. The practical cases, the fourth module per track and the final challenges are still to come.
+Phases 0 to 8 are built. Each track has five modules in `db.json`, one more than the GDD planned, with three lessons each, a quiz for every lesson and a practical case for every module. The scam challenges, the badges, the days in a row, the weekly ranking, a dashboard for each track, the final challenge and the certificate all work. The rules, with the sums written out, are in `docs/game-rules.md`.
+
+Two things from the GDD are still missing: the diagnostic quiz at the start of the Strategist track and a public link to share a certificate. The goals below are targets and still need to be measured with real users.
 
 A few decisions were made on the way. Rewards are paid when a quiz is passed, not when a lesson is read, and only the first time, so nobody can farm XP. A quiz only opens after its lesson is read to the end, and failing closes it until the lesson is read again. Progress is saved on each user's record in `db.json` instead of a separate collection, because json-server cannot look records up by a text id that looks like a number.
 
@@ -46,7 +48,7 @@ The `LessonViewer` page shows one short lesson split into sections, with plain t
 
 A module map page shows the modules and their lessons as locked, available, to review or done. The first module of every track is free. Every other module has its own Stacks price in `db.json`, set higher for longer or harder modules, and the user can buy them in any order. Inside a module the lessons still go in order, and finishing every lesson of a module pays a one time bonus of XP and Stacks. Below the modules, the same page lists one-off lessons on everyday topics, such as green energy or the household budget. They are shared by every track, cost Stacks, and pay back a little more Stacks than their price the first time they are passed. The practical case at the end of each module works like a longer quiz built around one real situation, such as a sudden expense that forces the user to touch the emergency fund.
 
-Content is a big job on its own. Three tracks times four modules times three lessons gives 36 lessons, 36 quizzes of five questions, 12 practical cases and three final challenges. We suggest keeping it as typed files in `src/content`, one folder per track, so it is versioned with the code and easy to test, and starting with the first module of each track so the whole loop can be demoed early.
+Content is a big job on its own. Three tracks times five modules times three lessons gives 45 lessons, 45 quizzes of five questions and 15 practical cases. The final challenges reuse questions from the quizzes. We suggest keeping it as typed files in `src/content`, one folder per track, so it is versioned with the code and easy to test, and starting with the first module of each track so the whole loop can be demoed early.
 
 | Track | First module topic |
 | --- | --- |
@@ -124,12 +126,8 @@ The GDD sets targets such as 75% of Foundation users finishing all four modules 
 
 A few points in the GDD are unclear or clash with each other, and it is worth deciding them as a group first.
 
-The lesson completion reward of 30 XP is given when the lesson is read, but the lesson only counts as completed after the quiz is passed. We need to choose which moment gives the reward, and whether reading the same lesson again after a failed quiz pays out again.
+The Strategist diagnostic quiz is mentioned but not described, so its format and length need defining.
 
-The streak gives both +5 XP per day and a bonus of up to 25% on activities. We need the exact formula, for example 5% per streak day capped at 25%.
-
-The Strategist diagnostic quiz, the Arena flash challenges and the scam alerts are mentioned but not described, so their format, length and timer need defining.
-
-The level 5 name appears as both "Stackr Master" and "Mestre Stackr". Since the interface is in English, we suggest "Stackr Master".
+The level 5 name is "Stackr Master" in both languages. This is settled, so the report should use it too.
 
 Sharing badges and certificates with friends needs a decision on how, since the app has no social features yet.

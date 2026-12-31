@@ -48,8 +48,10 @@ export function useProgressSync(onAccountMissing: () => void = () => {}) {
 			// A first time user has nothing saved yet, so their current progress,
 			// such as the onboarding XP, still counts as unsaved.
 			lastSaved = saved ? current() : "";
+			if (user.value?.track) progress.setTrack(user.value.track);
+			progress.catchUp();
 			syncError.value = null;
-			if (!saved) await saveNow();
+			await saveNow();
 		} catch (cause) {
 			syncError.value = errorCode(cause);
 			if (syncError.value === "accountNotFound") {

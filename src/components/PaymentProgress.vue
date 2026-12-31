@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { nextTick, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { paymentStep } from "../lib/budget";
-import { roundCents } from "../lib/money";
 import AppIcon from "./AppIcon.vue";
+import ProgressBar from "./ProgressBar.vue";
 import type { PaymentColours } from "./tones";
 
-const props = defineProps<{
+defineProps<{
 	name: string;
 	paid: number;
 	planned: number;
@@ -19,22 +18,6 @@ const { t, n } = useI18n();
 const isTyping = ref(false);
 const amountInput = ref<HTMLInputElement | null>(null);
 const amountButton = ref<HTMLButtonElement | null>(null);
-
-const limit = computed(() => Math.max(props.paid, props.planned));
-const step = computed(() => paymentStep(props.planned));
-// The slider only stops on whole steps, so its end rounds up and a drag to the
-// end is capped back to the exact amount of the bill.
-const sliderMax = computed(() =>
-	roundCents(Math.ceil(limit.value / step.value) * step.value),
-);
-const fillPercent = computed(() =>
-	sliderMax.value > 0 ? (props.paid / sliderMax.value) * 100 : 0,
-);
-
-function slide(event: Event) {
-	const position = (event.target as HTMLInputElement).valueAsNumber;
-	emit("change", Math.min(position, limit.value));
-}
 
 async function startTyping() {
 	isTyping.value = true;
@@ -63,7 +46,7 @@ function commitAndRefocus() {
 </script>
 
 <template>
-	<div class="flex flex-col gap-1">
+	<div class="flex flex-col gap-1.5">
 		<div class="flex items-end justify-between gap-2">
 			<div class="flex min-w-0 flex-col">
 				<span class="text-xs text-ink-muted">{{ t("budget.category.paid") }}</span>
@@ -97,27 +80,12 @@ function commitAndRefocus() {
 				{{ status }}
 			</span>
 		</div>
-		<div class="relative flex h-6 items-center">
-			<div class="absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-ink/10">
-				<div
-					class="h-full rounded-full transition-colors duration-300"
-					:style="{ width: `${fillPercent}%`, backgroundColor: colours.bar }"
-				/>
-			</div>
-			<input
-				type="range"
-				min="0"
-				:max="sliderMax"
-				:step="step"
-				:value="paid"
-				:disabled="sliderMax === 0"
-				:aria-label="t('budget.category.paidSlider', { name })"
-				:aria-valuetext="n(paid, 'currency')"
-				class="slider relative"
-				:style="{ '--slider-colour': colours.bar }"
-				@input="slide"
-			/>
-		</div>
+		<ProgressBar
+			:value="paid"
+			:max="Math.max(paid, planned)"
+			:colour="colours.bar"
+			:label="t('budget.category.paidProgress', { name })"
+		/>
 		<div class="flex justify-between text-xs text-ink-muted tabular-nums">
 			<span>{{ n(0, "currency") }}</span>
 			<span>{{ n(planned, "currency") }}</span>

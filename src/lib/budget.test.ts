@@ -14,13 +14,15 @@ import {
 	loadBudget,
 	MAX_CATEGORIES,
 	monthKey,
+	monthlyCost,
 	paidByCategory,
 	parseBudget,
-	paymentStep,
 	planMonth,
+	RECURRENCES,
 	saveBudget,
 	spendingProgress,
 	withPaidAmount,
+	yearlyCost,
 } from "./budget";
 import { AppError } from "./errors";
 
@@ -510,12 +512,6 @@ describe("recurring costs in the plan", () => {
 	});
 });
 
-describe("paymentStep", () => {
-	it("uses finer notches on small bills and larger ones on big bills", () => {
-		expect([20, 200, 1000, 1001].map(paymentStep)).toEqual([0.5, 1, 5, 10]);
-	});
-});
-
 describe("dates", () => {
 	it("uses the user's own calendar, not UTC", () => {
 		const lateEvening = new Date(2026, 10, 30, 23, 30);
@@ -559,11 +555,11 @@ describe("checkedCategory", () => {
 		);
 	});
 
-	it("requires a date on every recurring bill", () => {
-		for (const recurrence of ["monthly", "quarterly", "yearly"] as const) {
+	it("lets every recurring bill go without a date", () => {
+		for (const recurrence of RECURRENCES) {
 			expect(
-				codeOf(() => checkedCategory({ ...gym, recurrence, dueDate: "" })),
-			).toBe("dueDateMissing");
+				checkedCategory({ ...gym, recurrence, dueDate: "" }),
+			).toMatchObject({ recurrence, dueDate: "" });
 		}
 	});
 
@@ -690,5 +686,135 @@ describe("savings from the register", () => {
 				new AppError("invalidAmount"),
 			);
 		}
+	});
+});
+
+describe("weekly and two weekly bills", () => {
+	it("counts 52 weekly payments in a year", () => {
+		expect(yearlyCost(bill("weekly", ""), "2026")).toBe(5200);
+	});
+
+	it("counts 26 payments a year every two weeks", () => {
+		expect(yearlyCost(bill("biweekly", ""), "2026")).toBe(2600);
+	});
+
+	it("spreads a weekly bill over the months", () => {
+		expect(monthlyCost(bill("weekly", ""), "2026-11")).toBeCloseTo(433.33, 2);
+	});
+
+	it("keeps a zero amount at zero", () => {
+		const free = { ...bill("weekly", ""), planned: 0 };
+		expect(monthlyCost(free, "2026-11")).toBe(0);
+	});
+
+	it("handles a very large weekly amount", () => {
+		const large = { ...bill("weekly", ""), planned: 1_000_000 };
+		expect(yearlyCost(large, "2026")).toBe(52_000_000);
+	});
+
+	it("moves a weekly deadline forward seven days at a time", () => {
+		expect(billCycle(bill("weekly", "2026-11-10"), "2026-11-25")).toEqual({
+			from: "2026-11-25",
+			to: "2026-12-01",
+			dueDate: "2026-12-01",
+		});
+	});
+
+	it("still counts the deadline day in the cycle ending that day", () => {
+		expect(billCycle(bill("weekly", "2026-11-10"), "2026-11-24").dueDate).toBe(
+			"2026-11-24",
+		);
+	});
+
+	it("moves a two week deadline forward fourteen days at a time", () => {
+		expect(billCycle(bill("biweekly", "2026-11-10"), "2026-11-25")).toEqual({
+			from: "2026-11-25",
+			to: "2026-12-08",
+			dueDate: "2026-12-08",
+		});
+	});
+
+	it("keeps the weekday across a daylight saving change", () => {
+		expect(billCycle(bill("weekly", "2026-10-20"), "2026-10-26").dueDate).toBe(
+			"2026-10-27",
+		);
+	});
+
+	it("waits for the first deadline when it is still ahead", () => {
+		expect(billCycle(bill("weekly", "2026-11-10"), "2026-11-01").dueDate).toBe(
+			"2026-11-10",
+		);
+	});
+});
+
+describe("recurring bills without a deadline", () => {
+	it("runs a weekly bill from Monday to Sunday", () => {
+		expect(billCycle(bill("weekly", ""), "2026-11-25")).toEqual({
+			from: "2026-11-23",
+			to: "2026-11-29",
+			dueDate: "",
+		});
+	});
+
+	it("keeps Sunday in the week that started on Monday", () => {
+		expect(billCycle(bill("weekly", ""), "2026-11-29").from).toBe("2026-11-23");
+	});
+
+	it("runs a two week bill for fourteen days from a Monday", () => {
+		const { from, to } = billCycle(bill("biweekly", ""), "2026-11-25");
+		expect(dateFromKey(from).getDay()).toBe(1);
+		expect(dateFromKey(to).getDay()).toBe(0);
+		expect(Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)).toBe(
+			13,
+		);
+		expect(from <= "2026-11-25" && "2026-11-25" <= to).toBe(true);
+	});
+
+	it("runs a monthly bill to the real last day of the month", () => {
+		expect(billCycle(bill("monthly", ""), "2026-02-10")).toMatchObject({
+			from: "2026-02-01",
+			to: "2026-02-28",
+		});
+	});
+
+	it("runs a quarterly bill over the calendar quarter", () => {
+		expect(billCycle(bill("quarterly", ""), "2026-11-25")).toMatchObject({
+			from: "2026-10-01",
+			to: "2026-12-31",
+		});
+	});
+
+	it("runs a yearly bill over the calendar year", () => {
+		expect(billCycle(bill("yearly", ""), "2026-11-25")).toMatchObject({
+			from: "2026-01-01",
+			to: "2026-12-31",
+		});
+	});
+
+	it("keeps a saved weekly bill without a date as weekly", () => {
+		const parsed = parseBudget({
+			categories: [
+				{
+					id: "food",
+					name: "Food",
+					group: "needs",
+					planned: 60,
+					recurrence: "weekly",
+				},
+			],
+		});
+		expect(parsed.categories[0]).toMatchObject({
+			recurrence: "weekly",
+			dueDate: "",
+		});
+	});
+
+	it("starts again at zero in the next week", () => {
+		const food = bill("weekly", "");
+		const expenses = withPaidAmount([], food, 60, "2026-11-25");
+		const budget = { salary: 0, categories: [food], expenses };
+
+		expect(paidByCategory(budget, "2026-11-29").get(food.id)).toBe(60);
+		expect(paidByCategory(budget, "2026-11-30").get(food.id)).toBe(0);
 	});
 });
