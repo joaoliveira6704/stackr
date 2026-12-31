@@ -99,6 +99,12 @@ export const en: MessageSchema = {
 		tooManyCategories: "Your budget already has the most expenses it can hold.",
 		categoryMissing: "Pick the expense this spending belongs to.",
 		categoryNameMissing: "Give the expense a name.",
+		goalNameMissing: "Say what you are saving for.",
+		invalidGoalTarget: "The goal has to be more than zero.",
+		invalidGoalAmount: "The amounts have to be zero or more.",
+		goalMissing: "This goal no longer exists.",
+		tooManyGoals: "You already have the most goals allowed.",
+		imageNotCreated: "We could not create the image. Try again.",
 		unknown: "Something went wrong.",
 	},
 	levels: {
@@ -382,6 +388,7 @@ export const en: MessageSchema = {
 		loading: "Loading the lesson...",
 	},
 	quiz: {
+		dontKnow: "I don't know yet",
 		progress: "Question {current} of {total}",
 		passMark: "You need 80% to pass",
 		check: "Check",
@@ -429,15 +436,16 @@ export const en: MessageSchema = {
 			eyebrow: "Welcome to Stackr",
 			title: "Let's find your starting point.",
 			subtitle:
-				"Three questions about what you already know and three about how you handle risk. There are no wrong answers.",
+				"Three questions about what you already know, three about how you handle risk and one about competing. There are no wrong answers.",
 			start: "Start",
-			questions: "6 questions",
+			questions: "7 questions",
 			duration: "Less than a minute",
 			reward: "+50 XP at the end",
 		},
 		progress: "Question {current} of {total}",
 		knowledge: "Knowledge",
 		risk: "Risk",
+		competition: "Competition",
 		seeResult: "See result",
 		saving: "Saving...",
 		explanation: {
@@ -532,6 +540,16 @@ export const en: MessageSchema = {
 					ignore: "Ignore it, it sounds too good to be true",
 					research: "Research first and maybe put in a little",
 					buyNow: "Buy right away before it goes up",
+				},
+			},
+			competing: {
+				prompt: "Do you like comparing yourself with others when you learn?",
+				explanation:
+					"For some people a ranking makes them want to go on, for others it is only pressure. This answer does not change your track and says nothing about what you know. It only decides whether you see the weekly ranking, which never shows your name. You can change your mind on your profile at any time.",
+				options: {
+					withOthers: "Yes, a ranking motivates me",
+					ownPace: "No, I prefer my own pace",
+					notSure: "I don't mind either way",
 				},
 			},
 		},
@@ -1196,6 +1214,8 @@ export const en: MessageSchema = {
 		badgeDetail: "See them all on your profile.",
 		streak: "{days} day in a row | {days} days in a row",
 		streakDetail: "+{xp} XP and +{stacks} Stacks for studying today.",
+		protected: "Your streak is safe",
+		protectedDetail: "You used {count} day off. | You used {count} days off.",
 		close: "Close",
 	},
 	trackChange: {
@@ -1315,5 +1335,244 @@ export const en: MessageSchema = {
 		certificateText: "Finished the {track} track on {date}.",
 		print: "Print or save as PDF",
 		seeProfile: "See profile",
+	},
+	mascot: {
+		settingsDetail: "Reacts to what you do. Choose how it talks to you.",
+		voiceLabel: "Tostão's voice",
+		voices: {
+			kind: "Kind",
+			teasing: "Cheeky",
+			quiet: "Quiet",
+		},
+		quietDetail: "Sits here in peace and stays off the other screens.",
+		lines: {
+			kind: {
+				welcome:
+					"Hi! I'm Tostão. Start with the first lesson, it only takes a few minutes.",
+				protectedDay:
+					"You missed a day, but I kept your streak. One short lesson today and we go on.",
+				needsReview:
+					"One lesson hasn't clicked yet. Just reread the highlighted parts.",
+				goalDone: "Today's goal is done. You can go and rest.",
+				reviewReady:
+					"Three questions are waiting. Remembering is what makes it stick.",
+				keepStreak: "Your streak is at {days}. One step at a time.",
+				backAgain: "Good to see you. What you learned is still here.",
+				quizPerfect: "All correct! This one is yours now.",
+				quizPassed: "Nice! One more layer on the stack.",
+				quizFailed:
+					"It happens to everyone. The parts to review are already marked.",
+				caseSolved: "You used the idea somewhere new. That is what counts.",
+				caseMissed: "Close. Read the numbers in the situation again, slowly.",
+				reviewPerfect: "Three out of three. Your memory is in shape.",
+				reviewMissed:
+					"What you missed today comes back first next time. That is the point.",
+				diagnosticIntro:
+					"This is not an exam. It lets you see, at the end, how far you came.",
+				diagnosticDone:
+					"I saved your starting point. It only goes up from here.",
+				storyIntro: "A thousand euros, thirty days. I'm coming with you.",
+				storyGood:
+					"You reached the end of the month with room to spare. Good calls!",
+				storyMixed: "You made it. What would change with other choices?",
+				storyBad:
+					"That was a hard month. Here you can replay it, which is lucky.",
+				savingsReached: "You reached your goal! This was all you.",
+				certificate: "You did it. I'm very proud of you.",
+			},
+			teasing: {
+				welcome:
+					"I'm Tostão. Not worth much alone, but stacked I'm something else.",
+				protectedDay:
+					"You didn't show up. I said you were ill. Don't make me do it again.",
+				needsReview:
+					"That lesson won the first round. Going to leave it at that?",
+				goalDone: "Done for today. Go on, pretend it was easy.",
+				reviewReady:
+					"Three questions. I know the answers, but I'm not telling.",
+				keepStreak:
+					"Your streak is at {days}. I wasn't going to say it, but I noticed.",
+				backAgain: "Look who it is. I kept your seat, it was only a bit dusty.",
+				quizPerfect: "All correct. I knew them too. Most of them.",
+				quizPassed: "You passed. I'll pretend I didn't see the one you missed.",
+				quizFailed: "The quiz won this one. Reread it and go get your rematch.",
+				caseSolved: "Solved. You could charge for this.",
+				caseMissed:
+					"The numbers were right there. They don't bite, go back in.",
+				reviewPerfect: "Three out of three. You leave me with no jokes.",
+				reviewMissed:
+					"That question will be back. It has a better memory than you.",
+				diagnosticIntro:
+					"No copying. Your future self wants to have a laugh at this.",
+				diagnosticDone: "Noted. I promise to only show this at the end.",
+				storyIntro: "A thousand euros, thirty days. What could go wrong?",
+				storyGood: "Money left at the end of the month. Is that a real thing?",
+				storyMixed: "You survived. Your wallet asked not to comment.",
+				storyBad: "The month ended, and the money ended first. Again?",
+				savingsReached: "Goal reached. And you said you couldn't save.",
+				certificate: "A real certificate. Now I can say I know you.",
+			},
+		},
+	},
+	dailyGoal: {
+		title: "Today's goal",
+		detail:
+			"Counts the time of the lessons, quizzes and challenges you finish.",
+		choose: "Minutes a day",
+		minutes: "{minutes} min",
+		progress: "{done} of {goal} minutes",
+		done: "Done for today",
+		savedDays:
+			"No days off saved | {count} day off saved | {count} days off saved",
+		savedDaysDetail:
+			"A day off keeps your streak if you miss a day. You earn another every {days} days in a row, up to {max}.",
+	},
+	review: {
+		title: "Daily review",
+		subtitle: "Three questions from lessons you have finished.",
+		cardReady:
+			"Remembering what you learned helps it stick. It takes a minute.",
+		cardDone: "That's it for today. Three more tomorrow.",
+		cardLocked:
+			"Opens once you have finished {total} lessons. You have {done}.",
+		start: "Start the review",
+		reward: "+{xp} XP for each right answer",
+		loading: "Getting your review ready...",
+		passHint: "There is no pass mark here",
+		doneTitle: "Review done",
+		doneMessage: "You got {correct} of {total}.",
+		fromLesson: "Reread the lesson: {title}",
+		back: "Back to the dashboard",
+	},
+	diagnostic: {
+		loading: "Getting the questions ready...",
+		title: "Where are you now?",
+		subtitle:
+			"{total} questions before the first lesson. The final challenge asks the same ones again, so you can see the difference.",
+		facts:
+			"You don't need to get them right and nothing is corrected. If you don't know, say you don't know yet.",
+		start: "Start the diagnostic",
+		later: "Not now",
+		passHint: "No grade and no correction",
+		doneTitle: "Starting point saved",
+		doneMessage: "You got {percent}%. The right answers come in the lessons.",
+		toLessons: "Go to the first lesson",
+		unavailable:
+			"The diagnostic can only be taken before the first lesson of the track.",
+		cardTitle: "Take the diagnostic first",
+		cardDetail:
+			"It takes {minutes} minutes and only works before the first lesson.",
+		compareTitle: "What changed",
+		compareDetail:
+			"The same questions, before the lessons and in the final challenge.",
+		before: "Before the track",
+		after: "In the final challenge",
+		gain: "You went up {points} percentage points.",
+		noGain: "You already knew a lot at the start. The lessons confirmed it.",
+		noGainYet:
+			"No change yet. Go back to the lessons of the questions you missed.",
+	},
+	goals: {
+		title: "Savings goals",
+		subtitle:
+			"Pick what you are saving for and watch it get closer. Up to {max} goals.",
+		note: "This is your plan. It does not count in the budget totals or the register.",
+		add: "New goal",
+		empty: "A driving licence, a trip, a new computer...",
+		full: "You already have {max} goals. Finish or delete one to add another.",
+		of: "of {target}",
+		remaining: "{amount} to go",
+		reached: "Goal reached",
+		forecast: "With {monthly} a month, you get there in {date}.",
+		noForecast: "Say how much you put aside each month to see the date.",
+		deposit: "Add",
+		depositLabel: "Add money to the goal {name}",
+		depositTitle: "Add to {name}",
+		amount: "Amount to add",
+		edit: "Edit the goal {name}",
+		remove: "Delete the goal {name}",
+		confirmRemove: {
+			title: "Delete the goal {name}?",
+			message:
+				"What you logged on this goal goes away and cannot be recovered.",
+			confirm: "Delete goal",
+		},
+		dialog: {
+			addTitle: "New goal",
+			editTitle: "Edit goal",
+			subtitle: "A goal with a name and an amount is easier to reach.",
+			name: "What are you saving for?",
+			target: "What it costs",
+			saved: "What you already have",
+			monthly: "What you add each month",
+			icon: "Picture",
+			addSubmit: "Create goal",
+			editSubmit: "Save",
+		},
+	},
+	missions: {
+		title: "Missions with your own money",
+		subtitle: "What you learn in the lessons, done in your life.",
+		count: "{done} of {total}",
+		collect: "Collect",
+		collectLabel: "Collect the reward for the mission: {name}",
+		done: "Done",
+		todo: "To do",
+		afterLesson: "Now in your own life",
+		open: "Open the budget",
+		items: {
+			income: {
+				name: "Say what you earn",
+				detail: "Write your take home pay in the budget.",
+			},
+			expenses: {
+				name: "Add three expenses",
+				detail: "Start with the biggest ones, like rent or groceries.",
+			},
+			rule: {
+				name: "Follow the 50/30/20 rule",
+				detail: "Adjust the plan until all three groups fit.",
+			},
+			fund: {
+				name: "Register your first savings",
+				detail: "In the register, for example your emergency fund.",
+			},
+			goal: {
+				name: "Create a savings goal",
+				detail: "Pick something you really want and what it costs.",
+			},
+			firstDeposit: {
+				name: "Add money to a goal",
+				detail: "It can be a little. Starting is what counts.",
+			},
+		},
+	},
+	story: {
+		loading: "Getting the month ready...",
+		cardTitle: "A month in your shoes",
+		cardDetail: "1000 €, thirty days and your choices. Five possible endings.",
+		cardFound: "You have seen {count} ending. | You have seen {count} endings.",
+		start: "Start the month",
+		replay: "Live the month again",
+		money: "In the account",
+		savings: "Put aside",
+		calm: "Peace of mind",
+		day: "Day {day}",
+		dayAndScene: "Day {day}, {scene}",
+		choose: "What do you do?",
+		goOn: "Continue",
+		ending: "End of the month",
+		endingsFound: "You found {done} of {total} endings.",
+		yourChoices: "Your choices",
+		toBudget: "Make my budget",
+	},
+	share: {
+		badge: "Share the badge {name}",
+		certificate: "Share image",
+		badgeTitle: "New badge",
+		certificateTitle: "Certificate",
+		certificateDetail: "{name} finished the {track} track",
+		badgeDetail: "Earned on Stackr",
+		tagline: "Learn to look after your money",
 	},
 };

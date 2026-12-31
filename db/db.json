@@ -3474,8 +3474,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Está tudo bem, entra e sai o mesmo",
-                "en": "She is fine, money in and out match"
+                "pt-PT": "Está equilibrado, porque o que entra chega sempre para pagar o que sai todos os meses",
+                "en": "It is balanced, because what comes in always covers what goes out every month"
               }
             },
             {
@@ -3488,8 +3488,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Sobram-lhe 260 € por mês",
-                "en": "She has 260 € a month spare"
+                "pt-PT": "Sobram-lhe 260 € por mês, que podia começar a pôr numa conta poupança",
+                "en": "She has 260 € a month spare, which she could start putting into savings"
               }
             }
           ],
@@ -3510,15 +3510,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cancelar o ginásio",
-                "en": "Cancel the gym"
+                "pt-PT": "Cancelar o ginásio hoje mesmo, porque é a despesa menos importante",
+                "en": "Cancel the gym today, because it is the least important expense"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pedir uma renda mais baixa no mês que vem",
-                "en": "Ask for lower rent next month"
+                "pt-PT": "Pedir ao senhorio uma renda mais baixa a partir do mês que vem",
+                "en": "Ask the landlord for a lower rent from next month on"
               }
             },
             {
@@ -3553,15 +3553,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nada, três categorias chegam",
-                "en": "Nothing, three categories are enough"
+                "pt-PT": "Em nada, porque três categorias chegam para ver o que se passa",
+                "en": "Nowhere, because three categories are enough to see what is going on"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Devia ter registado só uma semana",
-                "en": "He should have tracked only one week"
+                "pt-PT": "Devia ter registado só uma semana, que já mostra os hábitos todos",
+                "en": "He should have tracked only one week, which already shows every habit"
               }
             }
           ],
@@ -3582,8 +3582,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "É fixa, por isso não se mexe",
-                "en": "It is fixed, so leave it alone"
+                "pt-PT": "É fixa como a renda, por isso não vale a pena pensar nela ao fazer cortes",
+                "en": "It is fixed like rent, so there is no point in thinking about it when cutting costs"
               }
             },
             {
@@ -3596,8 +3596,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "É variável porque o preço pode subir",
-                "en": "It is variable because the price might rise"
+                "pt-PT": "É variável, porque o preço pode subir de um ano para o outro sem avisar",
+                "en": "It is variable, because the price can go up from one year to the next"
               }
             }
           ],
@@ -3667,15 +3667,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Está dentro da regra",
-                "en": "You are within the rule"
+                "pt-PT": "Estás dentro da regra, porque ainda te sobram mais de 500 € por mês",
+                "en": "You are within the rule, because you still have over 500 € left each month"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Basta deixar de poupar durante uns meses",
-                "en": "Just stop saving for a few months"
+                "pt-PT": "Basta deixares de poupar durante uns meses, até a renda pesar menos",
+                "en": "You can just stop saving for a few months, until rent weighs less"
               }
             }
           ],
@@ -3696,8 +3696,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Devia passar esse dinheiro todo para a poupança",
-                "en": "She should move all that money to savings"
+                "pt-PT": "Devia passar esse dinheiro para a poupança, porque nunca se poupa demais",
+                "en": "She should move that money to savings, because you can never save too much"
               }
             },
             {
@@ -3710,8 +3710,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Jantar fora conta como necessidade",
-                "en": "Eating out counts as a need"
+                "pt-PT": "Jantar fora conta como necessidade, por isso não entra nos 30% dos desejos",
+                "en": "Eating out counts as a need, so it is not part of the 30% for wants"
               }
             }
           ],
@@ -3882,8 +3882,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Uma promoção num portátil novo",
-                "en": "A sale on a new laptop"
+                "pt-PT": "Um portátil novo com um desconto que acaba hoje",
+                "en": "A new laptop with a discount that ends today"
               }
             },
             {
@@ -3896,8 +3896,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Umas férias que já estavam marcadas",
-                "en": "A holiday you had already booked"
+                "pt-PT": "Umas férias já marcadas que ficaram mais caras",
+                "en": "A holiday already booked that got more expensive"
               }
             }
           ],
@@ -3918,15 +3918,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nada, rende mais e pronto",
-                "en": "Nothing, it simply earns more"
+                "pt-PT": "Nada de especial, porque a longo prazo as ações acabam sempre por render mais",
+                "en": "Nothing much, because in the long run shares always end up earning more"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Paga mais impostos",
-                "en": "He pays more tax"
+                "pt-PT": "Pagar mais impostos do que pagava se tivesse o dinheiro numa conta poupança",
+                "en": "Paying more tax than he would if the money were in a savings account"
               }
             },
             {
@@ -3961,15 +3961,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Juntar seis meses de despesas antes de pagar a dívida",
-                "en": "Save six months of costs before paying the debt"
+                "pt-PT": "Juntar seis meses de despesas primeiro e só depois pagar a dívida",
+                "en": "Save six months of costs first and only then pay the debt"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Pagar a dívida e não poupar nada",
-                "en": "Pay the debt and save nothing"
+                "pt-PT": "Pôr tudo na dívida e só pensar em poupar quando ela acabar",
+                "en": "Put everything into the debt and only think of saving once it is gone"
               }
             }
           ],
@@ -3997,15 +3997,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Um depósito a 5 anos com uma taxa melhor",
-                "en": "A 5 year deposit with a better rate"
+                "pt-PT": "Um depósito a 5 anos, que paga uma taxa melhor por ficares à espera",
+                "en": "A 5 year deposit, which pays a better rate because you wait"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Dinheiro em casa, numa gaveta",
-                "en": "Cash at home, in a drawer"
+                "pt-PT": "Dinheiro em casa, numa gaveta, para estar sempre à mão",
+                "en": "Cash at home, in a drawer, so it is always at hand"
               }
             }
           ],
@@ -4039,15 +4039,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Ganhas 2,5% de poder de compra",
-                "en": "You gain 2.5% in buying power"
+                "pt-PT": "Ganhas 2,5% de poder de compra, que é o que o banco paga",
+                "en": "You gain 2.5% in buying power, which is what the bank pays"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Fica igual",
-                "en": "It stays the same"
+                "pt-PT": "Fica igual, porque os juros e a inflação se anulam",
+                "en": "It stays the same, because interest and inflation cancel out"
               }
             }
           ],
@@ -4104,22 +4104,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Investir também o fundo de emergência",
-                "en": "Invest the emergency fund too"
+                "pt-PT": "Investir os 18 000 €, porque daqui a 20 anos já recuperaste de tudo",
+                "en": "Invest all 18 000 €, because in 20 years you will have recovered from anything"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Deixar tudo como está, é seguro",
-                "en": "Leave it all as is, it is safe"
+                "pt-PT": "Deixar tudo na conta à ordem, porque assim o valor nunca desce",
+                "en": "Leave it all in the current account, because the amount never drops"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Manter o fundo seguro e pôr os 15 000 € a render para o longo prazo",
-                "en": "Keep the fund safe and put the 15 000 € to work for the long run"
+                "pt-PT": "Manter o fundo e investir os 15 000 €, porque só esses podem esperar",
+                "en": "Keep the fund and invest the 15 000 €, because only that part can wait"
               }
             }
           ],
@@ -4140,22 +4140,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ficaste mais rico",
-                "en": "You got richer"
+                "pt-PT": "Ficaste a ganhar, porque recebes mais do que no ano passado",
+                "en": "You came out ahead, because you earn more than last year"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Na prática, ficaste com menos poder de compra",
-                "en": "In practice, you can buy less"
+                "pt-PT": "Ficaste a perder, porque compras menos com o que recebes",
+                "en": "You came out behind, because your pay buys less"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nada mudou",
-                "en": "Nothing changed"
+                "pt-PT": "Ficou tudo na mesma, porque as duas coisas subiram",
+                "en": "It all stayed the same, because both went up"
               }
             }
           ],
@@ -4183,15 +4183,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Começam a descer",
-                "en": "They start falling"
+                "pt-PT": "Começam a descer, até quatro pontos por ano",
+                "en": "They start falling, by up to four points a year"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Voltam ao que eram",
-                "en": "They go back to what they were"
+                "pt-PT": "Voltam aos valores de antes da subida",
+                "en": "They go back to where they were before the rise"
               }
             }
           ],
@@ -4261,15 +4261,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "O Rui, porque investiu o dobro",
-                "en": "Rui, because he put in twice as much"
+                "pt-PT": "O Rui, porque investiu o dobro do dinheiro",
+                "en": "Rui, because he put in twice the money"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Ficam iguais",
-                "en": "They end up equal"
+                "pt-PT": "Ficam iguais, porque a taxa é a mesma",
+                "en": "They end up equal, because the rate is the same"
               }
             }
           ],
@@ -4404,22 +4404,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "A Marta vai à frente, começou com mais",
-                "en": "Marta is ahead, she started with more"
+                "pt-PT": "A Marta vai à frente, porque começou com um valor muito maior",
+                "en": "Marta is ahead, because she started with a much bigger amount"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Ficam iguais",
-                "en": "They end up equal"
+                "pt-PT": "Ficam iguais, porque os dois acabam por investir no mesmo mercado",
+                "en": "They end up equal, because both invest in the same market"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O Luís pode ir à frente, ganhou anos de crescimento e o hábito",
-                "en": "Luís may be ahead, he gained years of growth and the habit"
+                "pt-PT": "O Luís pode ir à frente, porque ganhou anos de crescimento e o hábito",
+                "en": "Luís may be ahead, because he gained years of growth and the habit"
               }
             }
           ],
@@ -4483,15 +4483,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum, é a estratégia certa",
-                "en": "None, it is the right strategy"
+                "pt-PT": "Nenhum, desde que voltes a comprar assim que o preço começar a subir",
+                "en": "None, as long as you buy back as soon as the price starts rising"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Só funciona com ações americanas",
-                "en": "It only works with US shares"
+                "pt-PT": "Só funciona com ações americanas, que recuperam mais depressa",
+                "en": "It only works with US shares, which recover faster"
               }
             }
           ],
@@ -4512,22 +4512,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Compras menos unidades",
-                "en": "You buy fewer units"
+                "pt-PT": "Compras menos unidades, porque cada uma vale menos",
+                "en": "You buy fewer units, because each one is worth less"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Compras mais unidades com os mesmos 100 €",
-                "en": "You buy more units with the same 100 €"
+                "pt-PT": "Compras mais unidades, porque cada uma custa menos",
+                "en": "You buy more units, because each one costs less"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Perdes dinheiro",
-                "en": "You lose money"
+                "pt-PT": "Perdes os 100 € desse mês, porque o preço desceu",
+                "en": "You lose that month's 100 €, because the price fell"
               }
             }
           ],
@@ -4597,15 +4597,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "500 € para sempre",
-                "en": "500 € for good"
+                "pt-PT": "500 € perdidos para sempre, mesmo que o preço suba",
+                "en": "500 € lost for good, even if the price rises"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "2000 €",
-                "en": "2000 €"
+                "pt-PT": "2000 €, porque o investimento deixou de valer a pena",
+                "en": "2000 €, because the investment is no longer worth it"
               }
             }
           ],
@@ -4662,15 +4662,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Em cripto, para crescer mais depressa",
-                "en": "In crypto, to grow faster"
+                "pt-PT": "Em cripto, para tentares chegar a uma entrada maior",
+                "en": "In crypto, to try to reach a bigger down payment"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Em ações, com mais retorno",
-                "en": "In shares, for more return"
+                "pt-PT": "Em ações de empresas grandes, que rendem mais do que o banco",
+                "en": "In shares of big companies, which earn more than the bank"
               }
             },
             {
@@ -4705,15 +4705,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "A empresa está a falir",
-                "en": "The company is going bust"
+                "pt-PT": "A empresa está em apuros, porque uma ação boa não cai 5% num dia",
+                "en": "The company is in trouble, because a good share does not fall 5% in a day"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "É um investimento garantido",
-                "en": "It is a sure investment"
+                "pt-PT": "É um bom investimento, porque no total subiu mais do que desceu",
+                "en": "It is a good investment, because overall it rose more than it fell"
               }
             }
           ],
@@ -4734,8 +4734,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque as ações deles são diferentes",
-                "en": "Because their shares are different"
+                "pt-PT": "Porque a 30 anos as ações oscilam menos em cada dia que passa",
+                "en": "Because over 30 years shares swing less with each day that passes"
               }
             },
             {
@@ -4748,8 +4748,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque pagam menos impostos",
-                "en": "Because they pay less tax"
+                "pt-PT": "Porque quem investe a longo prazo não perde dinheiro nas quedas",
+                "en": "Because long term investors do not lose money when prices fall"
               }
             }
           ],
@@ -4776,15 +4776,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que é uma ótima oportunidade",
-                "en": "It is a great opportunity"
+                "pt-PT": "Que é uma ótima oportunidade, porque ganhas muito sem arriscar nada",
+                "en": "It is a great opportunity, because you earn a lot and risk nothing"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que é normal hoje em dia",
-                "en": "That is normal these days"
+                "pt-PT": "Que é normal, porque as apps têm menos custos do que os bancos",
+                "en": "It is normal, because apps have lower costs than banks"
               }
             },
             {
@@ -4848,8 +4848,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O dinheiro da renda deste mês",
-                "en": "This month's rent money"
+                "pt-PT": "O dinheiro da renda, se a aposta durar menos do que um mês",
+                "en": "The rent money, if the bet lasts less than a month"
               }
             },
             {
@@ -4862,8 +4862,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Um crédito pessoal",
-                "en": "A personal loan"
+                "pt-PT": "Um crédito pessoal pequeno, que pagas com o que ganhares",
+                "en": "A small personal loan, which you repay with what you win"
               }
             }
           ],
@@ -4920,22 +4920,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nada, estás com sorte",
-                "en": "Nothing, you are on a roll"
+                "pt-PT": "Nada, porque os 300 € que ganhaste tapam uma perda",
+                "en": "Nothing, because the 300 € you won cover any loss"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "O fundo de emergência nunca serve para apostas",
-                "en": "The emergency fund is never for bets"
+                "pt-PT": "Tudo, porque o fundo nunca serve para apostas",
+                "en": "Everything, because the fund is never for bets"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Devias apostar só metade",
-                "en": "You should only bet half"
+                "pt-PT": "O valor, porque devias apostar só metade do fundo",
+                "en": "The amount, because you should only bet half of the fund"
               }
             }
           ],
@@ -4962,15 +4962,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cerca de 4%",
-                "en": "About 4%"
+                "pt-PT": "Cerca de 4%, porque a taxa é fixa durante o ano todo",
+                "en": "About 4%, because the rate is fixed for the whole year"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cerca de 48%",
-                "en": "About 48%"
+                "pt-PT": "Cerca de 48%, o que é muito bom para um capital garantido",
+                "en": "About 48%, which is very good for guaranteed capital"
               }
             },
             {
@@ -5005,15 +5005,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Aceitar antes que acabe",
-                "en": "Accept before it runs out"
+                "pt-PT": "Aceitar hoje e pedir os documentos mais tarde",
+                "en": "Accept today and ask for the documents later"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Pedir para pagar só metade",
-                "en": "Ask to pay only half"
+                "pt-PT": "Pagar só metade para guardar o lugar",
+                "en": "Pay only half to hold your place"
               }
             }
           ],
@@ -5034,8 +5034,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ver quantos seguidores tem no Instagram",
-                "en": "Count its Instagram followers"
+                "pt-PT": "Ver quantos seguidores tem e há quanto tempo está no Instagram",
+                "en": "Check how many followers it has and how long it has been on Instagram"
               }
             },
             {
@@ -5048,8 +5048,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Ler os comentários no site deles",
-                "en": "Read the reviews on their own site"
+                "pt-PT": "Ler os comentários de clientes satisfeitos no site da plataforma",
+                "en": "Read the reviews from happy customers on the platform's own site"
               }
             }
           ],
@@ -5070,8 +5070,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que é muito bem sucedido",
-                "en": "It is very successful"
+                "pt-PT": "Que é bem sucedido e quer partilhar os lucros",
+                "en": "It is doing well and wants to share the profits"
               }
             },
             {
@@ -5084,8 +5084,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Que é regulado",
-                "en": "It is regulated"
+                "pt-PT": "Que é regulado, porque os prémios são públicos",
+                "en": "It is regulated, because the rewards are public"
               }
             }
           ],
@@ -5113,15 +5113,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Envias, é o teu gestor",
-                "en": "Send it, it is your manager"
+                "pt-PT": "Envias o código, porque o gestor de conta já tem acesso aos teus dados",
+                "en": "Send the code, because the account manager already has your details"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Envias só metade do código",
-                "en": "Send half of the code"
+                "pt-PT": "Envias só metade do código e pedes para te ligarem a confirmar o resto",
+                "en": "Send half of the code and ask them to call you to confirm the rest"
               }
             }
           ],
@@ -5148,8 +5148,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O A, porque o juro é mais baixo",
-                "en": "A, because the interest rate is lower"
+                "pt-PT": "O A, porque o juro é o que mais pesa num crédito",
+                "en": "A, because interest is what weighs most in a loan"
               }
             },
             {
@@ -5162,8 +5162,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Custam o mesmo",
-                "en": "They cost the same"
+                "pt-PT": "Custam o mesmo, porque o valor e o prazo são iguais",
+                "en": "They cost the same, because the amount and the term match"
               }
             }
           ],
@@ -5220,15 +5220,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Uma multa por pedir dinheiro",
-                "en": "A fine for borrowing"
+                "pt-PT": "Uma multa por não teres pago tudo de uma só vez",
+                "en": "A fine for not paying everything back in one go"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Dinheiro que o banco te devolve no fim",
-                "en": "Money the bank gives back at the end"
+                "pt-PT": "Uma caução que o banco te devolve quando acabares de pagar",
+                "en": "A deposit the bank gives back once you finish paying"
               }
             },
             {
@@ -5263,15 +5263,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Se a primeira prestação é grátis",
-                "en": "Whether the first payment is free"
+                "pt-PT": "Se a primeira prestação só se paga no mês que vem",
+                "en": "Whether the first payment is only due next month"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Se o sofá tem garantia",
-                "en": "Whether the sofa has a warranty"
+                "pt-PT": "Se o sofá tem garantia e entrega incluída",
+                "en": "Whether the sofa comes with a warranty and delivery"
               }
             }
           ],
@@ -5370,8 +5370,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Sim, em poucos meses fica pago",
-                "en": "Yes, it will be paid in a few months"
+                "pt-PT": "Sim, porque a 30 € por mês os 1000 € ficam pagos em menos de três anos, quase sem juros",
+                "en": "Yes, because at 30 € a month the 1000 € are paid in under three years, with almost no interest"
               }
             },
             {
@@ -5384,8 +5384,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Não, o mínimo não conta para nada",
-                "en": "No, the minimum counts for nothing"
+                "pt-PT": "Não, porque o mínimo é só uma comissão do cartão e não conta para o que deves",
+                "en": "No, because the minimum is just a card fee and does not count towards what you owe"
               }
             }
           ],
@@ -5413,8 +5413,8 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "É grátis se for numa caixa do teu banco",
-                "en": "It is free at your own bank's cash machine"
+                "pt-PT": "É grátis se levantares numa caixa do banco que te deu o cartão",
+                "en": "It is free if you use a machine of the bank that gave you the card"
               }
             },
             {
@@ -5556,8 +5556,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Pagar todas um bocadinho por igual",
-                "en": "Pay a little on all of them equally"
+                "pt-PT": "Pagar um pouco a todas por igual, para nenhuma ficar para trás",
+                "en": "Pay a little on all of them equally, so none is left behind"
               }
             },
             {
@@ -5570,8 +5570,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Avalanche, sempre, mesmo sem motivação",
-                "en": "Avalanche, always, even without motivation"
+                "pt-PT": "A avalanche, porque poupa mais juros e isso é o que conta sempre",
+                "en": "The avalanche, because it saves more interest and that is all that counts"
               }
             }
           ],
@@ -5592,22 +5592,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Pede ao banco para adiar",
-                "en": "He asks the bank to wait"
+                "pt-PT": "O banco adia as prestações porque ele tem pago sempre a horas",
+                "en": "The bank delays his payments because he has always paid on time"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nada, já quase não tem dívidas",
-                "en": "Nothing, he barely has debt left"
+                "pt-PT": "Nada de grave, porque com menos dívida já consegue pagar 400 €",
+                "en": "Nothing serious, because with less debt he can pay 400 €"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Os 400 € vão para o cartão e a dívida volta a crescer",
-                "en": "The 400 € go on the card and the debt grows again"
+                "pt-PT": "Os 400 € vão para o cartão, porque não tem outro sítio onde os ir buscar",
+                "en": "The 400 € go on the card, because he has nowhere else to get them"
               }
             }
           ],
@@ -5628,8 +5628,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Só a prestação mensal",
-                "en": "Just the monthly payment"
+                "pt-PT": "A prestação mensal e o dia em que sai da conta",
+                "en": "The monthly payment and the day it leaves your account"
               }
             },
             {
@@ -5642,8 +5642,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "O nome do banco e a data em que começou",
-                "en": "The bank's name and when it started"
+                "pt-PT": "O nome do banco, a data em que começou e o motivo da dívida",
+                "en": "The bank's name, the start date and the reason for the debt"
               }
             }
           ],
@@ -5742,15 +5742,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Aceitar, todos os bancos cobram",
-                "en": "Accept it, every bank charges"
+                "pt-PT": "Aceitar, porque os bancos são obrigados a cobrar o mesmo a todos",
+                "en": "Accept it, because banks must charge everyone the same"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Fechar a conta e ficar só com dinheiro",
-                "en": "Close the account and use only cash"
+                "pt-PT": "Fechar a conta e passar a receber o ordenado em dinheiro vivo",
+                "en": "Close the account and start getting your pay in cash"
               }
             },
             {
@@ -5785,15 +5785,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Ignorar, é pouco dinheiro",
-                "en": "Ignore it, it is not much"
+                "pt-PT": "Ignorar, porque é pouco dinheiro e o banco já teria avisado",
+                "en": "Ignore it, because it is not much and the bank would have told you"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Esperar para ver se para sozinho",
-                "en": "Wait to see if it stops by itself"
+                "pt-PT": "Esperar mais um mês para ver se a cobrança para sozinha",
+                "en": "Wait one more month to see if the charge stops by itself"
               }
             }
           ],
@@ -5814,8 +5814,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ver qual tem a app mais bonita",
-                "en": "See which has the nicer app"
+                "pt-PT": "Ver qual delas tem a melhor app e menos queixas",
+                "en": "See which one has the better app and fewer complaints"
               }
             },
             {
@@ -5828,8 +5828,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Escolher a do banco mais conhecido",
-                "en": "Pick the best known bank"
+                "pt-PT": "Comparar só a comissão de manutenção de cada mês",
+                "en": "Compare only the monthly maintenance fee of each one"
               }
             }
           ],
@@ -5850,22 +5850,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque o banco obriga",
-                "en": "Because the bank requires it"
+                "pt-PT": "Porque o banco só aceita reclamações feitas no próprio mês",
+                "en": "Because the bank only accepts complaints made in the same month"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Para ganhar juros",
-                "en": "To earn interest"
+                "pt-PT": "Porque quem vê o extrato todos os meses recebe mais juros",
+                "en": "Because people who check it every month get more interest"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Para apanhar cobranças estranhas cedo, antes de se repetirem",
-                "en": "To catch odd charges early, before they repeat"
+                "pt-PT": "Porque assim apanhas cobranças estranhas antes de se repetirem",
+                "en": "Because you catch odd charges before they repeat"
               }
             }
           ],
@@ -5928,22 +5928,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Recebes os 3000 € mas perdes parte ou todos os juros",
-                "en": "You get the 3000 € back but lose some or all of the interest"
+                "pt-PT": "Recebes os 3000 €, mas perdes juros porque saíste antes do prazo",
+                "en": "You get the 3000 € back, but lose interest because you left early"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Perdes parte dos 3000 €",
-                "en": "You lose part of the 3000 €"
+                "pt-PT": "Recebes menos do que os 3000 €, porque quebraste o contrato",
+                "en": "You get back less than the 3000 €, because you broke the contract"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Não podes levantar até ao fim do ano",
-                "en": "You cannot take it out until the year ends"
+                "pt-PT": "Tens de esperar pelo fim do ano, porque o dinheiro está bloqueado",
+                "en": "You have to wait until the year ends, because the money is locked"
               }
             }
           ],
@@ -5964,15 +5964,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Usar mais dinheiro vivo",
-                "en": "Use more cash"
+                "pt-PT": "Pagar tudo em dinheiro vivo, para sentir melhor cada despesa",
+                "en": "Pay for everything in cash, to feel each expense more"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Fazer contas no fim do mês",
-                "en": "Do the maths at the end of the month"
+                "pt-PT": "Fazer contas no fim do mês e poupar o que tiver sobrado",
+                "en": "Do the maths at the end of the month and save what is left"
               }
             },
             {
@@ -6150,15 +6150,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Tem razão, não servem para nada",
-                "en": "They are right, it is useless"
+                "pt-PT": "Tem razão, porque quem é jovem nunca chega a usar esse dinheiro",
+                "en": "They are right, because young people never get to use that money"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Servem só para pagar o IRS",
-                "en": "It only pays your income tax"
+                "pt-PT": "Servem para pagar o IRS, por isso voltam todos no reembolso",
+                "en": "They pay your income tax, so they all come back in the refund"
               }
             },
             {
@@ -6271,15 +6271,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "O de 12 € é mais barato e melhor",
-                "en": "The 12 € one is cheaper and better"
+                "pt-PT": "O de 12 € é melhor, porque compras mais unidades",
+                "en": "The 12 € one is better, because you buy more units"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O de 95 € tem mais empresas",
-                "en": "The 95 € one holds more companies"
+                "pt-PT": "O de 95 € tem mais empresas, por isso custa mais",
+                "en": "The 95 € one holds more companies, so it costs more"
               }
             }
           ],
@@ -6300,8 +6300,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cai 20% também",
-                "en": "It also falls 20%"
+                "pt-PT": "Cai também 20%, porque o ETF segue o preço das empresas grandes",
+                "en": "It also falls 20%, because the ETF follows the price of big companies"
               }
             },
             {
@@ -6314,8 +6314,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "O gestor vende logo a empresa",
-                "en": "The manager sells the company straight away"
+                "pt-PT": "Quase nada, porque o gestor vende a empresa antes do fim do dia",
+                "en": "Almost nothing, because the manager sells the company before the day ends"
               }
             }
           ],
@@ -6336,15 +6336,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Escolhe as ações que vão subir",
-                "en": "Picks the shares that will rise"
+                "pt-PT": "Escolhe as ações que vão subir mais",
+                "en": "Picks the shares that will rise the most"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Vende tudo quando o mercado cai",
-                "en": "Sells everything when the market falls"
+                "pt-PT": "Vende tudo quando o mercado começa a cair",
+                "en": "Sells everything when the market starts to fall"
               }
             },
             {
@@ -6408,15 +6408,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Uma ação de uma empresa",
-                "en": "One share of one company"
+                "pt-PT": "Uma ação da maior empresa americana",
+                "en": "One share of the biggest US company"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Um depósito garantido",
-                "en": "A guaranteed deposit"
+                "pt-PT": "Um depósito com o capital garantido pelo Estado",
+                "en": "A deposit with capital guaranteed by the state"
               }
             },
             {
@@ -6450,22 +6450,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Muito, são três fundos",
-                "en": "Very, it is three funds"
+                "pt-PT": "Muito, porque três fundos diferentes juntam centenas de empresas",
+                "en": "Very, because three different funds hold hundreds of companies"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pouco, os três apostam muito nas mesmas grandes empresas americanas",
-                "en": "Not much, all three lean on the same big US companies"
+                "pt-PT": "Pouco, porque os três têm quase as mesmas grandes empresas",
+                "en": "Not much, because all three hold nearly the same big companies"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Totalmente, cada um tem empresas diferentes",
-                "en": "Fully, each holds different companies"
+                "pt-PT": "Bastante, porque cada índice é obrigado a ter empresas diferentes",
+                "en": "Quite well, because each index must hold different companies"
               }
             }
           ],
@@ -6493,15 +6493,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum, ele conhece bem a empresa",
-                "en": "None, he knows the company well"
+                "pt-PT": "Nenhum especial, porque ele conhece a empresa melhor do que qualquer investidor",
+                "en": "None in particular, because he knows the company better than any investor"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Paga mais impostos",
-                "en": "He pays more tax"
+                "pt-PT": "Pagar mais impostos do que se tivesse ações de várias empresas",
+                "en": "Paying more tax than if he held shares in several companies"
               }
             }
           ],
@@ -6522,15 +6522,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Três bancos portugueses",
-                "en": "Three Portuguese banks"
+                "pt-PT": "Três bancos portugueses, dois deles também com negócio em Espanha",
+                "en": "Three Portuguese banks, two of them also doing business in Spain"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cinco empresas de tecnologia",
-                "en": "Five tech companies"
+                "pt-PT": "Cinco empresas de tecnologia de cinco países diferentes",
+                "en": "Five tech companies from five different countries"
               }
             },
             {
@@ -6601,15 +6601,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Se o nome é diferente",
-                "en": "Whether the name is different"
+                "pt-PT": "Se tem um nome diferente e é de outra gestora",
+                "en": "Whether it has another name and comes from another manager"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Se a unidade é mais barata",
-                "en": "Whether the unit is cheaper"
+                "pt-PT": "Se o preço de cada unidade é mais baixo",
+                "en": "Whether the price of each unit is lower"
               }
             }
           ],
@@ -6708,22 +6708,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O B, rende mais",
-                "en": "B, it earns more"
+                "pt-PT": "O B, porque um rendimento maior compensa sempre o custo",
+                "en": "B, because a higher return always makes up for the cost"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "São iguais",
-                "en": "They are equal"
+                "pt-PT": "São iguais, porque o rendimento anunciado já tem os custos",
+                "en": "They are equal, because the advertised return already includes costs"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O A, depois de custos fica com cerca de 6,8% contra 6%",
-                "en": "A, after costs it keeps about 6.8% against 6%"
+                "pt-PT": "O A, porque depois de custos rende cerca de 6,8% contra 6%",
+                "en": "A, because after costs it earns about 6.8% against 6%"
               }
             }
           ],
@@ -6751,15 +6751,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque só se paga uma vez",
-                "en": "Because you only pay it once"
+                "pt-PT": "Porque só se paga uma vez, no dia em que se compra o fundo",
+                "en": "Because you only pay it once, on the day you buy the fund"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque é sempre zero",
-                "en": "Because it is always zero"
+                "pt-PT": "Porque a corretora o paga por ti enquanto lá tiveres dinheiro",
+                "en": "Because the broker pays it for you while you keep money there"
               }
             }
           ],
@@ -6865,15 +6865,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Deve esperar mais, a queda vem aí",
-                "en": "He should wait longer, the fall is coming"
+                "pt-PT": "Deve esperar mais, porque depois de subir 25% a queda é certa",
+                "en": "He should wait longer, because after a 25% rise a fall is certain"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O mercado está caro, nunca mais deve investir",
-                "en": "The market is expensive, he should never invest"
+                "pt-PT": "Já perdeu a oportunidade, por isso não vale a pena começar",
+                "en": "He missed his chance, so there is no point in starting"
               }
             }
           ],
@@ -6894,15 +6894,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Investir quando te lembrares",
-                "en": "Invest when you remember"
+                "pt-PT": "Investir sempre que sobrar dinheiro e te lembrares de o fazer",
+                "en": "Invest whenever you have money left and remember to do it"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Investir quando as notícias forem boas",
-                "en": "Invest when the news is good"
+                "pt-PT": "Ver as notícias ao fim do mês e investir se forem boas",
+                "en": "Check the news at the end of the month and invest if it is good"
               }
             },
             {
@@ -6930,8 +6930,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cancelar até recuperar",
-                "en": "Cancel until it recovers"
+                "pt-PT": "Cancelar a compra e voltar quando o preço tiver recuperado",
+                "en": "Cancel the purchase and come back once the price recovers"
               }
             },
             {
@@ -6944,8 +6944,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vender o que tens",
-                "en": "Sell what you have"
+                "pt-PT": "Vender o que tens e comprar mais tarde, quando estabilizar",
+                "en": "Sell what you have and buy later, once things settle"
               }
             }
           ],
@@ -6966,15 +6966,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque os preços são mais baixos nesse dia",
-                "en": "Because prices are lower that day"
+                "pt-PT": "Porque nos primeiros dias do mês os preços costumam ser mais baixos",
+                "en": "Because prices tend to be lower in the first days of the month"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque o banco obriga",
-                "en": "Because the bank requires it"
+                "pt-PT": "Porque a corretora não cobra comissão nas compras do início do mês",
+                "en": "Because the broker charges no fee on purchases early in the month"
               }
             },
             {
@@ -7008,22 +7008,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "A carteira ficou mais arriscada do que querias",
-                "en": "The portfolio got riskier than you wanted"
+                "pt-PT": "A carteira ficou mais arriscada, porque tens mais em ações",
+                "en": "The portfolio got riskier, because you hold more in shares"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "A carteira ficou mais segura",
-                "en": "The portfolio got safer"
+                "pt-PT": "A carteira ficou mais segura, porque as ações subiram",
+                "en": "The portfolio got safer, because shares went up"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nada importante",
-                "en": "Nothing important"
+                "pt-PT": "Nada, porque continuas a ter os mesmos dois investimentos",
+                "en": "Nothing, because you still hold the same two investments"
               }
             }
           ],
@@ -7044,8 +7044,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Em ações, que estão a subir",
-                "en": "Shares, they are rising"
+                "pt-PT": "Em ações, porque são as que estão a subir mais",
+                "en": "In shares, because they are the ones rising most"
               }
             },
             {
@@ -7058,8 +7058,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Metade e metade",
-                "en": "Half and half"
+                "pt-PT": "Metade em cada, para manteres a divisão que tens",
+                "en": "Half in each, to keep the split you have"
               }
             }
           ],
@@ -7080,15 +7080,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Crescimento garantido",
-                "en": "Guaranteed growth"
+                "pt-PT": "Um crescimento garantido, desde que não venda nada durante 10 anos",
+                "en": "Guaranteed growth, as long as nothing is sold for 10 years"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Poucas oscilações",
-                "en": "Few swings"
+                "pt-PT": "Poucas oscilações, porque as ações se compensam umas às outras",
+                "en": "Few swings, because the shares balance each other out"
               }
             },
             {
@@ -7123,15 +7123,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Todos os dias",
-                "en": "Every day"
+                "pt-PT": "Todos os dias em que os preços mudem",
+                "en": "Every day that prices change"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nunca, deixa correr",
-                "en": "Never, let it run"
+                "pt-PT": "Só quando a carteira estiver a perder",
+                "en": "Only when the portfolio is losing money"
               }
             }
           ],
@@ -7152,8 +7152,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque é ilegal",
-                "en": "Because it is illegal"
+                "pt-PT": "Porque obriga a pagar imposto a dobrar",
+                "en": "Because it makes you pay tax twice"
               }
             },
             {
@@ -7166,8 +7166,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque dá sempre prejuízo",
-                "en": "Because it always loses money"
+                "pt-PT": "Porque baixa sempre o rendimento da carteira",
+                "en": "Because it always lowers the portfolio's return"
               }
             }
           ],
@@ -7201,15 +7201,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "3000 € para sempre",
-                "en": "3000 € for good"
+                "pt-PT": "3000 € para sempre, porque o valor já desceu",
+                "en": "3000 € for good, because the value already fell"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nada, nem é perda",
-                "en": "Nothing, it is not even a loss"
+                "pt-PT": "Nada, por isso nem precisas de olhar para o plano",
+                "en": "Nothing, so you do not even need to look at the plan"
               }
             }
           ],
@@ -7230,8 +7230,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que nunca mais recupera",
-                "en": "It never recovers"
+                "pt-PT": "Que depois de dois meses a cair o mercado já não recupera",
+                "en": "After two months of falling the market no longer recovers"
               }
             },
             {
@@ -7244,8 +7244,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Que é a primeira vez que acontece",
-                "en": "This is the first time it has happened"
+                "pt-PT": "Que uma queda destas é rara e que é melhor sair até passar",
+                "en": "A fall like this is rare and it is better to leave until it passes"
               }
             }
           ],
@@ -7266,15 +7266,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ver as notícias todas e decidir na hora",
-                "en": "Follow all the news and decide on the spot"
+                "pt-PT": "Seguir as notícias de perto e decidir na hora, conforme a gravidade da queda",
+                "en": "Follow the news closely and decide on the spot, depending on how bad the fall is"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pedir opinião num fórum",
-                "en": "Ask on a forum"
+                "pt-PT": "Perguntar num fórum o que os investidores mais experientes estão a fazer e copiar",
+                "en": "Ask on a forum what the most experienced investors are doing and copy them"
               }
             },
             {
@@ -7302,15 +7302,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Protegeste o teu dinheiro",
-                "en": "You protected your money"
+                "pt-PT": "Protegeste o teu dinheiro da parte pior da queda",
+                "en": "You protected your money from the worst of the fall"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Ficaste igual",
-                "en": "You broke even"
+                "pt-PT": "Ficaste igual, porque o mercado voltou ao que era",
+                "en": "You broke even, because the market went back to where it was"
               }
             },
             {
@@ -7345,15 +7345,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Vender tudo",
-                "en": "Sell everything"
+                "pt-PT": "Vender tudo e esperar por dias mais calmos",
+                "en": "Sell everything and wait for calmer days"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Parar até subir 30%",
-                "en": "Stop until it rises 30%"
+                "pt-PT": "Parar de investir até o mercado subir 30%",
+                "en": "Stop investing until the market rises 30%"
               }
             }
           ],
@@ -7459,15 +7459,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum, basta esperar",
-                "en": "None, just wait"
+                "pt-PT": "Nenhum, porque se tens a certeza basta esperares pela recuperação",
+                "en": "None, because if you are sure you just have to wait for the recovery"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Pagas menos juros",
-                "en": "You pay less interest"
+                "pt-PT": "Passas a pagar menos juros enquanto o preço estiver em baixo",
+                "en": "You pay less interest while the price is down"
               }
             }
           ],
@@ -7524,15 +7524,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Sim, ganhas mais vezes",
-                "en": "Yes, you win more often"
+                "pt-PT": "Sim, porque com mais dinheiro acertas mais vezes",
+                "en": "Yes, because with more money you are right more often"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Sim, se usares mais de 10 vezes",
-                "en": "Yes, if you use more than 10 times"
+                "pt-PT": "Sim, desde que uses mais de 10 vezes o teu dinheiro",
+                "en": "Yes, as long as you use more than 10 times your money"
               }
             },
             {
@@ -7602,8 +7602,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ações da Apple",
-                "en": "Apple shares"
+                "pt-PT": "Ações da Apple, guardadas pela corretora em teu nome",
+                "en": "Apple shares, held by the broker in your name"
               }
             },
             {
@@ -7616,8 +7616,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Uma obrigação da Apple",
-                "en": "An Apple bond"
+                "pt-PT": "Uma obrigação da Apple, que te paga juros todos os anos",
+                "en": "An Apple bond, which pays you interest every year"
               }
             }
           ],
@@ -7681,15 +7681,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum, só pagas ao abrir",
-                "en": "None, you only pay to open"
+                "pt-PT": "Nenhum, porque o spread que pagaste ao abrir cobre tudo",
+                "en": "None, because the spread you paid at the start covers it all"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Um prémio de fidelidade",
-                "en": "A loyalty bonus"
+                "pt-PT": "Uma comissão única cobrada no dia em que fechares a posição",
+                "en": "A single fee charged on the day you close the position"
               }
             }
           ],
@@ -7710,22 +7710,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Também ganham",
-                "en": "They win too"
+                "pt-PT": "Também ganham, porque copiam as mesmas operações",
+                "en": "They win too, because they copy the same trades"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Perdem dinheiro, como a maioria das contas",
-                "en": "They lose money, like most accounts"
+                "pt-PT": "Perdem dinheiro, porque é o que acontece à maioria das contas",
+                "en": "They lose money, because that is what happens to most accounts"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Não sabem usar CFDs",
-                "en": "They cannot use CFDs"
+                "pt-PT": "Ficam a zero, porque os ganhos e as perdas se anulam",
+                "en": "They break even, because gains and losses cancel out"
               }
             }
           ],
@@ -7824,15 +7824,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Quando o preço já está a cair",
-                "en": "When the price is already falling"
+                "pt-PT": "Quando o preço já caiu e vês até onde vai",
+                "en": "When the price has fallen and you see how far it goes"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nunca, um bom trader não precisa",
-                "en": "Never, a good trader does not need one"
+                "pt-PT": "Depois do primeiro dia, quando conheces melhor a ação",
+                "en": "After the first day, when you know the share better"
               }
             },
             {
@@ -7860,22 +7860,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "95 €",
-                "en": "95 €"
+                "pt-PT": "A 95 €, porque foi o que definiste",
+                "en": "At 95 €, because that is what you set"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Perto de 82 €",
-                "en": "Close to 82 €"
+                "pt-PT": "Perto de 82 €, porque é o preço que há",
+                "en": "Close to 82 €, because that is the price there is"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Não vende",
-                "en": "It does not sell"
+                "pt-PT": "Não vende, porque a bolsa estava fechada",
+                "en": "It does not sell, because the market was closed"
               }
             }
           ],
@@ -7945,15 +7945,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Os lucros da blockchain",
-                "en": "The blockchain's profits"
+                "pt-PT": "Os lucros que a blockchain vai distribuindo",
+                "en": "The profits the blockchain hands out over time"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O Banco Central Europeu",
-                "en": "The European Central Bank"
+                "pt-PT": "A garantia dada pelo Banco Central Europeu",
+                "en": "The guarantee given by the European Central Bank"
               }
             }
           ],
@@ -7974,8 +7974,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que é mais segura",
-                "en": "It is safer"
+                "pt-PT": "Que é mais segura, porque nenhum governo lhe pode mexer",
+                "en": "It is safer, because no government can touch it"
               }
             },
             {
@@ -7988,8 +7988,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Que é ilegal",
-                "en": "It is illegal"
+                "pt-PT": "Que é ilegal na Europa, embora muita gente a use",
+                "en": "It is illegal in Europe, although many people use it"
               }
             }
           ],
@@ -8082,8 +8082,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque a ação é cara",
-                "en": "Because the share is expensive"
+                "pt-PT": "Porque o preço de uma ação já inclui os impostos e o de uma cripto não",
+                "en": "Because a share's price already includes tax and a coin's price does not"
               }
             },
             {
@@ -8096,8 +8096,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque a cripto é sempre mais barata",
-                "en": "Because crypto is always cheaper"
+                "pt-PT": "Porque a cripto é sempre mais barata do que uma ação da mesma dimensão",
+                "en": "Because crypto is always cheaper than a share of the same size"
               }
             }
           ],
@@ -8131,15 +8131,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Tirar um print e guardar na galeria",
-                "en": "Take a screenshot and keep it in your gallery"
+                "pt-PT": "Tirar uma fotografia e guardá-la na galeria do telemóvel",
+                "en": "Take a photo and keep it in your phone's gallery"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Mandar para o teu email",
-                "en": "Email it to yourself"
+                "pt-PT": "Mandá-la para o teu email, com uma palavra-passe forte",
+                "en": "Email it to yourself, behind a strong password"
               }
             }
           ],
@@ -8196,15 +8196,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Pedir ao banco para cancelar",
-                "en": "Ask the bank to cancel it"
+                "pt-PT": "Pedir ao banco para cancelar a transferência em 24 horas",
+                "en": "Ask the bank to cancel the transfer within 24 hours"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Esperar que volte sozinho",
-                "en": "Wait for it to come back"
+                "pt-PT": "Esperar, porque o dinheiro volta sozinho uns dias depois",
+                "en": "Wait, because the money comes back by itself a few days later"
               }
             },
             {
@@ -8268,8 +8268,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Enviar tudo de uma vez para poupar comissões",
-                "en": "Send it all at once to save fees"
+                "pt-PT": "Enviar tudo de uma vez, para pagar só uma comissão e acabar depressa",
+                "en": "Send it all at once, to pay just one fee and be done quickly"
               }
             },
             {
@@ -8310,15 +8310,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que ainda está no início",
-                "en": "It is still early"
+                "pt-PT": "Que ainda está no início e vai subir muito mais",
+                "en": "It is still early and will rise much more"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que é um investimento seguro",
-                "en": "It is a safe investment"
+                "pt-PT": "Que é segura, porque já provou que sabe crescer",
+                "en": "It is safe, because it has proven it can grow"
               }
             },
             {
@@ -8382,8 +8382,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Quando os preços sobem",
-                "en": "When prices rise"
+                "pt-PT": "Quando os preços sobem depressa demais",
+                "en": "When prices rise too quickly"
               }
             },
             {
@@ -8396,8 +8396,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nunca, se for popular",
-                "en": "Never, if it is popular"
+                "pt-PT": "Quando o criador deixa de fazer publicidade",
+                "en": "When its creator stops advertising it"
               }
             }
           ],
@@ -8454,15 +8454,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Quanto subiu esta semana?",
-                "en": "How much did it rise this week?"
+                "pt-PT": "Quanto subiu esta semana em relação às outras moedas?",
+                "en": "How much did it rise this week compared with other coins?"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Quantos memes há sobre ela?",
-                "en": "How many memes are there about it?"
+                "pt-PT": "Quantas pessoas falam dela e há quanto tempo é popular?",
+                "en": "How many people talk about it and how long has it been popular?"
               }
             },
             {
@@ -8532,8 +8532,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Erro da empresa",
-                "en": "A billing error"
+                "pt-PT": "É um erro da empresa, que devia ter lido o contador",
+                "en": "It is a mistake by the company, which should have read the meter"
               }
             },
             {
@@ -8546,8 +8546,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Os aparelhos em standby",
-                "en": "Devices on standby"
+                "pt-PT": "Os aparelhos em standby gastam quase o mesmo do que ligados",
+                "en": "Devices on standby use almost as much as when they are on"
               }
             }
           ],
@@ -8640,22 +8640,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Sim, painéis compensam sempre",
-                "en": "Yes, panels always pay off"
+                "pt-PT": "Sim, porque os painéis solares compensam sempre",
+                "en": "Yes, because solar panels always pay off"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Provavelmente não, só se paga ao fim de 16 anos",
-                "en": "Probably not, it only pays back after 16 years"
+                "pt-PT": "Não, porque só se paga ao fim de 16 anos",
+                "en": "No, because it only pays back after 16 years"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Sim, paga-se em 2 anos",
-                "en": "Yes, it pays back in 2 years"
+                "pt-PT": "Sim, porque ao fim de 5 anos já estão pagos",
+                "en": "Yes, because after 5 years they are paid off"
               }
             }
           ],
@@ -8718,8 +8718,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Escolher o de 550 €, é mais barato",
-                "en": "Pick the 550 € one, it is cheaper"
+                "pt-PT": "Escolher o de 550 €, porque a renda é mais baixa",
+                "en": "Pick the 550 € one, because the rent is lower"
               }
             },
             {
@@ -8732,8 +8732,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Escolher o mais perto do trabalho",
-                "en": "Pick the one nearest work"
+                "pt-PT": "Escolher o que ficar mais perto do trabalho",
+                "en": "Pick the one that is closest to work"
               }
             }
           ],
@@ -8761,15 +8761,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cada um paga quando se lembra",
-                "en": "Everyone pays when they remember"
+                "pt-PT": "Cada um paga o que calhar quando se lembra e no fim do ano fazem as contas todos juntos",
+                "en": "Everyone pays whatever comes up when they remember and you all settle it at the end of the year"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Um paga tudo e os outros devolvem quando puderem",
-                "en": "One pays everything and the others pay back when they can"
+                "pt-PT": "Um paga tudo e os outros devolvem quando puderem, porque entre amigos há confiança",
+                "en": "One pays everything and the others pay back when they can, because friends trust each other"
               }
             }
           ],
@@ -8790,22 +8790,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nenhum, a casa é o mais importante",
-                "en": "None, the home matters most"
+                "pt-PT": "Nenhum, porque a casa é a despesa mais importante",
+                "en": "None, because the home is the most important expense"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pagas menos impostos",
-                "en": "You pay less tax"
+                "pt-PT": "Pagas menos IRS, porque a renda desconta por inteiro",
+                "en": "You pay less tax, because all of the rent is deducted"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Sobra pouco para poupar e para imprevistos",
-                "en": "Little is left for saving and surprises"
+                "pt-PT": "Poupas menos, porque sobra pouco depois da renda",
+                "en": "You save less, because little is left after the rent"
               }
             }
           ],
@@ -8833,8 +8833,8 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "A renda",
-                "en": "The rent"
+                "pt-PT": "A renda do primeiro mês",
+                "en": "The first month's rent"
               }
             },
             {
@@ -8911,15 +8911,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nada, 99 € cabe no orçamento",
-                "en": "Nothing, 99 € fits the budget"
+                "pt-PT": "Nada, porque 99 € por mês cabem bem em quase todos os orçamentos",
+                "en": "Nothing, because 99 € a month fits well in almost any budget"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Se o carro tem a cor que queres",
-                "en": "Whether the car comes in your colour"
+                "pt-PT": "Se em 4 anos ainda vais gostar da cor e do modelo do carro",
+                "en": "Whether you will still like the car's colour and model in 4 years"
               }
             }
           ],
@@ -8976,22 +8976,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O crédito, para guardar o dinheiro",
-                "en": "The loan, to keep your cash"
+                "pt-PT": "O crédito, porque assim o teu dinheiro fica guardado para outras coisas",
+                "en": "The loan, because your own money stays put for other things"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Tanto faz",
-                "en": "It makes no difference"
+                "pt-PT": "Custa o mesmo, porque o preço do carro não muda",
+                "en": "It costs the same, because the price of the car does not change"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Pagar de uma vez, desde que não esvazies o fundo de emergência",
-                "en": "Paying in full, as long as you do not empty your emergency fund"
+                "pt-PT": "Pagar de uma vez, porque não há juros, se não esvaziares o fundo de emergência",
+                "en": "Paying in full, because there is no interest, if it does not empty your emergency fund"
               }
             }
           ],
@@ -9019,15 +9019,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Só a marca",
-                "en": "Just the brand"
+                "pt-PT": "A marca, a garantia e o que valem os carros iguais no mercado de usados",
+                "en": "The brand, the warranty and what similar cars sell for second hand"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Quem tem mais quilómetros, mais nada",
-                "en": "Only who has more mileage"
+                "pt-PT": "Os quilómetros e a idade, que é o que dita quanto vais gastar",
+                "en": "The mileage and the age, which decide how much you will spend"
               }
             }
           ],
@@ -9097,15 +9097,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Só na fatura da luz",
-                "en": "Only on the power bill"
+                "pt-PT": "Na fatura da luz, onde vêm juntas com outros serviços da casa",
+                "en": "On the power bill, where they come together with other home services"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Na declaração de IRS",
-                "en": "In the tax return"
+                "pt-PT": "Na declaração de IRS, porque são despesas gerais da família",
+                "en": "In the tax return, because they are general family expenses"
               }
             }
           ],
@@ -9126,15 +9126,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Manter, um dia vais voltar",
-                "en": "Keep it, you will go back one day"
+                "pt-PT": "Manter, porque pagar todos os meses te obriga a voltar",
+                "en": "Keep it, because paying every month forces you to go back"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Mudar para um plano mais caro com aulas",
-                "en": "Upgrade to a pricier plan with classes"
+                "pt-PT": "Mudar para um plano mais caro com aulas, para ganhares vontade",
+                "en": "Upgrade to a pricier plan with classes, to get motivated"
               }
             },
             {
@@ -9169,15 +9169,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Esperar que cheguem os emails",
-                "en": "Wait for the emails to arrive"
+                "pt-PT": "Procurar no email as mensagens de boas-vindas de cada serviço",
+                "en": "Search your email for each service's welcome message"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Perguntar ao banco",
-                "en": "Ask the bank"
+                "pt-PT": "Pedir ao banco uma lista de todos os serviços que assinaste",
+                "en": "Ask the bank for a list of every service you signed up for"
               }
             }
           ],
@@ -9198,22 +9198,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Manter as duas, nunca se sabe",
-                "en": "Keep both, you never know"
+                "pt-PT": "Manter as duas, porque cancelar e voltar a assinar sai sempre mais caro",
+                "en": "Keep both, because cancelling and signing up again always costs more"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cancelar a que não usaste e alternar quando quiseres ver outra coisa",
-                "en": "Cancel the unused one and switch when you want something else"
+                "pt-PT": "Cancelar a que não usaste, porque podes voltar quando quiseres ver outra coisa",
+                "en": "Cancel the unused one, because you can go back when you want something else"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Cancelar as duas",
-                "en": "Cancel both"
+                "pt-PT": "Cancelar as duas, porque o streaming nunca é uma despesa que valha a pena",
+                "en": "Cancel both, because streaming is never an expense worth having"
               }
             }
           ],
@@ -9276,15 +9276,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nada, era promoção",
-                "en": "Nothing, it was on offer"
+                "pt-PT": "Nada, porque em promoção cada iogurte ficou sempre mais barato",
+                "en": "Nothing, because on offer each yoghurt was always cheaper"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "O supermercado enganou-te",
-                "en": "The supermarket cheated you"
+                "pt-PT": "O supermercado enganou-te, porque o prazo devia ser mais longo",
+                "en": "The supermarket cheated you, because the date should have been longer"
               }
             },
             {
@@ -9462,15 +9462,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cerca de 500 €",
-                "en": "About 500 €"
+                "pt-PT": "Cerca de 500 €, porque o voo e a casa são o que custa",
+                "en": "About 500 €, because the flight and the stay are what costs"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cerca de 550 €",
-                "en": "About 550 €"
+                "pt-PT": "Cerca de 550 €, com uma margem pequena para imprevistos",
+                "en": "About 550 €, with a small margin for surprises"
               }
             },
             {
@@ -9534,8 +9534,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nenhum, já foste",
-                "en": "None, you already went"
+                "pt-PT": "Nenhum, porque 100 € por mês é uma prestação pequena",
+                "en": "None, because 100 € a month is a small payment"
               }
             },
             {
@@ -9548,8 +9548,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Não acumulas milhas",
-                "en": "You earn no air miles"
+                "pt-PT": "Perdes o seguro de viagem do cartão enquanto não pagares",
+                "en": "You lose the card's travel insurance until you pay it off"
               }
             }
           ],
@@ -9570,15 +9570,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Pagar tudo em euros na máquina",
-                "en": "Pay everything in euros at the machine"
+                "pt-PT": "Pagar em euros na máquina, para o preço já vir convertido",
+                "en": "Pay in euros at the machine, so the price comes converted"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Levar tudo em dinheiro vivo",
-                "en": "Take everything in cash"
+                "pt-PT": "Levar o dinheiro todo em notas trocadas no aeroporto",
+                "en": "Take all your money in notes exchanged at the airport"
               }
             },
             {
@@ -9655,15 +9655,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "É o procedimento normal",
-                "en": "That is the normal procedure"
+                "pt-PT": "É o procedimento normal, porque o banco tem de confirmar o PIN",
+                "en": "It is the normal procedure, because the bank has to confirm the PIN"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "É só para confirmar a tua identidade",
-                "en": "It is just to confirm your identity"
+                "pt-PT": "É só para confirmar a tua identidade antes de o dinheiro entrar",
+                "en": "It is just to confirm your identity before the money comes in"
               }
             }
           ],
@@ -9684,8 +9684,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Só perdes a conta nesse site",
-                "en": "Only that site's account is at risk"
+                "pt-PT": "Só perdes a conta desse site, que nem usas muito",
+                "en": "You only lose that site's account, which you barely use"
               }
             },
             {
@@ -9698,8 +9698,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nenhum, ninguém liga a sites pequenos",
-                "en": "None, nobody cares about small sites"
+                "pt-PT": "Nenhum, porque os piratas só querem saber de sites grandes",
+                "en": "None, because hackers only care about big sites"
               }
             }
           ],
@@ -9720,22 +9720,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O logotipo do banco",
-                "en": "The bank's logo"
+                "pt-PT": "O logotipo do banco, porque os bancos não o põem em emails",
+                "en": "The bank's logo, because banks do not put it in emails"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Estar escrito em português",
-                "en": "That it is in Portuguese"
+                "pt-PT": "O email vir em português, porque os bancos escrevem em inglês",
+                "en": "The email being in Portuguese, because banks write in English"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "A pressa e o pedido de código, que o banco nunca faz",
-                "en": "The urgency and the code request, which banks never make"
+                "pt-PT": "A pressa e o código pedido, porque os bancos nunca fazem isso",
+                "en": "The urgency and the code request, because banks never do that"
               }
             }
           ],
@@ -9870,15 +9870,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "22",
-                "en": "22"
+                "pt-PT": "Os 22 dias completos",
+                "en": "All 22 days"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum",
-                "en": "None"
+                "pt-PT": "Nenhum até janeiro",
+                "en": "None until January"
               }
             },
             {
@@ -9913,15 +9913,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Perdes os subsídios",
-                "en": "You lose the bonuses"
+                "pt-PT": "Perdes os subsídios, porque passam a fazer parte do ordenado base",
+                "en": "You lose the bonuses, because they become part of your base pay"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Pagas o dobro do imposto",
-                "en": "You pay double the tax"
+                "pt-PT": "Ganhas mais por ano, porque recebes os subsídios mais cedo",
+                "en": "You earn more per year, because you get the bonuses earlier"
               }
             }
           ],
@@ -9942,22 +9942,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Só o valor, 50 € fazem diferença",
-                "en": "Just the pay, 50 € matters"
+                "pt-PT": "Só o valor, porque são mais 600 € ao fim do ano",
+                "en": "Just the pay, because it adds up to 600 € more a year"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "A estabilidade: o segundo pode acabar daqui a 3 meses",
-                "en": "Stability: the second may end in 3 months"
+                "pt-PT": "A estabilidade, porque o segundo pode acabar daqui a 3 meses",
+                "en": "Stability, because the second one may end in 3 months"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Nada, são iguais",
-                "en": "Nothing, they are the same"
+                "pt-PT": "Nada, porque os direitos são iguais nos dois casos",
+                "en": "Nothing, because your rights are the same in both cases"
               }
             }
           ],
@@ -9991,15 +9991,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Poupar mais este ano",
-                "en": "Save more this year"
+                "pt-PT": "Poupar mais este ano do que no ano passado",
+                "en": "Save more this year than I did last year"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Ter dinheiro para uma viagem um dia",
-                "en": "Have money for a trip someday"
+                "pt-PT": "Ter dinheiro para uma grande viagem um dia",
+                "en": "Have money for a big trip someday"
               }
             }
           ],
@@ -10128,22 +10128,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Funciona sem problemas",
-                "en": "It works fine"
+                "pt-PT": "Funciona bem, porque ainda sobram 5 € todos os meses",
+                "en": "It works well, because 5 € are still left every month"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Acabas mais cedo",
-                "en": "You finish early"
+                "pt-PT": "Acabas mais cedo, porque poupas quase tudo o que tens",
+                "en": "You finish early, because you save almost all you have"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Um mês mais apertado e o plano falha",
-                "en": "One tight month and the plan breaks"
+                "pt-PT": "O plano falha, porque basta um mês mais apertado",
+                "en": "The plan breaks, because one tight month is enough"
               }
             }
           ],
@@ -10206,8 +10206,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Poupa demasiado",
-                "en": "He saves too much"
+                "pt-PT": "Poupar demasiado e deixar de ter dinheiro para as contas do dia a dia",
+                "en": "Saving too much and running out of money for everyday bills"
               }
             },
             {
@@ -10220,8 +10220,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Paga mais impostos",
-                "en": "He pays more tax"
+                "pt-PT": "Pagar mais impostos, porque os valores mudam de mês para mês",
+                "en": "Paying more tax, because the amounts change from month to month"
               }
             }
           ],
@@ -10242,15 +10242,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Gastar tudo, mereces",
-                "en": "Spend it all, you earned it"
+                "pt-PT": "Gastar os 80 € por mês, porque um aumento serve para viveres melhor",
+                "en": "Spend the 80 € a month, because a raise is there for you to live better"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pôr tudo na poupança e não mudar nada",
-                "en": "Save all of it and change nothing"
+                "pt-PT": "Pôr os 80 € na poupança e não mudar mais nada no teu mês",
+                "en": "Put all 80 € in savings and change nothing else in your month"
               }
             },
             {
@@ -10285,15 +10285,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque o banco paga mais juros",
-                "en": "Because the bank pays more interest"
+                "pt-PT": "Porque o banco paga mais juros a quem automatiza",
+                "en": "Because the bank pays more interest if you automate"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque não dá para cancelar",
-                "en": "Because it cannot be cancelled"
+                "pt-PT": "Porque depois de criada já não se pode cancelar",
+                "en": "Because once it is set up it cannot be cancelled"
               }
             }
           ],
@@ -10314,22 +10314,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Cresce sozinha",
-                "en": "It grows by itself"
+                "pt-PT": "Cresce, porque o teu ordenado também cresceu",
+                "en": "It grows, because your pay grew too"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Fica igual, apesar de ganhares mais",
-                "en": "It stays the same, even though you earn more"
+                "pt-PT": "Fica igual, porque os gastos subiram o mesmo que o ordenado",
+                "en": "It stays the same, because spending rose as much as your pay"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Desce",
-                "en": "It drops"
+                "pt-PT": "Desce 100 €, porque gastas mais do que antes",
+                "en": "It drops by 100 €, because you spend more than before"
               }
             }
           ],
@@ -10356,15 +10356,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Poupar 200 € para compensar",
-                "en": "Save 200 € to make up for it"
+                "pt-PT": "Poupar 200 € para compensar o mês que falhaste",
+                "en": "Save 200 € to make up for the month you missed"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Desistir do objetivo",
-                "en": "Give up the goal"
+                "pt-PT": "Baixar o objetivo, porque o plano já não funciona",
+                "en": "Lower the goal, because the plan no longer works"
               }
             },
             {
@@ -10392,22 +10392,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Vais 150 € atrás e precisas de ajustar",
-                "en": "You are 150 € behind and need to adjust"
+                "pt-PT": "Vais 150 € atrás, porque já devias ter 600 €",
+                "en": "You are 150 € behind, because you should have 600 € by now"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Vais no bom caminho",
-                "en": "You are on track"
+                "pt-PT": "Vais no bom caminho, porque já tens quase metade",
+                "en": "You are on track, because you have almost half"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vais à frente",
-                "en": "You are ahead"
+                "pt-PT": "Vais à frente, porque ainda faltam 6 meses",
+                "en": "You are ahead, because there are still 6 months left"
               }
             }
           ],
@@ -10464,15 +10464,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque o banco paga mais",
-                "en": "Because the bank pays more"
+                "pt-PT": "Porque o banco paga mais juros a quem acompanha a conta de perto",
+                "en": "Because the bank pays more interest to people who watch their account"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Para mudar de objetivo todos os meses",
-                "en": "To change goals every month"
+                "pt-PT": "Porque assim podes trocar de objetivo sempre que vires outro melhor",
+                "en": "Because you can swap goals whenever you see a better one"
               }
             },
             {
@@ -10507,15 +10507,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Devo desistir de poupar?",
-                "en": "Should I give up saving?"
+                "pt-PT": "Será que não tenho jeito e devo desistir de poupar?",
+                "en": "Am I just bad at this and should I give up saving?"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Como compenso tudo no próximo mês?",
-                "en": "How do I make it all up next month?"
+                "pt-PT": "Como é que compenso os dois meses já no próximo?",
+                "en": "How do I make up for both months in the next one?"
               }
             }
           ],
@@ -10542,8 +10542,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Passas a pagar a taxa mais alta sobre tudo e ganhas menos",
-                "en": "You pay the higher rate on everything and take home less"
+                "pt-PT": "Pagas a taxa mais alta sobre o ordenado todo, por isso acabas por ganhar menos do que antes",
+                "en": "You pay the higher rate on your whole pay, so you end up taking home less than before"
               }
             },
             {
@@ -10556,8 +10556,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Deixas de pagar IRS",
-                "en": "You stop paying income tax"
+                "pt-PT": "Pagas o mesmo IRS, porque o escalão só muda quando trocas de emprego",
+                "en": "You pay the same tax, because the bracket only changes when you switch jobs"
               }
             }
           ],
@@ -10585,15 +10585,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Todos os meses com o ordenado",
-                "en": "Every month with your pay"
+                "pt-PT": "Todos os meses, quando recebes o ordenado",
+                "en": "Every month, when you get your pay"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Só quando mudas de emprego",
-                "en": "Only when you change jobs"
+                "pt-PT": "Só no ano em que mudas de emprego ou de casa",
+                "en": "Only in a year when you change jobs or home"
               }
             }
           ],
@@ -10614,15 +10614,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nada, nem precisas de olhar",
-                "en": "Nothing, you do not even need to look"
+                "pt-PT": "Nada, porque as Finanças já confirmaram os dados por ti",
+                "en": "Nothing, because the tax office has already checked the data for you"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Preencher tudo à mão na mesma",
-                "en": "Fill everything in by hand anyway"
+                "pt-PT": "Preencher a declaração toda à mão, como toda a gente",
+                "en": "Fill in the whole return by hand, like everyone else"
               }
             },
             {
@@ -10650,8 +10650,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Esse dinheiro não conta para o IRS",
-                "en": "That money does not count for income tax"
+                "pt-PT": "Não conta, porque não vem do teu patrão",
+                "en": "It does not count, because it is not from your employer"
               }
             },
             {
@@ -10664,8 +10664,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Só conta se for mais de 10 000 €",
-                "en": "It only counts above 10 000 €"
+                "pt-PT": "Só entra na declaração se passar de 10 000 €",
+                "en": "It only goes in the return if it is over 10 000 €"
               }
             }
           ],
@@ -10693,15 +10693,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque o patrão fica com uma parte",
-                "en": "Because the employer keeps some"
+                "pt-PT": "Porque o patrão fica com uma parte e só entrega o resto às Finanças no fim do ano",
+                "en": "Because the employer keeps a part and only hands the rest to the tax office at year end"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque é sempre o dobro",
-                "en": "Because it is always double"
+                "pt-PT": "Porque se retém sempre o dobro, para o Estado ter a certeza de que pagas",
+                "en": "Because double is always withheld, so the state is sure that you pay"
               }
             }
           ],
@@ -10728,15 +10728,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nada, conta sozinha",
-                "en": "Nothing, it counts by itself"
+                "pt-PT": "Nada, porque com NIF conta sozinha",
+                "en": "Nothing, because with your NIF it counts by itself"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Apagá-la",
-                "en": "Delete it"
+                "pt-PT": "Apagá-la, porque deve ser um erro",
+                "en": "Delete it, because it must be a mistake"
               }
             },
             {
@@ -10764,8 +10764,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Não, só valem faturas grandes",
-                "en": "No, only big receipts count"
+                "pt-PT": "Não, porque só contam as faturas acima de 10 €",
+                "en": "No, because only receipts above 10 € count"
               }
             },
             {
@@ -10778,8 +10778,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Só se pagares com cartão",
-                "en": "Only if you pay by card"
+                "pt-PT": "Só se pagares com cartão, para ficar o registo",
+                "en": "Only if you pay by card, so there is a record"
               }
             }
           ],
@@ -10807,15 +10807,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Uma multa de estacionamento",
-                "en": "A parking fine"
+                "pt-PT": "Uma multa de estacionamento paga dentro do prazo",
+                "en": "A parking fine paid within the deadline"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Uma aposta no Euromilhões",
-                "en": "A lottery ticket"
+                "pt-PT": "Uma aposta no Euromilhões com o talão guardado",
+                "en": "A lottery ticket, if you keep the slip"
               }
             }
           ],
@@ -10872,15 +10872,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Conta na mesma",
-                "en": "It counts anyway"
+                "pt-PT": "Conta na mesma, porque a saúde entra sempre nas deduções",
+                "en": "It counts anyway, because health is always deductible"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Conta a dobrar",
-                "en": "It counts double"
+                "pt-PT": "Conta para quem fez a consulta, que depois te passa o valor",
+                "en": "It counts for the doctor, who then passes the amount on to you"
               }
             },
             {
@@ -10957,15 +10957,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Um prémio por pagar a tempo",
-                "en": "A reward for paying on time"
+                "pt-PT": "Um prémio por ter entregado a declaração a tempo",
+                "en": "A reward for filing her return on time"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Dinheiro emprestado do Estado",
-                "en": "A loan from the state"
+                "pt-PT": "Um empréstimo do Estado que se paga no ano seguinte",
+                "en": "A loan from the state to be paid back the next year"
               }
             }
           ],
@@ -11058,15 +11058,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que pagas menos imposto do que os outros",
-                "en": "That you pay less tax than others"
+                "pt-PT": "Que pagas menos imposto do que quem ganha o mesmo que tu",
+                "en": "That you pay less tax than people who earn the same as you"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que o Estado te deve dinheiro por erro",
-                "en": "That the state owes you by mistake"
+                "pt-PT": "Que o Estado se engana sempre nas contas da tua declaração",
+                "en": "That the state always gets the sums on your return wrong"
               }
             },
             {
@@ -11136,22 +11136,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "A empresa tem mais risco de não pagar, por isso paga mais",
-                "en": "The company is more likely not to pay, so it pays more"
+                "pt-PT": "A empresa paga mais, porque tem mais risco de não devolver o dinheiro",
+                "en": "The company pays more, because it is more likely not to pay you back"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "A empresa é mais generosa",
-                "en": "The company is more generous"
+                "pt-PT": "A empresa é mais generosa, porque precisa de atrair clientes",
+                "en": "The company is more generous, because it needs to attract customers"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O Estado engana os investidores",
-                "en": "The state cheats investors"
+                "pt-PT": "O Estado paga pouco porque fica com uma parte dos juros",
+                "en": "The state pays little because it keeps part of the interest"
               }
             }
           ],
@@ -11208,15 +11208,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Recebes tudo de volta, é garantido",
-                "en": "You get it all back, it is guaranteed"
+                "pt-PT": "Recebes tudo de volta, porque uma obrigação é garantida",
+                "en": "You get it all back, because a bond is guaranteed"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "O banco paga-te",
-                "en": "The bank pays you"
+                "pt-PT": "O banco onde a compraste paga-te o que a empresa devia",
+                "en": "The bank where you bought it pays what the company owed"
               }
             },
             {
@@ -11286,15 +11286,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Desce",
-                "en": "It falls"
+                "pt-PT": "Desce, porque segue sempre as taxas",
+                "en": "It falls, because it always follows rates"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Fica igual",
-                "en": "It stays the same"
+                "pt-PT": "Fica igual, porque o cupão está fixo",
+                "en": "It stays the same, because the coupon is fixed"
               }
             },
             {
@@ -11365,15 +11365,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "8% menos",
-                "en": "8% less"
+                "pt-PT": "8% menos, porque o preço já caiu",
+                "en": "8% less, because the price already fell"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Depende do preço nesse dia",
-                "en": "It depends on the price that day"
+                "pt-PT": "O preço de mercado do último dia",
+                "en": "The market price on the last day"
               }
             }
           ],
@@ -11508,15 +11508,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "100% ações",
-                "en": "100% shares"
+                "pt-PT": "100% em ações, porque ainda faltam 5 anos",
+                "en": "100% in shares, because there are still 5 years to go"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Cripto e ações",
-                "en": "Crypto and shares"
+                "pt-PT": "Metade em cripto e metade em ações",
+                "en": "Half in crypto and half in shares"
               }
             },
             {
@@ -11551,15 +11551,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque é garantido pelo Estado",
-                "en": "Because the state guarantees it"
+                "pt-PT": "Porque o Estado garante todos os fundos de obrigações",
+                "en": "Because the state guarantees every bond fund"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque não muda de preço",
-                "en": "Because its price never moves"
+                "pt-PT": "Porque o preço de um ETF de obrigações nunca muda",
+                "en": "Because the price of a bond ETF never moves"
               }
             }
           ],
@@ -11580,8 +11580,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nenhum",
-                "en": "None"
+                "pt-PT": "Nenhum, porque 50/50 é a divisão mais segura",
+                "en": "None, because 50/50 is the safest split"
               }
             },
             {
@@ -11594,8 +11594,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Perdas garantidas",
-                "en": "Guaranteed losses"
+                "pt-PT": "Perdas garantidas sempre que as ações caírem",
+                "en": "Guaranteed losses whenever shares fall"
               }
             }
           ],
@@ -11623,15 +11623,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Obrigações de empresas em dificuldades",
-                "en": "Bonds of struggling companies"
+                "pt-PT": "Obrigações de empresas em dificuldades, que pagam mais juros",
+                "en": "Bonds of struggling companies, which pay more interest"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Qualquer uma, são todas iguais",
-                "en": "Any, they are all the same"
+                "pt-PT": "Qualquer uma, porque todas as obrigações reagem da mesma forma",
+                "en": "Any of them, because all bonds react the same way"
               }
             }
           ],
@@ -11658,15 +11658,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que a pensão chega",
-                "en": "The pension is enough"
+                "pt-PT": "Que a pensão chega, porque na reforma se gasta metade",
+                "en": "The pension is enough, because you spend half as much in retirement"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que vais ganhar mais na reforma",
-                "en": "You will earn more in retirement"
+                "pt-PT": "Que o Estado vai completar a pensão até ao valor do ordenado",
+                "en": "The state will top up the pension to match your pay"
               }
             },
             {
@@ -11694,22 +11694,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "A Leonor, apesar de ter posto muito menos",
-                "en": "Leonor, even though she put in far less"
+                "pt-PT": "A Leonor, porque o dinheiro dela teve mais tempo",
+                "en": "Leonor, because her money had more time"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "O Tomás, pôs quase o dobro",
-                "en": "Tomás, he put in almost double"
+                "pt-PT": "O Tomás, porque pôs quase o dobro do dinheiro",
+                "en": "Tomás, because he put in almost double the money"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Ficam exatamente iguais",
-                "en": "They end up exactly equal"
+                "pt-PT": "Ficam iguais, porque a taxa é a mesma para os dois",
+                "en": "They end up equal, because the rate is the same for both"
               }
             }
           ],
@@ -11730,8 +11730,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Não, é pouco demais",
-                "en": "No, it is too little"
+                "pt-PT": "Não, porque com 30 € nunca se chega a lado nenhum",
+                "en": "No, because 30 € will never get you anywhere"
               }
             },
             {
@@ -11744,8 +11744,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Só a partir dos 40",
-                "en": "Only from 40"
+                "pt-PT": "Só a partir dos 40, quando já ganhares mais",
+                "en": "Only from 40, when you earn more"
               }
             }
           ],
@@ -11809,15 +11809,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Tem toda a razão",
-                "en": "They are completely right"
+                "pt-PT": "Tem razão, porque os descontos que faz todos os meses garantem uma pensão igual ao último ordenado",
+                "en": "They are right, because what they pay in every month guarantees a pension equal to their last pay"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "O Estado não paga pensões",
-                "en": "The state pays no pensions"
+                "pt-PT": "Está enganado, porque o Estado vai deixar de pagar pensões a quem começou a trabalhar há pouco tempo",
+                "en": "They are wrong, because the state will stop paying pensions to people who started work recently"
               }
             }
           ],
@@ -11887,15 +11887,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Nenhum, é dinheiro teu",
-                "en": "None, it is your money"
+                "pt-PT": "Nenhum, porque o dinheiro é teu e podes usá-lo",
+                "en": "None, because the money is yours to use"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Perderes os 3000 € todos",
-                "en": "Losing all 3000 €"
+                "pt-PT": "Perderes os 3000 € todos em multas",
+                "en": "Losing all 3000 € in fines"
               }
             }
           ],
@@ -11916,15 +11916,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O mais cauteloso, sempre",
-                "en": "The most cautious, always"
+                "pt-PT": "O mais cauteloso, porque na reforma não se pode arriscar nada",
+                "en": "The most cautious, because you cannot risk anything for retirement"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Tanto faz",
-                "en": "It does not matter"
+                "pt-PT": "Qualquer um, porque a lei obriga todos a render o mesmo",
+                "en": "Any of them, because the law makes them all earn the same"
               }
             },
             {
@@ -11952,8 +11952,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Isso não pode acontecer num PPR",
-                "en": "That cannot happen in a PPR"
+                "pt-PT": "É um erro, porque um PPR nunca pode perder valor",
+                "en": "It is a mistake, because a PPR can never lose value"
               }
             },
             {
@@ -11966,8 +11966,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "O banco devolve a diferença",
-                "en": "The bank refunds the difference"
+                "pt-PT": "O banco devolve-te a diferença no fim do ano",
+                "en": "The bank refunds the difference at the end of the year"
               }
             }
           ],
@@ -12102,22 +12102,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "A comida",
-                "en": "Food"
+                "pt-PT": "A comida, porque passas a comer menos",
+                "en": "Food, because you start to eat less"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "A luz",
-                "en": "Electricity"
+                "pt-PT": "A luz, porque há descontos para reformados",
+                "en": "Electricity, because retired people get discounts"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "As deslocações diárias para o trabalho",
-                "en": "Daily commuting to work"
+                "pt-PT": "As deslocações, porque deixas de ir para o trabalho",
+                "en": "Commuting, because you no longer go to work"
               }
             }
           ],
@@ -12174,8 +12174,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Fica igual",
-                "en": "It stays the same"
+                "pt-PT": "Fica igual, porque a regra dos 4% não muda",
+                "en": "It stays the same, because the 4% rule does not change"
               }
             },
             {
@@ -12188,8 +12188,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Sobe",
-                "en": "It rises"
+                "pt-PT": "Sobe, porque vais gastar mais na reforma",
+                "en": "It rises, because you will spend more in retirement"
               }
             }
           ],
@@ -12223,15 +12223,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Vende a que caiu",
-                "en": "Sell the loser"
+                "pt-PT": "Vende a que caiu, porque é a que mais provavelmente vai continuar a descer",
+                "en": "Sell the loser, because it is the one most likely to keep falling"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vende metade de cada uma",
-                "en": "Sell half of each"
+                "pt-PT": "Vende metade de cada uma, para manter a carteira equilibrada",
+                "en": "Sell half of each, to keep the portfolio balanced"
               }
             }
           ],
@@ -12252,8 +12252,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Quando volta aos 50 €?",
-                "en": "When will it get back to 50 €?"
+                "pt-PT": "Quanto tempo falta até voltar aos 50 € que paguei?",
+                "en": "How long until it gets back to the 50 € I paid?"
               }
             },
             {
@@ -12266,8 +12266,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Quanto perdi?",
-                "en": "How much have I lost?"
+                "pt-PT": "Quanto perdi e como é que recupero esse dinheiro?",
+                "en": "How much have I lost and how do I win it back?"
               }
             }
           ],
@@ -12288,15 +12288,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque perde dinheiro em média",
-                "en": "Because it loses money on average"
+                "pt-PT": "Porque quem aceita a aposta acaba sempre por perder dinheiro em média",
+                "en": "Because anyone who takes the bet always loses money on average"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque é ilegal",
-                "en": "Because it is illegal"
+                "pt-PT": "Porque 50% é uma probabilidade baixa demais para valer a pena",
+                "en": "Because 50% is too low a chance to be worth it"
               }
             },
             {
@@ -12331,15 +12331,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque a análise mostra que vai subir",
-                "en": "Because the analysis says it will rise"
+                "pt-PT": "Porque uma ação que caiu 40% tem de voltar a subir",
+                "en": "Because a share that fell 40% has to rise again"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Porque a corretora não deixa vender",
-                "en": "Because the broker will not let you sell"
+                "pt-PT": "Porque vender com perda obriga a pagar mais imposto",
+                "en": "Because selling at a loss means paying more tax"
               }
             }
           ],
@@ -12360,8 +12360,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Ficar com elas porque foram herdadas",
-                "en": "Keep them because they were inherited"
+                "pt-PT": "O que faria a pessoa que te deixou estas ações?",
+                "en": "What would the person who left you these shares do?"
               }
             },
             {
@@ -12374,8 +12374,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vender só se caírem",
-                "en": "Sell only if they fall"
+                "pt-PT": "Estas ações já caíram desde o dia em que as herdaste?",
+                "en": "Have these shares fallen since the day you inherited them?"
               }
             }
           ],
@@ -12402,15 +12402,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nenhum, provaste que sabes",
-                "en": "None, you have proven your skill"
+                "pt-PT": "Nenhum, porque quatro vitórias seguidas já provam que sabes",
+                "en": "None, because four wins in a row prove that you are skilled"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Pagares mais comissões",
-                "en": "Paying more fees"
+                "pt-PT": "Pagares comissões mais altas e ficares com um lucro menor",
+                "en": "Paying higher fees and ending up with a smaller profit"
               }
             },
             {
@@ -12445,15 +12445,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que são muito bons",
-                "en": "That they are very good"
+                "pt-PT": "Que a maioria é mesmo boa a escolher ações",
+                "en": "That most of them really are good at picking shares"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Que a média está errada",
-                "en": "That the average is wrong"
+                "pt-PT": "Que os outros 20% não percebem de bolsa",
+                "en": "That the other 20% do not understand the market"
               }
             }
           ],
@@ -12474,8 +12474,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Só o preço",
-                "en": "Only the price"
+                "pt-PT": "O preço, a hora e o número de unidades compradas",
+                "en": "The price, the time and the number of units you bought"
               }
             },
             {
@@ -12488,8 +12488,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "A opinião de um amigo",
-                "en": "A friend's opinion"
+                "pt-PT": "O que os teus amigos e as notícias dizem da empresa",
+                "en": "What your friends and the news say about the company"
               }
             }
           ],
@@ -12510,15 +12510,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que tens jeito",
-                "en": "That you are good at this"
+                "pt-PT": "Que tens jeito, porque o resultado é o que conta",
+                "en": "That you are good at this, because the result is what counts"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Que deves repetir a mesma estratégia",
-                "en": "That you should repeat the strategy"
+                "pt-PT": "Que deves repetir a estratégia, porque já deu lucro uma vez",
+                "en": "That you should repeat the strategy, because it made a profit once"
               }
             },
             {
@@ -12553,15 +12553,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Apostar mais para compensar",
-                "en": "Bet more to make up for it"
+                "pt-PT": "Apostar mais nas próximas, para compensar as que falharam",
+                "en": "Bet more on the next ones, to make up for those that failed"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Deixar de escrever o diário",
-                "en": "Stop keeping the journal"
+                "pt-PT": "Deixar o diário, porque só te está a tirar confiança",
+                "en": "Drop the journal, because it is only hurting your confidence"
               }
             }
           ],
@@ -12588,15 +12588,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O nome da moeda",
-                "en": "The coin's name"
+                "pt-PT": "O nome da moeda e a data em que a compraram",
+                "en": "The name of the coin and the date they bought it"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Quanto pagaram de imposto",
-                "en": "How much tax they paid"
+                "pt-PT": "Quanto pagaram de imposto sobre os lucros",
+                "en": "How much tax they paid on their profits"
               }
             },
             {
@@ -12660,8 +12660,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Pões metade da carteira na moda",
-                "en": "Put half the portfolio on the trend"
+                "pt-PT": "Pões metade da carteira na moda, para não ficares de fora",
+                "en": "Put half the portfolio on the trend, so you do not miss out"
               }
             },
             {
@@ -12674,8 +12674,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vendes o ETF para entrar",
-                "en": "Sell the ETF to get in"
+                "pt-PT": "Vendes o ETF, entras na ação e voltas quando ela parar",
+                "en": "Sell the ETF, get into the share and come back when it stops"
               }
             }
           ],
@@ -12696,15 +12696,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Porque é sempre seguro",
-                "en": "Because it is always safe"
+                "pt-PT": "Porque muita gente a comprar garante que o preço não desce",
+                "en": "Because many people buying guarantees the price will not fall"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Porque o regulador aprova",
-                "en": "Because the regulator approves it"
+                "pt-PT": "Porque o regulador só deixa vender o que é seguro para todos",
+                "en": "Because the regulator only allows what is safe for everyone to be sold"
               }
             },
             {
@@ -12810,22 +12810,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Não, os dividendos são garantidos",
-                "en": "No, dividends are guaranteed"
+                "pt-PT": "Não, porque uma empresa que paga há 10 anos é obrigada a continuar",
+                "en": "No, because a company that has paid for 10 years must keep paying"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Só se falir",
-                "en": "Only if it goes bust"
+                "pt-PT": "Só se for à falência, porque o dividendo faz parte do contrato",
+                "en": "Only if it goes bust, because the dividend is part of the contract"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Sim, os dividendos dependem dos lucros e das decisões da empresa",
-                "en": "Yes, dividends depend on profits and company decisions"
+                "pt-PT": "Sim, porque os dividendos dependem dos lucros e do que a empresa decidir",
+                "en": "Yes, because dividends depend on profits and on what the company decides"
               }
             }
           ],
@@ -12853,15 +12853,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Empresas grandes nunca falham",
-                "en": "Big companies never fail"
+                "pt-PT": "As empresas grandes acabam por ser salvas pelo Estado",
+                "en": "Big companies always end up being saved by the state"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "É o investimento mais seguro",
-                "en": "It is the safest investment"
+                "pt-PT": "Uma só empresa que conheces é mais segura do que muitas",
+                "en": "One company you know is safer than many you do not"
               }
             }
           ],
@@ -12889,15 +12889,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "10 000 € em cada",
-                "en": "10 000 € in each"
+                "pt-PT": "10 000 € num ETF global e 10 000 € em ações escolhidas",
+                "en": "10 000 € in a global ETF and 10 000 € in picked shares"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Tudo em três ações",
-                "en": "All in three shares"
+                "pt-PT": "20 000 € em três ações de empresas que conheces bem",
+                "en": "20 000 € in three shares of companies you know well"
               }
             }
           ],
@@ -12918,22 +12918,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Perdes tudo",
-                "en": "You lose everything"
+                "pt-PT": "Perdes tudo, porque as outras ações caem com ela",
+                "en": "You lose everything, because the other shares fall with it"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Uma parte dos 10%, por isso o dano é limitado",
-                "en": "Part of the 10%, so the damage is limited"
+                "pt-PT": "Até 10% do total, porque o resto está no ETF",
+                "en": "Up to 10% of the total, because the rest is in the ETF"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Metade da carteira",
-                "en": "Half the portfolio"
+                "pt-PT": "Metade da carteira, porque uma ação pesa mais do que o ETF",
+                "en": "Half the portfolio, because a share weighs more than the ETF"
               }
             }
           ],
@@ -12996,15 +12996,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "O preço quase não mexe",
-                "en": "The price barely moves"
+                "pt-PT": "O preço quase não mexe, porque os resultados falharam por pouco",
+                "en": "The price barely moves, because results only missed by a little"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "O preço sobe",
-                "en": "The price rises"
+                "pt-PT": "O preço sobe, porque um P/E de 80 mostra uma empresa muito forte",
+                "en": "The price rises, because a P/E of 80 shows a very strong company"
               }
             },
             {
@@ -13068,8 +13068,8 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Que é uma aposta segura",
-                "en": "It is a safe bet"
+                "pt-PT": "Que é segura, porque as vendas não param de subir",
+                "en": "It is safe, because sales keep going up"
               }
             },
             {
@@ -13082,8 +13082,8 @@
             {
               "id": "c",
               "text": {
-                "pt-PT": "Que vai pagar dividendos em breve",
-                "en": "It will pay dividends soon"
+                "pt-PT": "Que vai pagar dividendos assim que crescer mais um pouco",
+                "en": "It will pay dividends as soon as it grows a bit more"
               }
             }
           ],
@@ -13146,15 +13146,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Nenhum, a notícia é boa",
-                "en": "None, the news is good"
+                "pt-PT": "Nenhum, porque resultados ótimos fazem subir o preço o dia todo",
+                "en": "None, because great results push the price up all day"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Só podes comprar no dia seguinte",
-                "en": "You can only buy the next day"
+                "pt-PT": "Só podes comprar no dia seguinte ao anúncio dos resultados",
+                "en": "You can only buy the day after results are announced"
               }
             },
             {
@@ -13189,15 +13189,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Quanto devo comprar?",
-                "en": "How much should I buy?"
+                "pt-PT": "Quanto devo comprar antes que suba?",
+                "en": "How much should I buy before it goes up?"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "A que horas abre a bolsa?",
-                "en": "What time does the market open?"
+                "pt-PT": "A que horas abre a bolsa amanhã de manhã?",
+                "en": "What time does the market open tomorrow morning?"
               }
             }
           ],
@@ -13218,22 +13218,22 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Vender já, antes que caia mais",
-                "en": "Sell now before it falls further"
+                "pt-PT": "Vender já, porque quem sai primeiro é quem perde menos",
+                "en": "Sell right away, because whoever leaves first loses least"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Esperar um dia, voltar ao plano e só depois decidir",
-                "en": "Wait a day, go back to your plan and only then decide"
+                "pt-PT": "Esperar um dia e voltar ao plano, porque com medo decides pior",
+                "en": "Wait a day and go back to your plan, because fear makes you decide worse"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Comprar o dobro",
-                "en": "Buy twice as much"
+                "pt-PT": "Comprar o dobro, porque depois de um susto o preço sobe sempre",
+                "en": "Buy twice as much, because after a scare the price always rises"
               }
             }
           ],
@@ -13254,15 +13254,15 @@
             {
               "id": "a",
               "text": {
-                "pt-PT": "Um investimento normal",
-                "en": "A normal investment"
+                "pt-PT": "Um investimento normal, só que mais volátil do que é costume",
+                "en": "A normal investment, just more volatile than usual"
               }
             },
             {
               "id": "b",
               "text": {
-                "pt-PT": "Uma correção de mercado",
-                "en": "A market correction"
+                "pt-PT": "Uma correção de mercado depois de uma subida muito rápida",
+                "en": "A market correction after a very fast rise"
               }
             },
             {
@@ -13297,15 +13297,15 @@
             {
               "id": "b",
               "text": {
-                "pt-PT": "Ainda não sabem de nada",
-                "en": "They do not know yet"
+                "pt-PT": "Vão cair amanhã, assim que as pessoas lerem os jornais",
+                "en": "They will fall tomorrow, once people read the papers"
               }
             },
             {
               "id": "c",
               "text": {
-                "pt-PT": "Vão cair garantidamente amanhã",
-                "en": "They will surely fall tomorrow"
+                "pt-PT": "Vão subir, porque as más notícias já passaram",
+                "en": "They will rise, because the bad news is over"
               }
             }
           ],
@@ -15347,5 +15347,669 @@
       }
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "$schema": "./node_modules/json-server/schema.json",
+  "stories": [
+    {
+      "id": "month-1000",
+      "title": {
+        "pt-PT": "Um mês na tua pele",
+        "en": "A month in your shoes"
+      },
+      "intro": {
+        "pt-PT": "Primeiro emprego, primeiro quarto alugado e 1000 € na conta. Até ao próximo salário és tu que decides. Cada escolha mexe no dinheiro e na tua cabeça, e algumas voltam mais tarde.",
+        "en": "First job, first rented room and 1000 € in the account. Until the next payday, you decide. Every choice moves your money and your peace of mind, and some come back later."
+      },
+      "startMoney": 1000,
+      "startCalm": 5,
+      "scenes": [
+        {
+          "id": "payday",
+          "day": 1,
+          "title": {
+            "pt-PT": "Caiu o salário",
+            "en": "Payday"
+          },
+          "text": {
+            "pt-PT": "São 380 € de renda, 45 € de contas e 40 € do passe. O senhorio aceita até dia 8. Tens 1000 € no ecrã e parece imenso dinheiro.",
+            "en": "Rent is 380 €, bills are 45 € and the travel pass is 40 €. The landlord accepts it until day 8. You have 1000 € on the screen and it looks like a lot."
+          },
+          "choices": [
+            {
+              "id": "payAll",
+              "label": {
+                "pt-PT": "Pago já tudo o que é fixo",
+                "en": "Pay everything fixed right away"
+              },
+              "outcome": {
+                "pt-PT": "Ficas com 535 €. Agora o número no ecrã é o que tens mesmo para viver.",
+                "en": "You have 535 € left. Now the number on the screen is what you really have to live on."
+              },
+              "money": -465,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "payAndDinner",
+              "label": {
+                "pt-PT": "Pago tudo e vou jantar fora para festejar",
+                "en": "Pay it all and go out to dinner to celebrate"
+              },
+              "outcome": {
+                "pt-PT": "Foi um bom jantar. Mais 35 €, no primeiro dia de trinta.",
+                "en": "It was a good dinner. Another 35 €, on day one of thirty."
+              },
+              "money": -500,
+              "savings": 0,
+              "calm": 2
+            },
+            {
+              "id": "rentLater",
+              "label": {
+                "pt-PT": "Pago as contas e o passe, a renda fica para depois",
+                "en": "Pay the bills and the pass, the rent can wait"
+              },
+              "outcome": {
+                "pt-PT": "A conta parece cheia. Mas 380 € daquilo já não são teus.",
+                "en": "The account looks full. But 380 € of it is no longer yours."
+              },
+              "money": -85,
+              "savings": 0,
+              "calm": 0,
+              "flag": "rentLater"
+            }
+          ]
+        },
+        {
+          "id": "savings",
+          "day": 2,
+          "title": {
+            "pt-PT": "Antes de gastar",
+            "en": "Before you spend"
+          },
+          "text": {
+            "pt-PT": "O banco pergunta se queres pôr dinheiro de lado todos os meses, de forma automática, logo a seguir ao salário.",
+            "en": "The bank asks if you want to put money aside every month, automatically, right after payday."
+          },
+          "choices": [
+            {
+              "id": "save100",
+              "label": {
+                "pt-PT": "Ponho 100 € de lado",
+                "en": "Put 100 € aside"
+              },
+              "outcome": {
+                "pt-PT": "Dói um bocadinho hoje. Amanhã já nem te lembras.",
+                "en": "It stings a little today. Tomorrow you won't even remember."
+              },
+              "money": -100,
+              "savings": 100,
+              "calm": 1
+            },
+            {
+              "id": "save30",
+              "label": {
+                "pt-PT": "Ponho 30 €, para começar",
+                "en": "Put 30 € aside, to start"
+              },
+              "outcome": {
+                "pt-PT": "É pouco, mas é um hábito. E os hábitos é que crescem.",
+                "en": "It is not much, but it is a habit. And habits are what grow."
+              },
+              "money": -30,
+              "savings": 30,
+              "calm": 1
+            },
+            {
+              "id": "saveLater",
+              "label": {
+                "pt-PT": "Poupo o que sobrar no fim do mês",
+                "en": "Save whatever is left at the end"
+              },
+              "outcome": {
+                "pt-PT": "Parece justo. O problema é que raramente sobra.",
+                "en": "Sounds fair. The trouble is that there is rarely anything left."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": 0
+            }
+          ]
+        },
+        {
+          "id": "food",
+          "day": 4,
+          "title": {
+            "pt-PT": "O frigorífico está vazio",
+            "en": "The fridge is empty"
+          },
+          "text": {
+            "pt-PT": "Tens de comer até ao fim do mês. Estás com fome e o supermercado fica a dez minutos a pé.",
+            "en": "You have to eat until the end of the month. You are hungry and the supermarket is a ten minute walk away."
+          },
+          "choices": [
+            {
+              "id": "list",
+              "label": {
+                "pt-PT": "Faço uma lista e cozinho para vários dias",
+                "en": "Write a list and cook for several days"
+              },
+              "outcome": {
+                "pt-PT": "O mês em comida fica por 140 €. Na terça já estás farto de arroz, mas vais ver que compensa.",
+                "en": "Food for the month comes to 140 €. By Tuesday you are tired of rice, but it will pay off."
+              },
+              "money": -140,
+              "savings": 0,
+              "calm": 0
+            },
+            {
+              "id": "noList",
+              "label": {
+                "pt-PT": "Vou sem lista e logo vejo",
+                "en": "Go without a list and see"
+              },
+              "outcome": {
+                "pt-PT": "São 200 € no mês. Trouxeste três tipos de queijo e nenhum pão.",
+                "en": "It comes to 200 € for the month. You brought three kinds of cheese and no bread."
+              },
+              "money": -200,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "delivery",
+              "label": {
+                "pt-PT": "Cozinhar não é para mim, mando vir",
+                "en": "Cooking is not for me, I order in"
+              },
+              "outcome": {
+                "pt-PT": "Uma entrega de cada vez parece pouco. Ao fim do mês são 260 €.",
+                "en": "One delivery at a time feels small. By the end of the month it is 260 €."
+              },
+              "money": -260,
+              "savings": 0,
+              "calm": 1
+            }
+          ]
+        },
+        {
+          "id": "landlord",
+          "day": 8,
+          "title": {
+            "pt-PT": "O senhorio liga",
+            "en": "The landlord calls"
+          },
+          "text": {
+            "pt-PT": "É dia 8 e a renda ainda não chegou. Ele é simpático, mas quer saber quando pagas.",
+            "en": "It is day 8 and the rent has not arrived. They are nice about it, but want to know when you will pay."
+          },
+          "onlyIf": "rentLater",
+          "choices": [
+            {
+              "id": "payRent",
+              "label": {
+                "pt-PT": "Pago agora os 380 €",
+                "en": "Pay the 380 € now"
+              },
+              "outcome": {
+                "pt-PT": "Fica tratado. O saldo caiu de repente, mas a renda já estava à espera dele.",
+                "en": "It is sorted. The balance dropped at once, but the rent was always waiting for it."
+              },
+              "money": -380,
+              "savings": 0,
+              "calm": 0
+            },
+            {
+              "id": "askTime",
+              "label": {
+                "pt-PT": "Peço mais uns dias",
+                "en": "Ask for a few more days"
+              },
+              "outcome": {
+                "pt-PT": "Ele aceita, com 20 € de atraso. Agora tens isto na cabeça todos os dias.",
+                "en": "They agree, with a 20 € late fee. Now it is on your mind every day."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": -2,
+              "flag": "rentDebt"
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "day": 11,
+          "title": {
+            "pt-PT": "O telemóvel caiu",
+            "en": "The phone fell"
+          },
+          "text": {
+            "pt-PT": "O ecrã ficou em teia de aranha. Ainda funciona, mas picas o dedo a escrever.",
+            "en": "The screen looks like a spider's web. It still works, but it pricks your finger when you type."
+          },
+          "choices": [
+            {
+              "id": "repair",
+              "label": {
+                "pt-PT": "Mando arranjar por 80 €",
+                "en": "Get it fixed for 80 €"
+              },
+              "outcome": {
+                "pt-PT": "Ficou como novo. Na loja ainda te tentaram vender uma capa de 25 €.",
+                "en": "As good as new. The shop even tried to sell you a 25 € case."
+              },
+              "money": -80,
+              "savings": 0,
+              "calm": 0
+            },
+            {
+              "id": "instalments",
+              "label": {
+                "pt-PT": "Compro um novo, 25 € por mês durante dois anos",
+                "en": "Buy a new one, 25 € a month for two years"
+              },
+              "outcome": {
+                "pt-PT": "Só 25 € hoje. No total são 600 €, e os próximos 23 salários já têm uma fatia comida.",
+                "en": "Only 25 € today. It adds up to 600 €, and your next 23 paydays already have a bite taken out."
+              },
+              "money": -25,
+              "savings": 0,
+              "calm": 1,
+              "flag": "instalments"
+            },
+            {
+              "id": "keep",
+              "label": {
+                "pt-PT": "Ponho fita-cola e sigo",
+                "en": "Tape it up and move on"
+              },
+              "outcome": {
+                "pt-PT": "Zero euros. O teu polegar não concorda.",
+                "en": "Zero euros. Your thumb disagrees."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": -1
+            }
+          ]
+        },
+        {
+          "id": "birthday",
+          "day": 14,
+          "title": {
+            "pt-PT": "Os anos da Marta",
+            "en": "Marta's birthday"
+          },
+          "text": {
+            "pt-PT": "Jantar num sítio caro, prenda em grupo e copos a seguir. Toda a gente vai.",
+            "en": "Dinner somewhere expensive, a group present and drinks after. Everyone is going."
+          },
+          "choices": [
+            {
+              "id": "everything",
+              "label": {
+                "pt-PT": "Vou a tudo",
+                "en": "Go to all of it"
+              },
+              "outcome": {
+                "pt-PT": "Noite memorável. São 55 €, e a fotografia ficou ótima.",
+                "en": "A night to remember. It costs 55 €, and the photo came out great."
+              },
+              "money": -55,
+              "savings": 0,
+              "calm": 2
+            },
+            {
+              "id": "coffee",
+              "label": {
+                "pt-PT": "Digo que este mês está apertado e apareço nos copos",
+                "en": "Say this month is tight and show up for drinks"
+              },
+              "outcome": {
+                "pt-PT": "Gastaste 8 €. Dois amigos disseram baixinho que também estavam aflitos.",
+                "en": "You spent 8 €. Two friends quietly said they were struggling too."
+              },
+              "money": -8,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "excuse",
+              "label": {
+                "pt-PT": "Invento uma desculpa e fico em casa",
+                "en": "Make up an excuse and stay home"
+              },
+              "outcome": {
+                "pt-PT": "Não gastaste nada. Passaste a noite a ver as fotos dos outros.",
+                "en": "You spent nothing. You spent the night looking at everyone's photos."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": -2
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "day": 17,
+          "title": {
+            "pt-PT": "Uma mensagem com pressa",
+            "en": "A message in a hurry"
+          },
+          "text": {
+            "pt-PT": "«Últimas 3 vagas! Põe 50 € e recebe 300 € em 24 horas. Garantido.» Quem enviou tem a foto de um carro caro.",
+            "en": "\"Last 3 spots! Put in 50 € and get 300 € within 24 hours. Guaranteed.\" The sender's photo is an expensive car."
+          },
+          "choices": [
+            {
+              "id": "report",
+              "label": {
+                "pt-PT": "Bloqueio e denuncio",
+                "en": "Block and report it"
+              },
+              "outcome": {
+                "pt-PT": "Ganho garantido e pressa, na mesma frase. Já sabias o que era.",
+                "en": "Guaranteed gains and a rush, in the same sentence. You knew what it was."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "tryIt",
+              "label": {
+                "pt-PT": "São só 50 €, vou experimentar",
+                "en": "It is only 50 €, I'll try it"
+              },
+              "outcome": {
+                "pt-PT": "No dia seguinte pedem mais 80 € para «libertar» o prémio. Os teus 50 € já não voltam.",
+                "en": "The next day they ask for another 80 € to \"release\" the prize. Your 50 € is not coming back."
+              },
+              "money": -50,
+              "savings": 0,
+              "calm": -2
+            }
+          ]
+        },
+        {
+          "id": "subscriptions",
+          "day": 20,
+          "title": {
+            "pt-PT": "O que sai sem dares por isso",
+            "en": "What leaves without you noticing"
+          },
+          "text": {
+            "pt-PT": "Olhas para o extrato e vês quatro subscrições, 38 € ao todo. Duas nem te lembravas que tinhas.",
+            "en": "You look at your statement and see four subscriptions, 38 € in total. Two of them you had forgotten."
+          },
+          "choices": [
+            {
+              "id": "cancel",
+              "label": {
+                "pt-PT": "Fico só com a que uso",
+                "en": "Keep only the one I use"
+              },
+              "outcome": {
+                "pt-PT": "Pagas 12 €. Todos os meses, a partir de agora, sobram mais 26 €.",
+                "en": "You pay 12 €. Every month from now on, there is 26 € more."
+              },
+              "money": -12,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "keepAll",
+              "label": {
+                "pt-PT": "Deixo estar, um dia ainda uso",
+                "en": "Leave them, I might use them one day"
+              },
+              "outcome": {
+                "pt-PT": "São 38 €. Esse dia custa-te 312 € por ano.",
+                "en": "That is 38 €. That one day costs you 312 € a year."
+              },
+              "money": -38,
+              "savings": 0,
+              "calm": 0
+            }
+          ]
+        },
+        {
+          "id": "dentist",
+          "day": 23,
+          "title": {
+            "pt-PT": "Uma dor de dentes",
+            "en": "A toothache"
+          },
+          "text": {
+            "pt-PT": "Não dá para esperar. A consulta e o tratamento são 90 €.",
+            "en": "It cannot wait. The visit and the treatment cost 90 €."
+          },
+          "choices": [
+            {
+              "id": "useSavings",
+              "label": {
+                "pt-PT": "Uso o que pus de lado",
+                "en": "Use what I put aside"
+              },
+              "outcome": {
+                "pt-PT": "Era para isto que servia. O dente ficou bom e o mês nem deu por ela.",
+                "en": "This is what it was for. The tooth is fine and the month did not even notice."
+              },
+              "money": 0,
+              "savings": -90,
+              "calm": 2,
+              "needsSavings": 90
+            },
+            {
+              "id": "payNow",
+              "label": {
+                "pt-PT": "Pago do que tenho na conta",
+                "en": "Pay from my account"
+              },
+              "outcome": {
+                "pt-PT": "Resolvido. Agora falta uma semana, com menos 90 €.",
+                "en": "Sorted. Now there is a week to go, with 90 € less."
+              },
+              "money": -90,
+              "savings": 0,
+              "calm": 0
+            },
+            {
+              "id": "creditCard",
+              "label": {
+                "pt-PT": "Passo no cartão de crédito",
+                "en": "Put it on the credit card"
+              },
+              "outcome": {
+                "pt-PT": "Hoje não custou nada. Se não pagares tudo no próximo mês, começa a somar juros.",
+                "en": "It cost nothing today. If you do not pay it all next month, interest starts adding up."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": 0,
+              "flag": "cardDebt"
+            },
+            {
+              "id": "wait",
+              "label": {
+                "pt-PT": "Tomo um comprimido e aguento",
+                "en": "Take a pill and wait it out"
+              },
+              "outcome": {
+                "pt-PT": "Três noites sem dormir. E o tratamento vai custar mais quando fores.",
+                "en": "Three nights without sleep. And it will cost more when you go."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": -3
+            }
+          ]
+        },
+        {
+          "id": "rentAgain",
+          "day": 26,
+          "title": {
+            "pt-PT": "A renda, outra vez",
+            "en": "The rent, again"
+          },
+          "text": {
+            "pt-PT": "O senhorio volta a ligar, agora menos simpático. São 400 €, já com o atraso.",
+            "en": "The landlord calls again, less friendly this time. It is 400 €, with the late fee."
+          },
+          "onlyIf": "rentDebt",
+          "choices": [
+            {
+              "id": "payLate",
+              "label": {
+                "pt-PT": "Pago os 400 €",
+                "en": "Pay the 400 €"
+              },
+              "outcome": {
+                "pt-PT": "Respiras fundo. Adiar custou-te 20 € e muitas noites a pensar nisto.",
+                "en": "You breathe out. Putting it off cost you 20 € and many nights thinking about it."
+              },
+              "money": -400,
+              "savings": 0,
+              "calm": 1
+            },
+            {
+              "id": "askParents",
+              "label": {
+                "pt-PT": "Peço dinheiro emprestado à família",
+                "en": "Borrow the money from family"
+              },
+              "outcome": {
+                "pt-PT": "Emprestam, claro. Mas o próximo mês já começa a dever.",
+                "en": "They lend it, of course. But next month already starts in debt."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": -1,
+              "flag": "familyLoan"
+            }
+          ]
+        },
+        {
+          "id": "weekend",
+          "day": 28,
+          "title": {
+            "pt-PT": "Um sábado a trabalhar",
+            "en": "A Saturday of work"
+          },
+          "text": {
+            "pt-PT": "Uma amiga precisa de ajuda num evento. São 60 €, mas é o teu único dia de descanso.",
+            "en": "A friend needs help at an event. It pays 60 €, but it is your only day off."
+          },
+          "choices": [
+            {
+              "id": "work",
+              "label": {
+                "pt-PT": "Aceito",
+                "en": "Say yes"
+              },
+              "outcome": {
+                "pt-PT": "Mais 60 €. Domingo dormiste até às duas da tarde.",
+                "en": "Another 60 €. On Sunday you slept until two in the afternoon."
+              },
+              "money": 60,
+              "savings": 0,
+              "calm": -1
+            },
+            {
+              "id": "rest",
+              "label": {
+                "pt-PT": "Fico a descansar",
+                "en": "Stay home and rest"
+              },
+              "outcome": {
+                "pt-PT": "Dormiste, passeaste, não gastaste nada. Também conta.",
+                "en": "You slept, went for a walk, spent nothing. That counts too."
+              },
+              "money": 0,
+              "savings": 0,
+              "calm": 1
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "overdrawn",
+          "tone": "bad",
+          "title": {
+            "pt-PT": "No vermelho",
+            "en": "In the red"
+          },
+          "text": {
+            "pt-PT": "O dinheiro acabou antes do mês. Não foi uma compra grande, foram muitas pequenas que pareciam caber. Pagar primeiro o que é fixo e dar um limite ao resto muda quase tudo.",
+            "en": "The money ran out before the month did. It was not one big purchase, it was many small ones that seemed to fit. Paying fixed costs first and giving the rest a limit changes almost everything."
+          },
+          "when": {
+            "maxLeft": -1
+          }
+        },
+        {
+          "id": "borrowed",
+          "tone": "mixed",
+          "title": {
+            "pt-PT": "Um mês emprestado",
+            "en": "A month on loan"
+          },
+          "text": {
+            "pt-PT": "Chegaste ao fim com dinheiro na conta, mas parte dele é do próximo mês. Prestações, cartão ou um empréstimo da família aparecem outra vez no dia do salário.",
+            "en": "You reached the end with money in the account, but part of it belongs to next month. Instalments, the card or a family loan show up again on payday."
+          },
+          "when": {
+            "anyFlag": [
+              "instalments",
+              "cardDebt",
+              "familyLoan"
+            ]
+          }
+        },
+        {
+          "id": "wornOut",
+          "tone": "mixed",
+          "title": {
+            "pt-PT": "Contas em dia, cabeça em baixo",
+            "en": "Bills paid, running on empty"
+          },
+          "text": {
+            "pt-PT": "Os números bateram certo, mas cortaste em tudo o que te fazia bem. Um orçamento sem espaço para ti não dura muitos meses. Guarda uma parte pequena para desejos.",
+            "en": "The numbers worked out, but you cut everything that did you good. A budget with no room for you does not last many months. Keep a small part for wants."
+          },
+          "when": {
+            "maxCalm": 3
+          }
+        },
+        {
+          "id": "cushion",
+          "tone": "good",
+          "title": {
+            "pt-PT": "Almofada a crescer",
+            "en": "A growing cushion"
+          },
+          "text": {
+            "pt-PT": "Pagaste tudo, viveste e ainda sobrou. Se puseres isto de lado todos os meses, em menos de um ano tens um fundo de emergência a sério.",
+            "en": "You paid for everything, had a life and still had money left. Put this aside every month and in less than a year you have a real emergency fund."
+          },
+          "when": {
+            "minLeft": 200
+          }
+        },
+        {
+          "id": "justEnough",
+          "tone": "mixed",
+          "title": {
+            "pt-PT": "À justa",
+            "en": "Just enough"
+          },
+          "text": {
+            "pt-PT": "Chegaste ao dia 30 sem dever nada a ninguém, o que já é bom. Mas um imprevisto maior deitava o mês abaixo. O próximo passo é pôr um pouco de lado logo no dia 1.",
+            "en": "You reached day 30 owing nothing to anyone, which is already good. But one bigger surprise would have sunk the month. The next step is to put a little aside on day 1."
+          },
+          "when": {}
+        }
+      ]
+    }
+  ]
 }

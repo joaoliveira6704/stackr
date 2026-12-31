@@ -32,7 +32,7 @@ function flowFor(
 	saved: FlowItem[] = [],
 	period: FlowPeriod = "month",
 ) {
-	const budget: Budget = { salary, categories, expenses: [] };
+	const budget: Budget = { salary, categories, expenses: [], goals: [] };
 	return buildFundsFlow(budget, MONTH, saved, period);
 }
 

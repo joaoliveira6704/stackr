@@ -12,6 +12,13 @@ import {
 } from "../lib/budget";
 import { AppError } from "../lib/errors";
 import { useSavedSnapshot } from "../lib/saved-snapshot";
+import {
+	checkedGoal,
+	MAX_GOALS,
+	type NewGoal,
+	type SavingsGoal,
+	withGoalDeposit,
+} from "../lib/savings-goals";
 
 export type NewCategory = Omit<BudgetCategory, "id">;
 
@@ -76,6 +83,33 @@ export const useBudgetStore = defineStore("budget", () => {
 		setPaid(categoryId, findCategory(categoryId).planned, today);
 	}
 
+	function findGoal(id: string): SavingsGoal {
+		const goal = budget.value.goals.find((entry) => entry.id === id);
+		if (!goal) throw new AppError("goalMissing");
+		return goal;
+	}
+
+	function addGoal(goal: NewGoal): void {
+		if (budget.value.goals.length >= MAX_GOALS) {
+			throw new AppError("tooManyGoals");
+		}
+		budget.value.goals.push({ id: crypto.randomUUID(), ...checkedGoal(goal) });
+	}
+
+	function updateGoal(id: string, changes: NewGoal): void {
+		Object.assign(findGoal(id), checkedGoal(changes));
+	}
+
+	function removeGoal(id: string): void {
+		budget.value.goals = budget.value.goals.filter((goal) => goal.id !== id);
+	}
+
+	/** Puts money aside for a goal. */
+	function depositOnGoal(id: string, amount: number): void {
+		const goal = findGoal(id);
+		Object.assign(goal, withGoalDeposit(goal, amount));
+	}
+
 	return {
 		budget,
 		hasUnsavedChanges,
@@ -87,5 +121,9 @@ export const useBudgetStore = defineStore("budget", () => {
 		removeCategory,
 		setPaid,
 		settle,
+		addGoal,
+		updateGoal,
+		removeGoal,
+		depositOnGoal,
 	};
 });

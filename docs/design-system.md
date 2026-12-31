@@ -56,7 +56,7 @@ The palette is the logo green plus three supporting colours. Use the plain colou
 
 Cherry is a warning colour, not part of the brand. Keep it for those warnings, never for decoration, icon tiles or tones.
 
-`text-on-brand` is the near black used on top of a green fill.
+`text-on-brand` is the near black used on top of a green fill. `layer-mid` and `layer-low` are the darker greens of the lower layers of Tostão, and `on-dark` is the light text of shared pictures. They stay the same in both themes.
 
 ## Tones
 
@@ -139,9 +139,19 @@ Dark mode in the sidebar and the phone menu is a switch, not a sentence. The row
 
 Statistics on the dashboard use the `StatCard` component, a card with a toned icon tile, a label, a large value and a muted detail.
 
+## Tostão
+
+Tostão is the character of the app, three layers of the logo with a face. `MascotFigure` draws it from the shapes in `src/lib/mascot-drawing.ts` in one of four moods, calm, happy, thinking or worried, and colours it with `brand`, `layer-mid` and `layer-low`. It breathes and blinks slowly, and stands still for anyone who asked for less motion. On a screen use `MascotSays` with a moment from `src/lib/mascot.ts`, which picks the mood and the line. Pass `stacked` in a narrow card, so the bubble goes below the figure.
+
+The user picks its voice in the profile: kind, cheeky or quiet, which takes it off the other screens. A new moment needs a line in both voices and both languages, short enough for two lines on a phone. Keep the humour dry and light. It may tease the quiz, itself or the money, but never the user for having little money, and the line must still say something useful. It shows up once on a screen at most, except in the savings goals, where each finished goal has its own.
+
+## Pictures to share
+
+`ShareButton` turns a badge or a certificate into a square picture through `src/lib/share-image.ts` and opens the share menu, or saves the file where there is none. A canvas cannot use Tailwind classes, so it reads the same colour tokens by name. The picture is always dark, whatever the theme, and never shows amounts of money.
+
 ## Forms
 
-Inputs use `field`, which is what the `TextField` component renders. Selectable answers use `choice`, a label that wraps a hidden radio or checkbox and turns green on its own when the input is checked. Inside it, `choice-key` is the letter badge and `choice-mark` is the round mark at the end. No class binding is needed for the selected state. After a quiz answer is checked, set `data-result="correct"` on the right answer and `data-result="wrong"` on a wrong one the user picked, and the choice turns green or orange.
+Inputs use `field`, which is what the `TextField` component renders. Selectable answers use `choice`, a label that wraps a hidden radio or checkbox and turns green on its own when the input is checked. Inside it, `choice-key` is the letter badge and `choice-mark` is the round mark at the end. No class binding is needed for the selected state. `QuestionRunner` with `blind` records answers without correcting them and adds a button to say "I don't know yet", for measuring what someone knows before learning it. After a quiz answer is checked, set `data-result="correct"` on the right answer and `data-result="wrong"` on a wrong one the user picked, and the choice turns green or orange.
 
 An amount paid towards a known total, such as a bill, uses `PaymentProgress`: a large amount that can be tapped to type an exact value, above a `ProgressBar` whose colour moves from red through orange and yellow to green as the bill gets paid. An empty grid starts with a compact `glass` tile with an `icon-tile-sm` to add the first record. Once it has an item, that action moves to a `btn-primary btn-sm` on the right of the section title.
 

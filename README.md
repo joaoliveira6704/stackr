@@ -60,7 +60,7 @@ bun run check
 
 Pages live in `src/views` and are wired up in `src/router.ts`. A route with `meta: { requiresAuth: true }` sends signed out visitors to the login page and brings them back after they log in. Shared pieces of UI go in `src/components`. The auth logic is in `src/lib/auth.ts`, and components read the signed in user through the `useAuth` composable in `src/lib/use-auth.ts`.
 
-A signed in user who has not finished the onboarding is sent to `/onboarding` first. The six questions are defined in `src/lib/onboarding.ts`, which also turns the answers into a track, and the result is saved on the user in `db.json`. Shared progress such as XP lives in the Pinia store in `src/stores/progress.ts`.
+A signed in user who has not finished the onboarding is sent to `/onboarding` first. The seven questions are defined in `src/lib/onboarding.ts`, which also turns the answers into a track, and the result is saved on the user in `db.json`. Shared progress such as XP lives in the Pinia store in `src/stores/progress.ts`.
 
 ## Languages
 

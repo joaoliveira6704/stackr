@@ -5,12 +5,14 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
 import LoadState from "../components/LoadState.vue";
+import MascotSays from "../components/MascotSays.vue";
 import QuestionRunner from "../components/QuestionRunner.vue";
 import RewardChips from "../components/RewardChips.vue";
 import { useLocalized } from "../content/use-localized";
 import { fetchCase, fetchTrack } from "../lib/content-api";
 import { AppError } from "../lib/errors";
 import { caseStatus } from "../lib/learning";
+import { CASE_MINUTES } from "../lib/pacing";
 import { isCorrect, type QuizAnswers } from "../lib/quiz";
 import type { Reward } from "../lib/rewards";
 import { useLoad } from "../lib/use-load";
@@ -43,7 +45,7 @@ function finish(answers: QuizAnswers) {
 	const right = questions.every((question) =>
 		isCorrect(question, answers[question.id]),
 	);
-	progress.logActivity();
+	progress.logStudy(CASE_MINUTES);
 	result.value = { right, reward: progress.submitCase(props.caseId, right) };
 	step.value = "result";
 }
@@ -112,6 +114,7 @@ function finish(answers: QuizAnswers) {
 							{{ t(result.right ? "cases.solvedMessage" : "cases.missedMessage") }}
 						</p>
 					</div>
+					<MascotSays :moment="result.right ? 'caseSolved' : 'caseMissed'" />
 					<RewardChips :reward="result.reward" />
 					<div class="flex flex-col gap-3 sm:flex-row">
 						<RouterLink v-if="result.right" to="/dashboard" class="btn-primary">

@@ -1,0 +1,8 @@
+{
+	"name": "stackr-gdd",
+	"private": true,
+	"type": "commonjs",
+	"dependencies": {
+		"docx": "9.23.0"
+	}
+}

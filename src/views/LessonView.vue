@@ -21,7 +21,7 @@ const router = useRouter();
 // Reaching the button at the end of the lesson is what counts as reading it.
 function startQuiz() {
 	progress.markLessonRead(props.lessonId);
-	progress.logActivity();
+	progress.logStudy(data.value?.lesson.minutes ?? 0);
 	void router.push(`/learn/${props.lessonId}/quiz`);
 }
 

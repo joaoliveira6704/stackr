@@ -8,6 +8,7 @@ import { defineComponent, h } from "vue";
 import { RouterView } from "vue-router";
 import { dateKey } from "../lib/budget";
 import { AUTO_SAVE_DELAY_MS } from "../lib/use-saved-plan";
+import { useProgressStore } from "../stores/progress";
 import {
 	demoUser,
 	fakeAppApi,
@@ -50,6 +51,7 @@ const savedBudget = {
 			date: today,
 		},
 	],
+	goals: [],
 };
 
 // An open page keeps its auto save timer, which must not fire into the next test.
@@ -1006,5 +1008,98 @@ describe("BudgetView", () => {
 		await flushPromises();
 
 		expect(wrapper.text()).toContain("Para onde vai o teu dinheiro");
+	});
+});
+
+describe("savings goals and missions", () => {
+	const trip = {
+		id: "g1",
+		name: "Berlin",
+		icon: null,
+		target: 400,
+		saved: 100,
+		monthly: 50,
+	};
+
+	async function openWithGoals(
+		goals: unknown[] = [trip],
+		locale: "en" | "pt-PT" = "en",
+	) {
+		fakeAppApi({ budget: { ...savedBudget, goals } });
+		const { wrapper } = await mountBudget(locale);
+		return wrapper;
+	}
+
+	function submitDialog(wrapper: VueWrapper) {
+		return wrapper.get('[role="dialog"] form').trigger("submit");
+	}
+
+	it("shows how far a goal is and when it ends", async () => {
+		const wrapper = await openWithGoals();
+		const text = wrapper.get('[aria-labelledby="goals-title"]').text();
+
+		expect(text).toContain("€300.00 to go");
+		expect(text).toContain("25%");
+		expect(text).toContain("With €50.00 a month");
+	});
+
+	it("reads well in Portuguese", async () => {
+		const wrapper = await openWithGoals([trip], "pt-PT");
+
+		expect(wrapper.text()).toContain("Metas de poupança");
+		expect(wrapper.text()).toContain("Missões com o teu dinheiro");
+	});
+
+	it("adds money and celebrates when the goal is reached", async () => {
+		const wrapper = await openWithGoals();
+		await wrapper
+			.get('[aria-label="Add money to the goal Berlin"]')
+			.trigger("click");
+		await wrapper.get('[role="dialog"] input').setValue("300");
+		await submitDialog(wrapper);
+
+		expect(wrapper.text()).toContain("Goal reached");
+		expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+	});
+
+	it("keeps the dialog open with an error for a goal without a name", async () => {
+		const wrapper = await openWithGoals([]);
+		const add = wrapper
+			.findAll("button")
+			.find((button) => button.text().includes("New goal"));
+		await add?.trigger("click");
+		await submitDialog(wrapper);
+
+		expect(wrapper.get('[role="dialog"] [role="alert"]').text()).not.toBe("");
+	});
+
+	it("deletes a goal only after the user confirms", async () => {
+		const wrapper = await openWithGoals();
+		const remove = () =>
+			wrapper.get('[aria-label="Delete the goal Berlin"]').trigger("click");
+
+		await remove();
+		expect(wrapper.text()).toContain("€300.00 to go");
+		await answerConfirmDialog(wrapper, "cancel");
+		expect(wrapper.text()).toContain("€300.00 to go");
+
+		await remove();
+		await answerConfirmDialog(wrapper, "confirm");
+		expect(wrapper.text()).not.toContain("€300.00 to go");
+	});
+
+	it("collects the reward of a mission once", async () => {
+		const wrapper = await openWithGoals();
+		const progress = useProgressStore();
+		const income = () => wrapper.get('[data-mission="income"]');
+
+		await income().get("button").trigger("click");
+
+		expect(progress.stacks).toBe(10);
+		expect(income().attributes("data-status")).toBe("done");
+		expect(income().find("button").exists()).toBe(false);
+		expect(
+			wrapper.get('[data-mission="expenses"]').find("button").exists(),
+		).toBe(false);
 	});
 });

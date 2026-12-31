@@ -8,6 +8,13 @@ export const LONG_SESSION_MINUTES = 10;
 /** Half a minute for each of the five questions, with its explanation. */
 export const QUIZ_MINUTES = 2.5;
 
+/** What the other activities add to the daily goal, in minutes. */
+export const CASE_MINUTES = 2;
+export const SCAM_MINUTES = 2;
+export const REVIEW_MINUTES = 1.5;
+export const STORY_MINUTES = 5;
+export const MINUTES_PER_QUESTION = 0.5;
+
 /** What a typical pass is worth: four right answers out of five, first try. */
 const TYPICAL_LESSON_XP =
 	LESSON_REWARDS.xpForLesson +

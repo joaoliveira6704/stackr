@@ -9,7 +9,9 @@ import BudgetCategoryDialog from "../components/BudgetCategoryDialog.vue";
 import BudgetRuleCheck from "../components/BudgetRuleCheck.vue";
 import FundsFlowChart from "../components/FundsFlowChart.vue";
 import LessonBadges from "../components/LessonBadges.vue";
+import MoneyMissions from "../components/MoneyMissions.vue";
 import NumberField from "../components/NumberField.vue";
+import SavingsGoals from "../components/SavingsGoals.vue";
 import StatCard from "../components/StatCard.vue";
 import StatRow from "../components/StatRow.vue";
 import {
@@ -274,10 +276,17 @@ async function removeCategory(category: BudgetCategory) {
 				</div>
 			</section>
 
+			<SavingsGoals />
+
 			<BudgetCategoryDialog
 				v-if="categoryInDialog"
 				:category="categoryInDialog === 'new' ? undefined : categoryInDialog"
 				@close="categoryInDialog = null"
+			/>
+
+			<MoneyMissions
+				v-if="!outcome.error"
+				:facts="{ budget, plan: outcome.plan, portfolio: portfolioStore.portfolio }"
 			/>
 
 			<p v-if="outcome.error" class="card font-semibold text-tangerine-strong" role="alert">
