@@ -19,7 +19,7 @@ export const en: MessageSchema = {
 		shop: "Shop",
 		preferences: "Preferences",
 		mainNavigation: "Main navigation",
-		otherLanguage: "Português",
+		otherLanguage: "English",
 		switchLanguage: "Switch the language to Portuguese",
 	},
 	footer: {

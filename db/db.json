@@ -19,9 +19,9 @@
             "initial": 1000,
             "shares": 0,
             "quote": {
-              "price": 159.34,
+              "price": 173.14,
               "currency": "EUR",
-              "time": 1795192549000,
+              "time": 1798635957000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -82,7 +82,19 @@
         "lastActivity": null,
         "badges": [],
         "unlockedContent": [],
-        "completedModules": []
+        "completedModules": [],
+        "equipped": {
+          "avatar": null,
+          "colourTheme": null
+        },
+        "weekStart": "2026-12-28",
+        "weeklyXpByTrack": {},
+        "attemptsToPass": {},
+        "caseResults": {},
+        "scamResults": {},
+        "challengePaidOn": null,
+        "certificates": {},
+        "showRanking": null
       }
     },
     {
@@ -93,7 +105,7 @@
       "onboardingDone": true,
       "track": "arena",
       "budget": {
-        "salary": 2000,
+        "salary": 1450,
         "categories": [
           {
             "id": "a107614a-70a7-4c95-83ac-59214f4bb283",
@@ -159,9 +171,9 @@
             "initial": 1016.14,
             "shares": 6,
             "quote": {
-              "price": 165.12,
+              "price": 173.14,
               "currency": "EUR",
-              "time": 1795447153000,
+              "time": 1798635957000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -208,9 +220,9 @@
             "initial": 120,
             "shares": 3.21027287,
             "quote": {
-              "price": 33.605,
+              "price": 37.69,
               "currency": "EUR",
-              "time": 1795447140000,
+              "time": 1798635954000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -241,10 +253,10 @@
             "initial": 150,
             "shares": 2.20396574,
             "quote": {
-              "price": 54.6,
+              "price": 54.26,
               "currency": "GBP",
-              "time": 1795447150000,
-              "rateToEur": 1.1948
+              "time": 1798720507000,
+              "rateToEur": 1.2013
             },
             "manualValue": null,
             "startDate": "2026-11-22",
@@ -302,9 +314,9 @@
             "initial": 120,
             "shares": 3.98208063,
             "quote": {
-              "price": 28.955,
+              "price": 34.945,
               "currency": "EUR",
-              "time": 1795447043000,
+              "time": 1798635964000,
               "rateToEur": 1
             },
             "manualValue": null,
@@ -320,6 +332,52 @@
           }
         ],
         "savings": []
+      },
+      "progress": {
+        "xp": 15,
+        "weeklyXp": 15,
+        "stacks": 5,
+        "completedLessons": [],
+        "lessonsRead": [],
+        "quizResults": {},
+        "lessonsToReview": [],
+        "sectionsToReview": {},
+        "quizAttempts": {},
+        "streak": 1,
+        "lastActivity": "2026-12-31",
+        "badges": [],
+        "unlockedContent": [],
+        "completedModules": [],
+        "equipped": {
+          "avatar": null,
+          "colourTheme": null
+        },
+        "weekStart": "2026-12-28",
+        "weeklyXpByTrack": {
+          "arena": 15
+        },
+        "attemptsToPass": {},
+        "caseResults": {},
+        "scamResults": {
+          "friend-tip": {
+            "firstTryRight": true,
+            "solved": true,
+            "answeredOn": "2026-12-31"
+          },
+          "bank-block": {
+            "firstTryRight": true,
+            "solved": true,
+            "answeredOn": "2026-12-31"
+          },
+          "deposit-offer": {
+            "firstTryRight": true,
+            "solved": true,
+            "answeredOn": "2026-12-31"
+          }
+        },
+        "challengePaidOn": "2026-12-31",
+        "certificates": {},
+        "showRanking": null
       }
     },
     {

@@ -17,7 +17,7 @@ export const pt = {
 		shop: "Loja",
 		preferences: "Preferências",
 		mainNavigation: "Navegação principal",
-		otherLanguage: "English",
+		otherLanguage: "Português",
 		switchLanguage: "Mudar a língua para inglês",
 	},
 	footer: {
