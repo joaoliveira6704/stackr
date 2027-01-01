@@ -129,6 +129,12 @@ A set of optional cards, such as the extra lessons on the Learn page, sits in `H
 
 Icons come from Lucide, through the `lucide-vue-next` package. Components never import Lucide directly. They use `AppIcon` with one of our own names, such as `<AppIcon name="flame" />`, and `ICONS` in `src/components/icons.ts` maps each name to its Lucide icon, so changing a picture is one line in one place. To add an icon, import it from `lucide-vue-next` in that file and give it a name that says what it means in the app, like `stacks` or `logout`, rather than what it looks like. Icons are 20 pixels with a 1.75 stroke by default, take the text colour, and are hidden from screen readers because the label next to them already says what they mean. The tracks have their icons in `TRACK_ICONS`. Browse the set at lucide.dev.
 
+## Illustrations
+
+The illustrations live in `public/illustrations` as SVG files and are one family, built on the stacked layers of the logo. Everything is drawn in the same isometric view, out of rounded slabs, coins and glass panels, with flat colours from the palette. Each solid has three flat shades, lightest on top, then the left side, then the right, with a thin light rim on the top edge. Money is always in euros. There are no gradients, no outlines and no people.
+
+`growing-stacks` shows the three tracks in their own tones, `pass-mark` shows the 80% rule, `wallet` goes with saving and signing in, and `not-found` is for the 404. An SVG inside an `img` cannot see the theme, so every illustration has to read well on both a light and a dark panel. Use mid tones for thin parts such as poles, because near black disappears in the dark theme. The project page in `docs` keeps its own copies in `docs/assets/illustrations`, so update both.
+
 ## Navigation and layouts
 
 The app has two layouts, picked by the `layout` field in a route's `meta` in `src/router.ts`. Public pages such as the landing, login, sign up, onboarding and 404 use the floating glass pill along the top, from `PublicNavbar`, with the footer below. Pages inside the app, such as the dashboard, the budget, the challenges and the profile, set `layout: "app"` and get `AppSidebar` instead, with no footer. A public page that needs the bottom of the screen for its own content sets `hideFooter: true` in its meta, which the onboarding does so each question can end with its explanation card.

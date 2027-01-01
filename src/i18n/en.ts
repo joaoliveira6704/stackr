@@ -32,7 +32,7 @@ export const en: MessageSchema = {
 		detail:
 			"The address may be wrong or the page no longer exists. Head back home and keep learning.",
 		goHome: "Back to home",
-		imageAlt: "Illustration of a 404 with mountains and a plant",
+		imageAlt: "Illustration of a 404 where the zero is a sad coin",
 	},
 	common: {
 		email: "Email",
@@ -161,15 +161,16 @@ export const en: MessageSchema = {
 		login: "I already have an account",
 		goToDashboard: "Go to dashboard",
 		heroImageAlt:
-			"Illustration of two people climbing a bar chart surrounded by coins",
+			"Illustration of three growing stacks with a plant, euro coins and a flag at the top",
 		facts: {
 			tracks: { value: "3", label: "tracks shaped around you" },
 			lesson: { value: "2 min", label: "per lesson, at most" },
 			pass: { value: "80%", label: "to move up a level" },
 		},
 		ruleImageAlt:
-			"Illustration of a person looking at a shopping cart and rising prices",
-		ctaImageAlt: "Illustration of a green wallet full of notes",
+			"Illustration of four finished green steps leading to an open padlock",
+		ctaImageAlt:
+			"Illustration of a green wallet with cards, a note and euro coins",
 		preview: {
 			nextLesson: "Next lesson",
 			nextLessonTitle: "Your emergency fund",
@@ -212,7 +213,8 @@ export const en: MessageSchema = {
 		noAccount: "Don't have an account?",
 		demo: "Demo account: joao{'@'}example.com / 123456",
 		panelTitle: "Your streak is waiting for you.",
-		panelImageAlt: "Illustration of a green wallet full of notes",
+		panelImageAlt:
+			"Illustration of a green wallet with cards, a note and euro coins",
 		panelDetail:
 			"One lesson a day is enough to keep your streak going and earn bonus XP.",
 	},
@@ -226,7 +228,7 @@ export const en: MessageSchema = {
 		haveAccount: "Already have an account?",
 		panelTitle: "Start with 50 XP.",
 		panelImageAlt:
-			"Illustration of two people climbing a bar chart surrounded by coins",
+			"Illustration of three growing stacks with a plant, euro coins and a flag at the top",
 		panelDetail:
 			"After signing up you answer six quick questions and find the right track for you.",
 	},

@@ -61,11 +61,11 @@ const primaryAction = computed(() =>
 			<div class="panel min-w-0 bg-brand/12">
 				<!-- biome-ignore lint/a11y/useAltText: the alt text is bound from i18n -->
 				<img
-					src="/hero-image.png"
+					src="/illustrations/growing-stacks.svg"
 					:alt="t('home.heroImageAlt')"
 					class="mx-auto w-full max-w-lg"
-					width="2969"
-					height="2468"
+					width="610"
+					height="620"
 				/>
 			</div>
 		</section>
@@ -202,11 +202,11 @@ const primaryAction = computed(() =>
 			</div>
 			<!-- biome-ignore lint/a11y/useAltText: the alt text is bound from i18n -->
 			<img
-				src="/killer-feature.png"
+				src="/illustrations/pass-mark.svg"
 				:alt="t('home.ruleImageAlt')"
 				class="mx-auto w-56 sm:w-64"
-				width="655"
-				height="668"
+				width="520"
+				height="545"
 			/>
 		</section>
 
@@ -225,11 +225,11 @@ const primaryAction = computed(() =>
 			</div>
 			<!-- biome-ignore lint/a11y/useAltText: the alt text is bound from i18n -->
 			<img
-				src="/social-proof.png"
+				src="/illustrations/wallet.svg"
 				:alt="t('home.ctaImageAlt')"
 				class="mx-auto w-64 sm:w-80"
-				width="801"
-				height="595"
+				width="555"
+				height="505"
 			/>
 		</section>
 	</div>
