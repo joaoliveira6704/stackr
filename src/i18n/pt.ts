@@ -31,7 +31,7 @@ export const pt = {
 		detail:
 			"O endereço pode estar errado ou a página já não existe. Volta ao início e continua a aprender.",
 		goHome: "Voltar ao início",
-		imageAlt: "Ilustração de um 404 com montanhas e uma planta",
+		imageAlt: "Ilustração de um 404 em que o zero é uma moeda triste",
 	},
 	common: {
 		email: "Email",
@@ -163,15 +163,16 @@ export const pt = {
 		login: "Já tenho conta",
 		goToDashboard: "Ir para o painel",
 		heroImageAlt:
-			"Ilustração de duas pessoas a subir um gráfico de barras com moedas à volta",
+			"Ilustração de três pilhas que crescem, com uma planta, moedas de euro e uma bandeira no topo",
 		facts: {
 			tracks: { value: "3", label: "trilhos à tua medida" },
 			lesson: { value: "2 min", label: "por aula, no máximo" },
 			pass: { value: "80%", label: "para passar ao nível seguinte" },
 		},
 		ruleImageAlt:
-			"Ilustração de uma pessoa a olhar para um carrinho de compras e preços a subir",
-		ctaImageAlt: "Ilustração de uma carteira verde cheia de notas",
+			"Ilustração de quatro degraus verdes concluídos que levam a um cadeado aberto",
+		ctaImageAlt:
+			"Ilustração de uma carteira verde com cartões, uma nota e moedas de euro",
 		preview: {
 			nextLesson: "Próxima aula",
 			nextLessonTitle: "O teu fundo de emergência",
@@ -215,7 +216,8 @@ export const pt = {
 		noAccount: "Ainda não tens conta?",
 		demo: "Conta de demonstração: joao{'@'}example.com / 123456",
 		panelTitle: "A tua sequência está à tua espera.",
-		panelImageAlt: "Ilustração de uma carteira verde cheia de notas",
+		panelImageAlt:
+			"Ilustração de uma carteira verde com cartões, uma nota e moedas de euro",
 		panelDetail:
 			"Uma aula por dia chega para manter os dias seguidos e ganhar bónus de XP.",
 	},
@@ -229,7 +231,7 @@ export const pt = {
 		haveAccount: "Já tens conta?",
 		panelTitle: "Começa com 50 XP.",
 		panelImageAlt:
-			"Ilustração de duas pessoas a subir um gráfico de barras com moedas à volta",
+			"Ilustração de três pilhas que crescem, com uma planta, moedas de euro e uma bandeira no topo",
 		panelDetail:
 			"Depois do registo respondes a seis perguntas rápidas e descobres o trilho certo para ti.",
 	},

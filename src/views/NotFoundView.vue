@@ -9,9 +9,11 @@ const { t } = useI18n();
 	<section class="mx-auto flex max-w-xl flex-col items-center gap-6 text-center">
 		<!-- biome-ignore lint/a11y/useAltText: the alt text is bound from i18n -->
 		<img
-			src="/404.png"
+			src="/illustrations/not-found.svg"
 			:alt="t('notFound.imageAlt')"
-			class="w-full max-w-md dark:opacity-90"
+			class="w-full max-w-md"
+			width="610"
+			height="440"
 		/>
 		<span class="chip tone-brand">{{ t("notFound.eyebrow") }}</span>
 		<h1 class="text-title sm:text-display">

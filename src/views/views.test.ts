@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { shopItemId } from "../lib/shop";
@@ -310,12 +311,32 @@ describe("NotFoundView", () => {
 
 		expect(wrapper.text()).toContain("This page got lost along the way.");
 		expect(wrapper.find('a[href="/"]').exists()).toBe(true);
-		expect(wrapper.find('img[src="/404.png"]').attributes("alt")).not.toBe("");
+		expect(
+			wrapper.find('img[src="/illustrations/not-found.svg"]').attributes("alt"),
+		).not.toBe("");
 	});
 
 	it("is in Portuguese by default", async () => {
 		const { wrapper } = await mountAt("/nowhere", NotFoundView, "pt-PT");
 
 		expect(wrapper.text()).toContain("Voltar ao início");
+	});
+});
+
+describe("illustrations", () => {
+	it.each([
+		["/", HomeView],
+		["/login", LoginView],
+		["/signup", SignupView],
+		["/nowhere", NotFoundView],
+	])("on %s exist in public and are described in Portuguese", async (path, view) => {
+		const { wrapper } = await mountAt(path, view, "pt-PT");
+		const images = wrapper.findAll('img[src^="/illustrations/"]');
+
+		expect(images.length).toBeGreaterThan(0);
+		for (const image of images) {
+			expect(existsSync(`public${image.attributes("src")}`)).toBe(true);
+			expect(image.attributes("alt")).toMatch(/^Ilustração/);
+		}
 	});
 });

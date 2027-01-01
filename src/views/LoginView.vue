@@ -37,7 +37,7 @@ async function handleSubmit() {
 		:subtitle="t('login.subtitle')"
 		:panel-title="t('login.panelTitle')"
 		:panel-detail="t('login.panelDetail')"
-		panel-image="/social-proof.png"
+		panel-image="/illustrations/wallet.svg"
 		:panel-image-alt="t('login.panelImageAlt')"
 	>
 		<form class="flex flex-col gap-4" @submit.prevent="handleSubmit">
