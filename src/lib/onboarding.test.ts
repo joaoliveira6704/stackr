@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	ONBOARDING_QUESTIONS,
 	type OnboardingAnswers,
+	rankingChoice,
 	scoreAnswers,
 	trackForScore,
 } from "./onboarding";
@@ -78,5 +79,14 @@ describe("trackForScore", () => {
 
 	it("sends a bold beginner to Arena", () => {
 		expect(trackForScore({ knowledge: 0, risk: 6 })).toBe("arena");
+	});
+});
+
+describe("rankingChoice", () => {
+	it("turns the ranking on or off only for a clear answer", () => {
+		expect(rankingChoice({ competing: "withOthers" })).toBe(true);
+		expect(rankingChoice({ competing: "ownPace" })).toBe(false);
+		expect(rankingChoice({ competing: "notSure" })).toBeNull();
+		expect(rankingChoice({})).toBeNull();
 	});
 });

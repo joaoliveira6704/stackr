@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MAX_CATEGORIES } from "../lib/budget";
 import { AppError } from "../lib/errors";
+import { MAX_GOALS } from "../lib/savings-goals";
 import { demoUser, fakeAppApi, storeSessionFor } from "../test/fake-api";
 import { useBudgetStore } from "./budget";
 
@@ -206,5 +207,57 @@ describe("budget store", () => {
 		expect(store.budget.expenses.map((entry) => entry.categoryId)).toEqual([
 			funId,
 		]);
+	});
+});
+
+describe("savings goals", () => {
+	const TRIP = {
+		name: "Trip",
+		icon: null,
+		target: 400,
+		saved: 0,
+		monthly: 50,
+	};
+
+	function storeWithTrip() {
+		const store = useBudgetStore();
+		store.addGoal(TRIP);
+		return { store, tripId: store.budget.goals[0].id };
+	}
+
+	it("adds, changes, fills and removes a goal", () => {
+		const { store, tripId } = storeWithTrip();
+
+		store.updateGoal(tripId, { ...TRIP, name: "Berlin" });
+		store.depositOnGoal(tripId, 25.5);
+
+		expect(store.budget.goals[0]).toMatchObject({
+			name: "Berlin",
+			saved: 25.5,
+		});
+		store.removeGoal(tripId);
+		expect(store.budget.goals).toEqual([]);
+	});
+
+	it("keeps the goal as it was when a change is refused", () => {
+		const { store, tripId } = storeWithTrip();
+
+		expect(() => store.updateGoal(tripId, { ...TRIP, target: 0 })).toThrow(
+			new AppError("invalidGoalTarget"),
+		);
+		expect(() => store.depositOnGoal(tripId, -1)).toThrow(
+			new AppError("invalidDeposit"),
+		);
+		expect(store.budget.goals[0]).toMatchObject(TRIP);
+	});
+
+	it("refuses one goal too many and a goal that is gone", () => {
+		const { store } = storeWithTrip();
+		while (store.budget.goals.length < MAX_GOALS) store.addGoal(TRIP);
+
+		expect(() => store.addGoal(TRIP)).toThrow(new AppError("tooManyGoals"));
+		expect(() => store.depositOnGoal("gone", 5)).toThrow(
+			new AppError("goalMissing"),
+		);
 	});
 });

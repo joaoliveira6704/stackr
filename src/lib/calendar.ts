@@ -20,3 +20,12 @@ export function weekStartOf(key: string): string {
 	const daysSinceMonday = (dateFromKey(key).getDay() + 6) % 7;
 	return moveDays(key, -daysSinceMonday);
 }
+
+const MS_PER_DAY = 86_400_000;
+
+/** Whole days from one day to another. Rounded, since clocks change twice a year. */
+export function daysBetween(from: string, to: string): number {
+	return Math.round(
+		(dateFromKey(to).getTime() - dateFromKey(from).getTime()) / MS_PER_DAY,
+	);
+}

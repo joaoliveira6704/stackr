@@ -115,3 +115,58 @@ export interface TrackContent {
 	id: Track;
 	modules: Module[];
 }
+
+/** One decision in an interactive story, with everything it changes. */
+export interface StoryChoice {
+	id: string;
+	label: Localized;
+	/** What happens next, shown after choosing. */
+	outcome: Localized;
+	/** Euros that leave or enter the account. */
+	money: number;
+	savings: number;
+	/** Peace of mind, on a scale from 0 to 10. */
+	calm: number;
+	/** Remembered for later scenes and for the ending. */
+	flag?: string;
+	/** Only offered with at least this much put aside. */
+	needsSavings?: number;
+}
+
+export interface StoryScene {
+	id: string;
+	/** Day of the month. */
+	day: number;
+	title: Localized;
+	text: Localized;
+	/** The scene only happens when an earlier choice left this flag. */
+	onlyIf?: string;
+	choices: StoryChoice[];
+}
+
+export interface StoryEnding {
+	id: string;
+	tone: "good" | "mixed" | "bad";
+	title: Localized;
+	text: Localized;
+	/** Everything here must be true. The last ending has no conditions. */
+	when: {
+		/** Account and savings together, in euros. */
+		minLeft?: number;
+		maxLeft?: number;
+		maxCalm?: number;
+		anyFlag?: string[];
+	};
+}
+
+/** An interactive story, stored in the "stories" collection. */
+export interface Story {
+	id: string;
+	title: Localized;
+	intro: Localized;
+	startMoney: number;
+	startCalm: number;
+	scenes: StoryScene[];
+	/** Checked in order, the first one that fits is the ending. */
+	endings: StoryEnding[];
+}

@@ -567,19 +567,21 @@ describe("days in a row", () => {
 		expect(progress.notices).toHaveLength(1);
 	});
 
-	it("grows the next day and starts over after a missed one", () => {
+	it("grows the next day and starts over when no saved day is left", () => {
 		const progress = useProgressStore();
 		progress.logActivity("2026-12-28");
 		progress.logActivity("2026-12-29");
 		expect(progress.streak).toBe(2);
+		progress.savedDays = 0;
 
 		progress.logActivity("2026-12-31");
 
 		expect(progress.streak).toBe(1);
 	});
 
-	it("drops to zero on opening the app after a missed day", () => {
+	it("drops to zero on opening the app when no saved day is left", () => {
 		const progress = useProgressStore();
+		progress.savedDays = 0;
 		progress.logActivity("2026-12-28");
 
 		progress.catchUp("2026-12-29");
@@ -767,5 +769,146 @@ describe("changing track after a purchase", () => {
 		progress.addXp(30);
 
 		expect(progress.weeklyXpByTrack).toEqual({ foundation: 100, arena: 30 });
+	});
+});
+
+describe("saved days", () => {
+	it("keeps the streak over one missed day and says so once", () => {
+		const progress = useProgressStore();
+		progress.logStudy(2, "2026-12-07");
+		progress.logStudy(2, "2026-12-08");
+
+		progress.updateStreak("2026-12-10");
+		progress.updateStreak("2026-12-10");
+
+		expect(progress.streak).toBe(2);
+		expect(progress.savedDays).toBe(0);
+		expect(progress.protectedOn).toBe("2026-12-10");
+		expect(
+			progress.notices.filter(({ kind }) => kind === "protected"),
+		).toHaveLength(1);
+	});
+
+	it("goes on counting from the protected streak", () => {
+		const progress = useProgressStore();
+		progress.logStudy(2, "2026-12-08");
+
+		progress.logStudy(2, "2026-12-10");
+
+		expect(progress.streak).toBe(2);
+	});
+
+	it("earns another saved day after seven days in a row", () => {
+		const progress = useProgressStore();
+		for (let day = 1; day <= 7; day++) {
+			progress.logStudy(2, `2026-12-0${day}`);
+		}
+
+		expect(progress.savedDays).toBe(2);
+	});
+});
+
+describe("the daily goal", () => {
+	it("adds up the minutes of the day", () => {
+		const progress = useProgressStore();
+		progress.setDailyGoal(10);
+		progress.logStudy(2, "2026-12-10");
+		progress.logStudy(1.5, "2026-12-10");
+
+		expect(progress.dailyGoal).toBe(10);
+		expect(progress.studied).toEqual({ day: "2026-12-10", minutes: 3.5 });
+	});
+});
+
+describe("the daily review", () => {
+	it("pays for right answers, once a day", () => {
+		const progress = useProgressStore();
+		const answers = [
+			{ lessonId: "a", right: true },
+			{ lessonId: "b", right: false },
+		];
+
+		expect(progress.submitReview(answers, "2026-12-10")).toEqual({
+			xp: 5,
+			stacks: 0,
+		});
+		expect(progress.submitReview(answers, "2026-12-10").xp).toBe(0);
+		expect(progress.submitReview(answers, "2026-12-11").xp).toBe(5);
+		expect(progress.reviewLog.b).toEqual({
+			on: "2026-12-11",
+			right: false,
+			times: 2,
+		});
+	});
+});
+
+describe("rewards that are paid once", () => {
+	it("pays a mission the first time", () => {
+		const progress = useProgressStore();
+
+		expect(progress.completeMission("income")).toEqual({ xp: 15, stacks: 10 });
+		expect(progress.completeMission("income")).toEqual({ xp: 0, stacks: 0 });
+		expect(progress.stacks).toBe(10);
+	});
+
+	it("pays the first ending of a story in full and new ones a little", () => {
+		const progress = useProgressStore();
+
+		expect(progress.finishStory("month", "good")).toEqual({
+			xp: 40,
+			stacks: 15,
+		});
+		expect(progress.finishStory("month", "good").xp).toBe(0);
+		expect(progress.finishStory("month", "bad")).toEqual({ xp: 10, stacks: 0 });
+		expect(progress.storyEndings.month).toEqual(["good", "bad"]);
+	});
+
+	it("never replaces the first diagnostic, nor its final score", () => {
+		const progress = useProgressStore();
+
+		expect(progress.submitDiagnostic("strategist", 40).xp).toBe(10);
+		expect(progress.submitDiagnostic("strategist", 90).xp).toBe(0);
+		progress.closeDiagnostic("strategist", 80);
+		progress.closeDiagnostic("strategist", 100);
+
+		expect(progress.diagnostics.strategist).toEqual({ before: 40, after: 80 });
+	});
+
+	it("keeps no final score for who skipped the diagnostic", () => {
+		const progress = useProgressStore();
+
+		progress.closeDiagnostic("strategist", 80);
+
+		expect(progress.diagnostics).toEqual({});
+	});
+});
+
+describe("saving the new habits", () => {
+	it("restores everything from a snapshot", () => {
+		const progress = useProgressStore();
+		progress.setMascotVoice("teasing");
+		progress.setDailyGoal(10);
+		progress.completeMission("goal");
+		progress.submitDiagnostic("strategist", 50);
+		const saved = progress.snapshot();
+		setActivePinia(createPinia());
+
+		const other = useProgressStore();
+		other.load(saved);
+
+		expect(other.snapshot()).toEqual(saved);
+	});
+
+	it("falls back to the defaults for values it does not know", () => {
+		const progress = useProgressStore();
+
+		progress.load({
+			...emptyProgress(),
+			dailyGoal: 7,
+			mascotVoice: "rude",
+		} as unknown as ProgressSnapshot);
+
+		expect(progress.dailyGoal).toBe(5);
+		expect(progress.mascotVoice).toBe("kind");
 	});
 });

@@ -5,6 +5,7 @@ import AppIcon from "../components/AppIcon.vue";
 import BadgeList from "../components/BadgeList.vue";
 import { TRACK_ICONS } from "../components/icons";
 import LevelCard from "../components/LevelCard.vue";
+import MascotSettings from "../components/MascotSettings.vue";
 import StatRow from "../components/StatRow.vue";
 import { TONE_CLASSES, TRACK_TONES } from "../components/tones";
 import UserAvatar from "../components/UserAvatar.vue";
@@ -150,6 +151,8 @@ const evidence = computed(
 			</div>
 		</div>
 
+		<MascotSettings />
+
 		<section class="card" aria-labelledby="evidence-title">
 			<h2 id="evidence-title" class="text-subheading">{{ t("profile.evidence.title") }}</h2>
 			<p class="text-sm text-ink-muted">{{ t("profile.evidence.subtitle") }}</p>
@@ -169,6 +172,7 @@ const evidence = computed(
 			:badges="badges"
 			:title="t('profile.badgesTitle')"
 			:subtitle="t('profile.badgesSubtitle')"
+			shareable
 		/>
 	</div>
 </template>

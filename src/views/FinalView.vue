@@ -4,10 +4,13 @@ the certificate it gives. -->
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import AppIcon from "../components/AppIcon.vue";
+import DiagnosticComparison from "../components/DiagnosticComparison.vue";
 import { TRACK_ICONS } from "../components/icons";
 import LoadState from "../components/LoadState.vue";
+import MascotSays from "../components/MascotSays.vue";
 import QuestionRunner from "../components/QuestionRunner.vue";
 import RewardChips from "../components/RewardChips.vue";
+import ShareButton from "../components/ShareButton.vue";
 import StackrLogo from "../components/StackrLogo.vue";
 import StatRow from "../components/StatRow.vue";
 import { TONE_CLASSES, TRACK_TONES } from "../components/tones";
@@ -17,9 +20,11 @@ import {
 	fetchQuizzes,
 	fetchTrack,
 } from "../lib/content-api";
+import { percentOnDiagnostic } from "../lib/diagnostic";
 import { AppError } from "../lib/errors";
 import { finalQuestions } from "../lib/final-challenge";
 import { finalStatus, isModuleDone } from "../lib/learning";
+import { MINUTES_PER_QUESTION } from "../lib/pacing";
 import { type QuizAnswers, type QuizScore, scoreQuiz } from "../lib/quiz";
 import { NO_REWARD, type Reward } from "../lib/rewards";
 import { useAuth } from "../lib/use-auth";
@@ -43,7 +48,7 @@ const { data, loading, error, reload } = useLoad(async () => {
 		fetchCases(track),
 		fetchQuizzes(lessonIds),
 	]);
-	return { content, cases, questions: finalQuestions(quizzes) };
+	return { content, cases, quizzes, questions: finalQuestions(quizzes) };
 });
 
 const status = computed(() =>
@@ -76,10 +81,15 @@ function start() {
 
 function finish(answers: QuizAnswers) {
 	if (!data.value) return;
-	const score = scoreQuiz(data.value.questions, answers);
+	const { content, quizzes, questions } = data.value;
+	const score = scoreQuiz(questions, answers);
 	playing.value = false;
-	progress.logActivity();
-	if (score.passed) reward.value = progress.finishTrack(data.value.content.id);
+	progress.closeDiagnostic(
+		content.id,
+		percentOnDiagnostic(content, quizzes, answers),
+	);
+	progress.logStudy(questions.length * MINUTES_PER_QUESTION);
+	if (score.passed) reward.value = progress.finishTrack(content.id);
 	else failed.value = score;
 }
 
@@ -121,8 +131,24 @@ function print() {
 						<button type="button" class="btn-primary" @click="print">
 							{{ t("final.print") }}
 						</button>
+						<ShareButton
+							:label="t('share.certificate')"
+							:file-name="`stackr-${data.content.id}.png`"
+							:card="{
+								label: t('share.certificateTitle'),
+								title: t(`tracks.${data.content.id}.name`),
+								detail: t('share.certificateDetail', {
+									name: user?.name,
+									track: t(`tracks.${data.content.id}.name`),
+								}),
+							}"
+						/>
 						<RouterLink to="/profile" class="btn-secondary">{{ t("final.seeProfile") }}</RouterLink>
 						<RewardChips :reward="reward" />
+					</div>
+					<div class="flex flex-col gap-8 print:hidden">
+						<MascotSays moment="certificate" />
+						<DiagnosticComparison :result="progress.diagnostics[data.content.id]" />
 					</div>
 				</template>
 
@@ -162,6 +188,10 @@ function print() {
 						<AppIcon name="arrowRight" :size="18" />
 					</button>
 				</section>
+				<DiagnosticComparison
+					v-if="failed"
+					:result="progress.diagnostics[data.content.id]"
+				/>
 			</template>
 		</LoadState>
 	</div>
