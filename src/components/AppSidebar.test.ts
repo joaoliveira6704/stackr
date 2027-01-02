@@ -63,7 +63,7 @@ describe("AppSidebar", () => {
 	it("switches the language to the other one", async () => {
 		const { wrapper } = await mountSidebar("/dashboard", "en");
 
-		await buttonNamed(wrapper, "Português").trigger("click");
+		await buttonNamed(wrapper, "English").trigger("click");
 
 		expect(localStorage.getItem("stackr.locale")).toBe("pt-PT");
 		expect(wrapper.text()).toContain("Painel");
@@ -160,7 +160,7 @@ describe("AppSidebar", () => {
 			expect(preferencesButton(wrapper).attributes("aria-expanded")).toBe(
 				"true",
 			);
-			expect(menu.text()).toContain("Português");
+			expect(menu.text()).toContain("English");
 			expect(menu.text()).toContain("Dark mode");
 			expect(menu.text()).toContain("Log out");
 		});
