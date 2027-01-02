@@ -1,5 +1,6 @@
 import { AppError, type ErrorCode } from "./errors";
 import { roundCents, sumMoney } from "./money";
+import { parseGoals, type SavingsGoal } from "./savings-goals";
 import { isRecord, loadUserField, numberOr, saveUserField } from "./user-data";
 
 export const BUDGET_GROUPS = ["needs", "wants", "savings"] as const;
@@ -79,10 +80,12 @@ export interface Budget {
 	salary: number;
 	categories: BudgetCategory[];
 	expenses: Expense[];
+	/** What the user is saving for, kept apart from the register. */
+	goals: SavingsGoal[];
 }
 
 export function emptyBudget(): Budget {
-	return { salary: 0, categories: [], expenses: [] };
+	return { salary: 0, categories: [], expenses: [], goals: [] };
 }
 
 function isBudgetGroup(value: unknown): value is BudgetGroup {
@@ -153,6 +156,7 @@ export function parseBudget(value: unknown): Budget {
 		salary: Math.max(numberOr(value.salary, 0), 0),
 		categories,
 		expenses,
+		goals: parseGoals(value.goals),
 	};
 }
 

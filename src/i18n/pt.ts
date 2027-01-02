@@ -101,6 +101,12 @@ export const pt = {
 		tooManyCategories: "O orçamento já tem o máximo de despesas.",
 		categoryMissing: "Escolhe a despesa a que este gasto pertence.",
 		categoryNameMissing: "Dá um nome à despesa.",
+		goalNameMissing: "Diz para que estás a poupar.",
+		invalidGoalTarget: "O valor da meta tem de ser maior do que zero.",
+		invalidGoalAmount: "Os valores têm de ser iguais ou acima de zero.",
+		goalMissing: "Esta meta já não existe.",
+		tooManyGoals: "Já tens o máximo de metas.",
+		imageNotCreated: "Não foi possível criar a imagem. Tenta outra vez.",
 		unknown: "Algo correu mal.",
 	},
 	levels: {
@@ -384,6 +390,7 @@ export const pt = {
 		loading: "A carregar a aula...",
 	},
 	quiz: {
+		dontKnow: "Ainda não sei",
 		progress: "Pergunta {current} de {total}",
 		passMark: "Precisas de 80% para passar",
 		check: "Verificar",
@@ -431,15 +438,16 @@ export const pt = {
 			eyebrow: "Bem-vindo ao Stackr",
 			title: "Vamos encontrar o teu ponto de partida.",
 			subtitle:
-				"Três perguntas sobre o que já sabes e três sobre a forma como lidas com o risco. Não há respostas erradas.",
+				"Três perguntas sobre o que já sabes, três sobre a forma como lidas com o risco e uma sobre competir. Não há respostas erradas.",
 			start: "Começar",
-			questions: "6 perguntas",
+			questions: "7 perguntas",
 			duration: "Menos de um minuto",
 			reward: "+50 XP no fim",
 		},
 		progress: "Pergunta {current} de {total}",
 		knowledge: "Conhecimento",
 		risk: "Risco",
+		competition: "Competição",
 		seeResult: "Ver resultado",
 		saving: "A guardar...",
 		explanation: {
@@ -534,6 +542,16 @@ export const pt = {
 					ignore: "Ignoro, parece bom demais para ser verdade",
 					research: "Pesquiso primeiro e talvez invista pouco",
 					buyNow: "Invisto já, antes que suba",
+				},
+			},
+			competing: {
+				prompt: "Gostas de te comparar com outras pessoas quando aprendes?",
+				explanation:
+					"Para algumas pessoas um ranking dá vontade de continuar, para outras só dá pressão. Esta resposta não muda o teu trilho nem diz nada sobre o que sabes. Serve apenas para decidir se vês o ranking semanal, que nunca mostra o teu nome. Podes mudar de ideias no perfil quando quiseres.",
+				options: {
+					withOthers: "Sim, um ranking motiva-me",
+					ownPace: "Não, prefiro ir ao meu ritmo",
+					notSure: "Tanto me faz",
 				},
 			},
 		},
@@ -1200,6 +1218,9 @@ export const pt = {
 		badgeDetail: "Vê todos no teu perfil.",
 		streak: "{days} dia seguido | {days} dias seguidos",
 		streakDetail: "+{xp} XP e +{stacks} Stacks por estudares hoje.",
+		protected: "A tua sequência está a salvo",
+		protectedDetail:
+			"Usaste {count} dia de folga. | Usaste {count} dias de folga.",
 		close: "Fechar",
 	},
 	trackChange: {
@@ -1318,6 +1339,238 @@ export const pt = {
 		certificateText: "Concluiu o trilho {track} a {date}.",
 		print: "Imprimir ou guardar em PDF",
 		seeProfile: "Ver perfil",
+	},
+	mascot: {
+		settingsDetail: "Reage ao que fazes. Escolhe como fala contigo.",
+		voiceLabel: "Voz do Tostão",
+		voices: {
+			kind: "Simpático",
+			teasing: "Provocador",
+			quiet: "Calado",
+		},
+		quietDetail: "Fica aqui sossegado e não aparece nos outros ecrãs.",
+		lines: {
+			kind: {
+				welcome:
+					"Olá! Sou o Tostão. Começa pela primeira aula, são poucos minutos.",
+				protectedDay:
+					"Faltaste, mas eu guardei a tua sequência. Uma aula curta hoje e seguimos.",
+				needsReview:
+					"Há uma aula que ainda não encaixou. Relê só as partes em destaque.",
+				goalDone: "Objetivo de hoje feito. Já podes ir descansar.",
+				reviewReady:
+					"Tens três perguntas à espera. Recordar é o que faz ficar.",
+				keepStreak: "Vais em {days} de sequência. Um passo de cada vez.",
+				backAgain: "Bom ver-te. O que já aprendeste continua cá.",
+				quizPerfect: "Tudo certo! Isto já é teu.",
+				quizPassed: "Boa! Mais uma camada na pilha.",
+				quizFailed:
+					"Acontece a toda a gente. As partes a rever já estão marcadas.",
+				caseSolved: "Usaste a ideia numa situação nova. É isso que conta.",
+				caseMissed: "Quase. Lê outra vez os números da situação, com calma.",
+				reviewPerfect: "Três em três. A memória está em forma.",
+				reviewMissed:
+					"O que falhou hoje volta primeiro da próxima vez. É para isso que serve.",
+				diagnosticIntro:
+					"Isto não é um exame. Serve para veres, no fim, o quanto cresceste.",
+				diagnosticDone:
+					"Guardei o teu ponto de partida. Agora é sempre a subir.",
+				storyIntro: "Mil euros, trinta dias. Eu vou contigo.",
+				storyGood: "Chegaste ao fim do mês com folga. Boas escolhas!",
+				storyMixed: "Chegaste ao fim. Com outras escolhas, o que mudava?",
+				storyBad: "Foi um mês duro. Aqui podes repetir, e isso é uma sorte.",
+				savingsReached: "Chegaste à meta! Isto foi tudo obra tua.",
+				certificate: "Conseguiste. Tenho muito orgulho em ti.",
+			},
+			teasing: {
+				welcome:
+					"Sou o Tostão. Não valho muito sozinho, mas empilhado sou outra coisa.",
+				protectedDay:
+					"Ontem não apareceste. Eu disse que estavas doente. Não me faças repetir.",
+				needsReview:
+					"Aquela aula ganhou a primeira ronda. Vais deixar ficar assim?",
+				goalDone: "Já está por hoje. Vai lá, finge que foi fácil.",
+				reviewReady: "Três perguntas. Eu sei as respostas, mas não te digo.",
+				keepStreak:
+					"Vais em {days} de sequência. Eu não dizia nada, mas reparei.",
+				backAgain:
+					"Olha quem é. Guardei-te o lugar, estava só com um pouco de pó.",
+				quizPerfect: "Tudo certo. Eu também sabia. Quase tudo.",
+				quizPassed: "Passaste. Vou fingir que não vi a pergunta que falhaste.",
+				quizFailed: "O quiz ganhou esta. Relê e vai lá buscar a desforra.",
+				caseSolved: "Resolvido. Podias cobrar por isto.",
+				caseMissed: "Os números estavam mesmo ali. Eles não mordem, volta lá.",
+				reviewPerfect: "Três em três. Assim fico sem piadas.",
+				reviewMissed: "Essa pergunta vai voltar. Tem melhor memória do que tu.",
+				diagnosticIntro:
+					"Responde sem copiar. O teu eu do futuro quer rir-se disto.",
+				diagnosticDone: "Anotado. Prometo só mostrar isto no fim.",
+				storyIntro: "Mil euros, trinta dias. O que podia correr mal?",
+				storyGood: "Sobrou dinheiro no fim do mês. Isso existe mesmo?",
+				storyMixed: "Sobreviveste. A tua carteira pediu para não comentar.",
+				storyBad: "O mês acabou, e o dinheiro acabou primeiro. Outra vez?",
+				savingsReached:
+					"Meta batida. E tu a dizeres que não conseguias poupar.",
+				certificate: "Um certificado a sério. Já posso dizer que te conheço.",
+			},
+		},
+	},
+	dailyGoal: {
+		title: "Objetivo de hoje",
+		detail: "Conta o tempo das aulas, quizzes e desafios que acabas.",
+		choose: "Minutos por dia",
+		minutes: "{minutes} min",
+		progress: "{done} de {goal} minutos",
+		done: "Feito por hoje",
+		savedDays:
+			"Sem dias de folga guardados | {count} dia de folga guardado | {count} dias de folga guardados",
+		savedDaysDetail:
+			"Um dia de folga segura a tua sequência se falhares. Ganhas outro a cada {days} dias seguidos, até {max}.",
+	},
+	review: {
+		title: "Revisão do dia",
+		subtitle: "Três perguntas de aulas que já fizeste.",
+		cardReady:
+			"Recordar o que aprendeste ajuda a não esquecer. Leva um minuto.",
+		cardDone: "Já está por hoje. Amanhã há mais três.",
+		cardLocked: "Abre quando tiveres {total} aulas concluídas. Tens {done}.",
+		start: "Fazer a revisão",
+		reward: "+{xp} XP por cada resposta certa",
+		loading: "A preparar a revisão...",
+		passHint: "Aqui não há nota mínima",
+		doneTitle: "Revisão feita",
+		doneMessage: "Acertaste {correct} de {total}.",
+		fromLesson: "Rever a aula: {title}",
+		back: "Voltar ao painel",
+	},
+	diagnostic: {
+		loading: "A preparar as perguntas...",
+		title: "Onde estás agora?",
+		subtitle:
+			"{total} perguntas antes da primeira aula. No desafio final voltam as mesmas, e vês a diferença.",
+		facts:
+			"Não precisas de acertar e não há correção. Se não souberes, diz que ainda não sabes.",
+		start: "Começar o diagnóstico",
+		later: "Agora não",
+		passHint: "Sem nota e sem correção",
+		doneTitle: "Ponto de partida guardado",
+		doneMessage: "Acertaste {percent}%. As respostas certas vêm nas aulas.",
+		toLessons: "Ir para a primeira aula",
+		unavailable: "O diagnóstico só se faz antes da primeira aula do trilho.",
+		cardTitle: "Faz o diagnóstico primeiro",
+		cardDetail:
+			"São {minutes} minutos e só dá para fazer antes da primeira aula.",
+		compareTitle: "O que mudou",
+		compareDetail: "As mesmas perguntas, antes das aulas e no desafio final.",
+		before: "Antes do trilho",
+		after: "No desafio final",
+		gain: "Subiste {points} pontos percentuais.",
+		noGain: "Já sabias muito no início. As aulas serviram para confirmar.",
+		noGainYet: "Ainda não subiste. Volta às aulas das perguntas que falhaste.",
+	},
+	goals: {
+		title: "Metas de poupança",
+		subtitle:
+			"Escolhe para que estás a poupar e vê a meta a chegar. Até {max} metas.",
+		note: "Isto é o teu plano e não entra nas contas do orçamento nem no registo.",
+		add: "Nova meta",
+		empty: "A carta de condução, uma viagem, um computador novo...",
+		full: "Já tens {max} metas. Acaba ou apaga uma para juntares outra.",
+		of: "de {target}",
+		remaining: "Faltam {amount}",
+		reached: "Meta atingida",
+		forecast: "Com {monthly} por mês, chegas lá em {date}.",
+		noForecast: "Diz quanto pões de lado por mês para veres a data.",
+		deposit: "Juntar",
+		depositLabel: "Juntar dinheiro à meta {name}",
+		depositTitle: "Juntar a {name}",
+		amount: "Valor a juntar",
+		edit: "Editar a meta {name}",
+		remove: "Apagar a meta {name}",
+		confirmRemove: {
+			title: "Apagar a meta {name}?",
+			message:
+				"O que já registaste nesta meta desaparece e não dá para recuperar.",
+			confirm: "Apagar meta",
+		},
+		dialog: {
+			addTitle: "Nova meta",
+			editTitle: "Editar meta",
+			subtitle: "Uma meta com nome e valor é mais fácil de cumprir.",
+			name: "Estás a poupar para quê?",
+			target: "Quanto custa",
+			saved: "Quanto já tens",
+			monthly: "Quanto juntas por mês",
+			icon: "Imagem",
+			addSubmit: "Criar meta",
+			editSubmit: "Guardar",
+		},
+	},
+	missions: {
+		title: "Missões com o teu dinheiro",
+		subtitle: "O que aprendes nas aulas, feito na tua vida.",
+		count: "{done} de {total}",
+		collect: "Receber",
+		collectLabel: "Receber a recompensa da missão: {name}",
+		done: "Feita",
+		todo: "Por fazer",
+		afterLesson: "Agora na tua vida",
+		open: "Abrir o orçamento",
+		items: {
+			income: {
+				name: "Diz quanto ganhas",
+				detail: "Escreve o teu salário líquido no orçamento.",
+			},
+			expenses: {
+				name: "Junta três despesas",
+				detail: "Começa pelas maiores, como a renda ou o supermercado.",
+			},
+			rule: {
+				name: "Cumpre a regra 50/30/20",
+				detail: "Ajusta o plano até os três grupos baterem certo.",
+			},
+			fund: {
+				name: "Regista a tua primeira poupança",
+				detail: "No registo, por exemplo o teu fundo de emergência.",
+			},
+			goal: {
+				name: "Cria uma meta de poupança",
+				detail: "Escolhe uma coisa que queiras mesmo e quanto custa.",
+			},
+			firstDeposit: {
+				name: "Junta dinheiro a uma meta",
+				detail: "Pode ser pouco. O que conta é começar.",
+			},
+		},
+	},
+	story: {
+		loading: "A preparar o mês...",
+		cardTitle: "Um mês na tua pele",
+		cardDetail:
+			"1000 €, trinta dias e as tuas escolhas. Cinco finais possíveis.",
+		cardFound: "Já viste {count} final. | Já viste {count} finais.",
+		start: "Começar o mês",
+		replay: "Viver o mês outra vez",
+		money: "Na conta",
+		savings: "De lado",
+		calm: "Paz de espírito",
+		day: "Dia {day}",
+		dayAndScene: "Dia {day}, {scene}",
+		choose: "O que fazes?",
+		goOn: "Continuar",
+		ending: "Fim do mês",
+		endingsFound: "Descobriste {done} de {total} finais.",
+		yourChoices: "As tuas escolhas",
+		toBudget: "Fazer o meu orçamento",
+	},
+	share: {
+		badge: "Partilhar o badge {name}",
+		certificate: "Partilhar imagem",
+		badgeTitle: "Novo badge",
+		certificateTitle: "Certificado",
+		certificateDetail: "{name} concluiu o trilho {track}",
+		badgeDetail: "Conquistado no Stackr",
+		tagline: "Aprende a cuidar do teu dinheiro",
 	},
 };
 

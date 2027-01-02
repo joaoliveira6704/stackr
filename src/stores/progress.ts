@@ -2,21 +2,35 @@ import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import type { QuizQuestion } from "../content/types";
 import { badgesEarnedBy } from "../lib/badges";
-import { dayBefore, todayKey, weekStartOf } from "../lib/calendar";
+import { todayKey, weekStartOf } from "../lib/calendar";
+import {
+	type DailyGoal,
+	DEFAULT_DAILY_GOAL,
+	isDailyGoal,
+	type StudiedTime,
+	withMinutes,
+} from "../lib/daily-goal";
+import { type ReviewLog, withReviewed } from "../lib/daily-review";
+import type { DiagnosticResult } from "../lib/diagnostic";
 import { AppError } from "../lib/errors";
+import { DEFAULT_VOICE, isMascotVoice, type MascotVoice } from "../lib/mascot";
 import { type QuizAnswers, type QuizScore, scoreQuiz } from "../lib/quiz";
 import {
 	assertWholeAmount,
 	CASE_REWARDS,
 	CHALLENGE_REWARDS,
+	DIAGNOSTIC_REWARD,
 	FINAL_REWARD,
 	levelForXp,
+	MISSION_REWARD,
 	MODULE_REWARD,
 	NO_REWARD,
 	type PassedLesson,
+	REVIEW_XP_PER_RIGHT,
 	type Reward,
 	rewardForPassedLesson,
 	rewardForPassedOneOff,
+	STORY_REWARDS,
 	STREAK_DAY_REWARD,
 	streakBonusXp,
 	type XpLine,
@@ -31,6 +45,7 @@ import {
 	type CosmeticKind,
 	shopItemId,
 } from "../lib/shop";
+import { checkStreak, FIRST_SAVED_DAYS, savedDaysAfter } from "../lib/streak";
 import type { Track } from "../lib/tracks";
 
 function addOnce(list: string[], id: string): void {
@@ -79,14 +94,13 @@ export interface ScamAnswer {
 	sawAllClues: boolean;
 }
 
-/** News to show the user once, such as a new badge. Never saved. */
-export type Notice = { id: number } & (
-	| { kind: "badge"; badge: string }
-	| { kind: "streak"; days: number }
-);
 type NewNotice =
 	| { kind: "badge"; badge: string }
-	| { kind: "streak"; days: number };
+	| { kind: "streak"; days: number }
+	/** Saved days covered the days the user missed. */
+	| { kind: "protected"; days: number };
+/** News to show the user once, such as a new badge. Never saved. */
+export type Notice = { id: number } & NewNotice;
 
 /** The part of the progress that is saved per user in db.json. */
 export interface ProgressSnapshot {
@@ -120,6 +134,21 @@ export interface ProgressSnapshot {
 	certificates: Partial<Record<Track, string>>;
 	/** Null until the user picks, which leaves it to the track. */
 	showRanking: boolean | null;
+	/** Missed days that can still be forgiven without losing the streak. */
+	savedDays: number;
+	/** The last day a saved day kept the streak going. */
+	protectedOn: string | null;
+	dailyGoal: DailyGoal;
+	studied: StudiedTime | null;
+	reviewLog: ReviewLog;
+	/** The last day the daily review was finished. */
+	reviewedOn: string | null;
+	/** Money missions already paid. */
+	completedMissions: string[];
+	/** Endings found in each interactive story. */
+	storyEndings: Record<string, string[]>;
+	diagnostics: Partial<Record<Track, DiagnosticResult>>;
+	mascotVoice: MascotVoice;
 }
 
 export function emptyProgress(): ProgressSnapshot {
@@ -147,6 +176,16 @@ export function emptyProgress(): ProgressSnapshot {
 		challengePaidOn: null,
 		certificates: {},
 		showRanking: null,
+		savedDays: FIRST_SAVED_DAYS,
+		protectedOn: null,
+		dailyGoal: DEFAULT_DAILY_GOAL,
+		studied: null,
+		reviewLog: {},
+		reviewedOn: null,
+		completedMissions: [],
+		storyEndings: {},
+		diagnostics: {},
+		mascotVoice: DEFAULT_VOICE,
 	};
 }
 
@@ -196,6 +235,16 @@ export const useProgressStore = defineStore("progress", () => {
 	const challengePaidOn = ref<string | null>(null);
 	const certificates = ref<Partial<Record<Track, string>>>({});
 	const showRanking = ref<boolean | null>(null);
+	const savedDays = ref(FIRST_SAVED_DAYS);
+	const protectedOn = ref<string | null>(null);
+	const dailyGoal = ref<DailyGoal>(DEFAULT_DAILY_GOAL);
+	const studied = ref<StudiedTime | null>(null);
+	const reviewLog = ref<ReviewLog>({});
+	const reviewedOn = ref<string | null>(null);
+	const completedMissions = ref<string[]>([]);
+	const storyEndings = ref<Record<string, string[]>>({});
+	const diagnostics = ref<Partial<Record<Track, DiagnosticResult>>>({});
+	const mascotVoice = ref<MascotVoice>(DEFAULT_VOICE);
 	const notices = ref<Notice[]>([]);
 	let lastNoticeId = 0;
 
@@ -250,22 +299,43 @@ export const useProgressStore = defineStore("progress", () => {
 		notices.value = notices.value.filter((notice) => notice.id !== id);
 	}
 
+	/**
+	 * Adds what was just finished to the daily goal and counts today towards
+	 * the streak.
+	 */
+	function logStudy(minutes: number, today = todayKey()): void {
+		studied.value = withMinutes(studied.value, minutes, today);
+		logActivity(today);
+	}
+
 	/** Counts today towards the streak and pays the daily reward once. */
 	function logActivity(today = todayKey()): void {
 		if (lastActivity.value !== null && lastActivity.value >= today) return;
 		updateStreak(today);
 		streak.value += 1;
+		savedDays.value = savedDaysAfter(streak.value, savedDays.value);
 		lastActivity.value = today;
 		pay(STREAK_DAY_REWARD);
 		announce({ kind: "streak", days: streak.value });
 		awardBadges();
 	}
 
-	/** Goes back to zero when a whole day went by without any activity. */
+	/** Covers missed days with saved days, or goes back to zero without enough. */
 	function updateStreak(today = todayKey()): void {
-		const isAlive =
-			lastActivity.value !== null && lastActivity.value >= dayBefore(today);
-		if (!isAlive) streak.value = 0;
+		const checked = checkStreak(
+			{
+				streak: streak.value,
+				lastActivity: lastActivity.value,
+				savedDays: savedDays.value,
+			},
+			today,
+		);
+		streak.value = checked.streak;
+		lastActivity.value = checked.lastActivity;
+		savedDays.value = checked.savedDays;
+		if (checked.covered === 0) return;
+		protectedOn.value = today;
+		announce({ kind: "protected", days: checked.covered });
 	}
 
 	/** Brings saved progress up to date with the calendar and the badge rules. */
@@ -501,6 +571,70 @@ export const useProgressStore = defineStore("progress", () => {
 		showRanking.value = show;
 	}
 
+	function setDailyGoal(minutes: DailyGoal): void {
+		dailyGoal.value = minutes;
+	}
+
+	function setMascotVoice(voice: MascotVoice): void {
+		mascotVoice.value = voice;
+	}
+
+	/** Logs the daily review and pays for right answers, once a day. */
+	function submitReview(
+		answers: readonly { lessonId: string; right: boolean }[],
+		today = todayKey(),
+	): Reward {
+		if (reviewedOn.value === today) return NO_REWARD;
+		reviewedOn.value = today;
+		reviewLog.value = withReviewed(reviewLog.value, answers, today);
+		const right = answers.filter((answer) => answer.right).length;
+		const reward = { xp: right * REVIEW_XP_PER_RIGHT, stacks: 0 };
+		pay(reward);
+		return reward;
+	}
+
+	/** Pays a money mission the first time it is done. */
+	function completeMission(missionId: string): Reward {
+		if (completedMissions.value.includes(missionId)) return NO_REWARD;
+		completedMissions.value.push(missionId);
+		pay(MISSION_REWARD);
+		return MISSION_REWARD;
+	}
+
+	/** Keeps the ending of a story and pays when it is a new one. */
+	function finishStory(storyId: string, endingId: string): Reward {
+		const found = storyEndings.value[storyId] ?? [];
+		if (found.includes(endingId)) return NO_REWARD;
+		storyEndings.value = {
+			...storyEndings.value,
+			[storyId]: [...found, endingId],
+		};
+		const reward = found.length ? STORY_REWARDS.newEnding : STORY_REWARDS.first;
+		pay(reward);
+		return reward;
+	}
+
+	/** Saves the first score of a track, before any lesson. Never replaced. */
+	function submitDiagnostic(measured: Track, before: number): Reward {
+		if (diagnostics.value[measured]) return NO_REWARD;
+		diagnostics.value = {
+			...diagnostics.value,
+			[measured]: { before, after: null },
+		};
+		pay(DIAGNOSTIC_REWARD);
+		return DIAGNOSTIC_REWARD;
+	}
+
+	/** Adds the score on the same questions, from the first final challenge. */
+	function closeDiagnostic(measured: Track, after: number): void {
+		const result = diagnostics.value[measured];
+		if (!result || result.after !== null) return;
+		diagnostics.value = {
+			...diagnostics.value,
+			[measured]: { ...result, after },
+		};
+	}
+
 	function snapshot(): ProgressSnapshot {
 		return {
 			xp: xp.value,
@@ -526,6 +660,16 @@ export const useProgressStore = defineStore("progress", () => {
 			challengePaidOn: challengePaidOn.value,
 			certificates: { ...certificates.value },
 			showRanking: showRanking.value,
+			savedDays: savedDays.value,
+			protectedOn: protectedOn.value,
+			dailyGoal: dailyGoal.value,
+			studied: studied.value && { ...studied.value },
+			reviewLog: { ...reviewLog.value },
+			reviewedOn: reviewedOn.value,
+			completedMissions: [...completedMissions.value],
+			storyEndings: { ...storyEndings.value },
+			diagnostics: { ...diagnostics.value },
+			mascotVoice: mascotVoice.value,
 		};
 	}
 
@@ -554,6 +698,20 @@ export const useProgressStore = defineStore("progress", () => {
 		challengePaidOn.value = value.challengePaidOn;
 		certificates.value = { ...value.certificates };
 		showRanking.value = value.showRanking;
+		savedDays.value = value.savedDays;
+		protectedOn.value = value.protectedOn;
+		dailyGoal.value = isDailyGoal(value.dailyGoal)
+			? value.dailyGoal
+			: DEFAULT_DAILY_GOAL;
+		studied.value = value.studied && { ...value.studied };
+		reviewLog.value = { ...value.reviewLog };
+		reviewedOn.value = value.reviewedOn;
+		completedMissions.value = [...value.completedMissions];
+		storyEndings.value = { ...value.storyEndings };
+		diagnostics.value = { ...value.diagnostics };
+		mascotVoice.value = isMascotVoice(value.mascotVoice)
+			? value.mascotVoice
+			: DEFAULT_VOICE;
 	}
 
 	function reset(): void {
@@ -596,6 +754,16 @@ export const useProgressStore = defineStore("progress", () => {
 		challengePaidOn,
 		certificates,
 		showRanking,
+		savedDays,
+		protectedOn,
+		dailyGoal,
+		studied,
+		reviewLog,
+		reviewedOn,
+		completedMissions,
+		storyEndings,
+		diagnostics,
+		mascotVoice,
 		notices,
 		setTrack,
 		completeOnboarding,
@@ -603,6 +771,7 @@ export const useProgressStore = defineStore("progress", () => {
 		resetWeek,
 		startWeek,
 		logActivity,
+		logStudy,
 		updateStreak,
 		catchUp,
 		dismissNotice,
@@ -610,6 +779,13 @@ export const useProgressStore = defineStore("progress", () => {
 		submitScam,
 		finishTrack,
 		setShowRanking,
+		setDailyGoal,
+		setMascotVoice,
+		submitReview,
+		completeMission,
+		finishStory,
+		submitDiagnostic,
+		closeDiagnostic,
 		addStacks,
 		spendStacks,
 		unlockContent,

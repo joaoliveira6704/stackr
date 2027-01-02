@@ -14,6 +14,11 @@ const props = defineProps<{
 	questions: CaseQuestion[];
 	/** What it takes to pass, shown next to the counter. */
 	passHint: string;
+	/**
+	 * Answers are only recorded, never corrected, and "I don't know" is one of
+	 * them. For measuring what the user knows before learning it.
+	 */
+	blind?: boolean;
 }>();
 const emit = defineEmits<{ finish: [answers: QuizAnswers] }>();
 
@@ -50,6 +55,15 @@ function resultFor(optionId: string): "correct" | "wrong" | undefined {
 	if (!checked.value || !question.value) return undefined;
 	if (optionId === question.value.correctOptionId) return "correct";
 	return optionId === selected.value ? "wrong" : undefined;
+}
+
+/** Leaves the question out of the answers, which counts as not knowing. */
+function skip() {
+	if (question.value) {
+		const { [question.value.id]: _skipped, ...rest } = answers.value;
+		answers.value = rest;
+	}
+	goNext();
 }
 
 function goNext() {
@@ -117,8 +131,17 @@ function goNext() {
 			</div>
 		</div>
 
+		<div v-if="blind" class="flex flex-wrap justify-end gap-3">
+			<button type="button" class="btn-secondary" @click="skip">
+				{{ t("quiz.dontKnow") }}
+			</button>
+			<button type="button" class="btn-primary" :disabled="!selected" @click="goNext">
+				{{ isLast ? t("quiz.finish") : t("quiz.next") }}
+				<AppIcon name="arrowRight" :size="18" />
+			</button>
+		</div>
 		<button
-			v-if="!checked"
+			v-else-if="!checked"
 			type="button"
 			class="btn-primary self-end"
 			:disabled="!selected"

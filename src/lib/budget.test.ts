@@ -57,7 +57,7 @@ function expense(
 }
 
 function budgetWith(salary: number, categories: BudgetCategory[]): Budget {
-	return { salary, categories, expenses: [] };
+	return { salary, categories, expenses: [], goals: [] };
 }
 
 function codeOf(run: () => unknown): string | null {
@@ -80,6 +80,16 @@ describe("parseBudget", () => {
 			categories: [category("home", "needs", 500)],
 			expenses: [
 				{ ...expense("e1", "home", 500, "2026-11-01"), description: "Rent" },
+			],
+			goals: [
+				{
+					id: "g1",
+					name: "Driving licence",
+					icon: "car",
+					target: 800,
+					saved: 120,
+					monthly: 50,
+				},
 			],
 		};
 		expect(parseBudget(saved)).toEqual(saved);
@@ -812,7 +822,7 @@ describe("recurring bills without a deadline", () => {
 	it("starts again at zero in the next week", () => {
 		const food = bill("weekly", "");
 		const expenses = withPaidAmount([], food, 60, "2026-11-25");
-		const budget = { salary: 0, categories: [food], expenses };
+		const budget = { ...emptyBudget(), categories: [food], expenses };
 
 		expect(paidByCategory(budget, "2026-11-29").get(food.id)).toBe(60);
 		expect(paidByCategory(budget, "2026-11-30").get(food.id)).toBe(0);

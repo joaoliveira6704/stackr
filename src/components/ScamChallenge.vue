@@ -6,6 +6,7 @@ import { computed, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { ScamCase, ScamVerdict } from "../content/types";
 import { useLocalized } from "../content/use-localized";
+import { SCAM_MINUTES } from "../lib/pacing";
 import { MIN_CLUES, PRESSURE_SECONDS } from "../lib/scam-challenge";
 import { useProgressStore } from "../stores/progress";
 import AppIcon from "./AppIcon.vue";
@@ -52,7 +53,7 @@ function openClue(id: string) {
 function confirmVerdict() {
 	if (!verdict.value || cluesMissing.value > 0) return;
 	const right = verdict.value === props.scam.verdict;
-	progress.logActivity();
+	progress.logStudy(SCAM_MINUTES);
 	const xp = progress.submitScam({
 		caseId: props.scam.id,
 		right,

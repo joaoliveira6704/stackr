@@ -15,6 +15,7 @@ import {
 	ONBOARDING_XP,
 	type OnboardingAnswers,
 	type OnboardingQuestion,
+	rankingChoice,
 	scoreAnswers,
 	trackForScore,
 } from "../lib/onboarding";
@@ -33,6 +34,12 @@ const INTRO_FACTS = [
 const KIND_ICONS: Record<OnboardingQuestion["kind"], IconName> = {
 	knowledge: "book",
 	risk: "target",
+	competition: "trophy",
+};
+const KIND_TONES: Record<OnboardingQuestion["kind"], string> = {
+	knowledge: "tone-brand",
+	risk: "tone-tangerine",
+	competition: "tone-grape",
 };
 
 // Letters are a visual key next to each answer, so they are not translated.
@@ -91,6 +98,8 @@ function goNext() {
 function applyOnboardingResult(track: Track, isFirstTime: boolean) {
 	progress.setTrack(track);
 	progress.completeOnboarding();
+	const showRanking = rankingChoice(answers.value);
+	if (showRanking !== null) progress.setShowRanking(showRanking);
 	if (!isFirstTime) return;
 	earnedXp.value = true;
 	progress.addXp(ONBOARDING_XP);
@@ -177,7 +186,7 @@ async function saveTrack(track: Track) {
 						<span class="text-ink-muted tabular-nums">
 							{{ t("onboarding.progress", { current: questionIndex + 1, total }) }}
 						</span>
-						<span class="chip" :class="question.kind === 'risk' ? 'tone-tangerine' : 'tone-brand'">
+						<span class="chip" :class="KIND_TONES[question.kind]">
 							<AppIcon :name="KIND_ICONS[question.kind]" :size="14" />
 							{{ t(`onboarding.${question.kind}`) }}
 						</span>
