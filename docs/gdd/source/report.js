@@ -1,7 +1,7 @@
 // The text and layout of the GDD. Change it here and run build.sh, never in
 // the Word file, which is written over on every build.
 const fs=require('fs');const D=require('docx');
-const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,HeadingLevel,AlignmentType,ImageRun,Header,Footer,PageNumber,LevelFormat,BorderStyle,VerticalAlign}=D;
+const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,HeadingLevel,AlignmentType,ImageRun,Header,Footer,PageNumber,LevelFormat,BorderStyle,VerticalAlign,ExternalHyperlink}=D;
 const NAVY='1F4E78',BLUE='2E75B6',TEAL='156082',SKY='C1E4F5',PALE='F2F4F7',INK='262626',W=9360;
 // **bold** inside strings
 const runs=(s,o={})=>s.split('**').map((t,i)=>new TextRun({text:t,bold:i%2===1||o.bold,size:o.size,color:o.color,font:o.font,italics:o.italics}));
@@ -11,10 +11,11 @@ const H2=s=>new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun(
 const H3=s=>new Paragraph({heading:HeadingLevel.HEADING_3,children:[new TextRun(s)]});
 const B=s=>new Paragraph({numbering:{reference:'b',level:0},children:runs(s),alignment:AlignmentType.JUSTIFIED,spacing:{after:60,line:269}});
 let nref=0;const NL=a=>{const r='n'+(++nref);return a.map(s=>new Paragraph({numbering:{reference:r,level:0},children:runs(s),alignment:AlignmentType.JUSTIFIED,spacing:{after:60,line:269}}))};
+const link=(url,o)=>new ExternalHyperlink({link:url,children:[new TextRun({text:url,size:o.size,font:o.font,color:BLUE,underline:{}})]});
 const gap=()=>new Paragraph({spacing:{before:0,after:120},children:[]});
 const line={style:BorderStyle.SINGLE,size:4,color:'45B0E1'},none={style:BorderStyle.NONE,size:0,color:'FFFFFF'};
 const cell=(s,w,o={})=>new TableCell({width:{size:w,type:WidthType.DXA},margins:{top:70,bottom:70,left:100,right:100},verticalAlign:o.va||VerticalAlign.TOP,shading:o.fill?{type:ShadingType.CLEAR,color:'auto',fill:o.fill}:undefined,
- children:(Array.isArray(s)?s:[s]).map(t=>new Paragraph({alignment:o.align||AlignmentType.LEFT,children:runs(String(t),{size:o.size||19,color:o.color||INK,bold:o.bold,font:o.font})}))});
+ children:(Array.isArray(s)?s:[s]).map(t=>new Paragraph({alignment:o.align||AlignmentType.LEFT,children:t.url?[link(t.url,o)]:runs(String(t),{size:o.size||19,color:o.color||INK,bold:o.bold,font:o.font})}))});
 // grid table: header colour, banded rows, optional right aligned columns
 function T(widths,head,rows,{fill=TEAL,band=SKY,boldFirst=true,right=[]}={}){
  const al=i=>right.includes(i)?AlignmentType.RIGHT:AlignmentType.LEFT;
@@ -31,6 +32,7 @@ new Paragraph({spacing:{after:160},children:[new TextRun({text:'Especificação 
 KV([['Nome do Projecto / Artefacto:','Stackr'],['Tema Selecionado:','Investimentos Pessoais e Literacia Financeira'],['Nº Grupo','Grupo 3'],
 ['Elementos do Grupo (Nome e Nº):',['1. João Pedro Teixeira Oliveira / 40240391','2. Miguel José Carvalho Neto / 40240358','3. Emanuel José Fernandes Gomes / 40230432']],
 ['Unidade Curricular & Curso:',['**Gamificação e Narrativas Interativas**','Licenciatura em Tecnologias e Desenvolvimento Web']],
+['Links de Acesso:',['Página do projeto em GitHub Pages:',{url:'https://joaoliveira6704.github.io/stackr/'}]],
 ['Versão:','Segunda iteração, revista com base na avaliação do docente. O anexo final indica onde cada ponto foi respondido.']],{fill:NAVY,font:'Calibri'}),
 H1('PARTE A: BLOCO 1 — CONCEÇÃO DO SISTEMA GAMIFICADO & FRAMEWORK 6D'),
 new Paragraph({spacing:{after:80},children:[new TextRun({text:'Fase 1',bold:true,font:'Calibri',color:INK})]}),
